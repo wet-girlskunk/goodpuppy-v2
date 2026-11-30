@@ -37,11 +37,14 @@ export default function createLoginStyles(theme: any) {
     },
 
     input: {
-      width: "100%",
+      width: 250,
+      height: 45,
       backgroundColor: theme.p,
       color: theme.t,
       fontFamily: "ComicRelief_400Regular",
-      padding: 12,
+      paddingHorizontal: 12,
+      borderRadius: 8,
+      marginTop: 12,
     },
   });
 }

@@ -33,10 +33,8 @@ export default function Welcome() {
 
   return (
     <View style={styles.container}>
-      <Image style={bonusStyles.tinyLogo} alt="hello" source={{ uri: "https://reactnative.dev/img/tiny_logo.png" }} />
-      <Text style={styles.title}>
-        Welcome to GoodPuppy
-      </Text>
+      <Image style={bonusStyles.tinyLogo} accessibilityLabel="hello hi" source={require("../../assets/images/favi.webp")}/>
+      <Text style={styles.title}>Welcome to GoodPuppy</Text>
       <Text style={bonusStyles.subHeader}>
         A place for pets: earn PuppyPoints, redeem rewards, and keep score together.
       </Text>
@@ -44,11 +42,11 @@ export default function Welcome() {
         <Text>You can press me</Text>
       </Pressable>
       <Pressable onPress={onInviteCodePress}>
-        <Text>Please push my button~ (not impemented yet)</Text>
+        <Text>Please push my button~ (not implemented yet)</Text>
       </Pressable>
       <Pressable onPress={onLoginPress}>
         <Text>I already have an account.</Text>
       </Pressable>
     </View>
-  )
+  );
 }
