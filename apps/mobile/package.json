@@ -1,0 +1,5 @@
+{
+  "scripts": {
+    "build:web": "expo export --platform web"
+  }
+}

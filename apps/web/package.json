@@ -1,0 +1,8 @@
+{
+  "name": "@goodpuppy/web",
+  "private": true,
+  "scripts": {
+    "build": "pnpm --filter mobile run build:web",
+    "serve": "npx serve ../mobile/dist -l 3000"
+  }
+}
