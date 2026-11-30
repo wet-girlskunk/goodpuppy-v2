@@ -87,10 +87,12 @@ export const RedemptionSchema = z.object({
 export type Redemption = z.infer<typeof RedemptionSchema>;
 
 //user inputs, needing sanitising !!
+
 export const LoginSchema = z.object({
-  identity: z.string().min(1), // pocketbase calls it ident, its email
-  password: z.string().min(1),
+  identity: z.string().trim().min(1, "email required").email("invalid email"),
+  password: z.string().min(1, "password required"), // pocketbase calls it ident, its email
 });
+
 
 export const RegisterSchema = z.object({
   email: z.string().email(),
