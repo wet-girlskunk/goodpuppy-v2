@@ -3,13 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
+    "dev": "tsx watch --env-file=.env src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js"
   },
   "dependencies": {
     "@goodpuppy/shared": "workspace:*",
     "bcryptjs": "^2.4.3",
+    "cors": "^2.8.6",
     "drizzle-orm": "^0.36.0",
     "express": "^4.21.0",
     "fast-jwt": "^4.0.0",
