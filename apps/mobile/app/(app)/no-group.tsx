@@ -1,3 +1,4 @@
+
 import {
   View,
   Image,
@@ -16,21 +17,21 @@ import createLoginStyles from "../../styles/style";
 
 
 export default function NoGroup() {
-  const theme = themes.blue;
-  const styles = createLoginStyles(theme);
-  const router = useRouter();
+const theme = themes.blue;
+const styles = createLoginStyles(theme);
+const router = useRouter();
 
 
-  function onInviteCodePress() {
+function onInviteCodePress() {
 /*still gotta make this work */
-  }
+ }
 
-  function onJoinPress() {
+function onJoinPress() {
     router.navigate("/join");
-  }
-  function onCreatePress() {
+}
+function onCreatePress() {
     router.navigate("/create");
-  }
+}
 
   return (
     <SafeAreaView style={{ flex: 1 }}>
@@ -41,13 +42,14 @@ export default function NoGroup() {
 
           <Text style={styles.subh}>would you like to...</Text>
 
-          <Pressable onPress={onJoinPress} accessibilityRole="button">
-            <Text style={styles.link}>
+          <Pressable style={styles.button} onPress={onJoinPress} accessibilityRole="button">
+            <Text style={styles.buttonText}>
               join one
             </Text>
           </Pressable>
-          <Pressable onPress={onCreatePress} accessibilityRole="button">
-            <Text style={styles.link}>
+
+          <Pressable style={styles.button} onPress={onCreatePress} accessibilityRole="button">
+            <Text style={styles.buttonText}>
               create one
             </Text>
           </Pressable>
