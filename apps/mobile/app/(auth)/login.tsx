@@ -9,7 +9,7 @@ import createLoginStyles from "../../styles/style";
 export default function Login() {
   const { login } = useSession();
   {/* probably replace with user first then fallback to blue? */}
-  const theme = themes.blue;
+  const theme = themes.pink;
   const styles = createLoginStyles(theme);
   const [identity, setIdentity] = useState("");
   const [password, setPassword] = useState("");

@@ -61,8 +61,8 @@ function onContinuePress() {
        }}>
        <View style={styles.signupContainer}>
 
-         <View style={styles.signupHeader}>
-           <Text style={styles.signupTitle}>
+         <View>
+           <Text style={styles.h2}>
              signup
            </Text>
          </View>

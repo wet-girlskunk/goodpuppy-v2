@@ -41,6 +41,7 @@ export default function createLoginStyles(theme: any) {
     input: {
       borderRadius: 4,
       maxWidth: 450,
+      width: "100%",
       height: 45,
       backgroundColor: theme.p,
       color: theme.t,
@@ -73,8 +74,6 @@ export default function createLoginStyles(theme: any) {
       lineHeight: 24,
     },
 
-    // SIGNUP STYLES
-
     signupContainer: {
       flex: 1,
       width: "100%",
@@ -85,29 +84,12 @@ export default function createLoginStyles(theme: any) {
       paddingBottom: 20,
     },
 
-    signupHeader: {
-      marginBottom: 35,
-    },
-
-    eyebrow: {
-      fontFamily: "ComicRelief_400Regular",
-      fontSize: 12,
-      color: theme.p,
-      marginBottom: 12,
-    },
-
-    signupTitle: {
+    h2: {
       fontFamily: "ComicRelief_400Regular",
       fontSize: 30,
       fontWeight: "bold",
       color: theme.t,
-      marginBottom: 8,
-    },
-
-    subtitle: {
-      fontFamily: "ComicRelief_400Regular",
-      fontSize: 15,
-      color: theme.t,
+      marginBottom: 40,
     },
 
     section: {
