@@ -20,7 +20,7 @@ export default function Login() {
         <TextInput style={styles.input} placeholder="email address" value={identity} onChangeText={setIdentity} autoCapitalize="none" keyboardType="email-address" autoComplete="email"/>
         <TextInput style={styles.input} placeholder="password" value={password} onChangeText={setPassword} secureTextEntry autoComplete="current-password"/>
         <Pressable style={styles.button} onPress={() => login(identity.trim(), password)}>
-        <Text style={styles.buttonText}>log in</Text>
+          <Text style={styles.buttonText}>log in</Text>
         </Pressable>
 
       {/* dev button */}

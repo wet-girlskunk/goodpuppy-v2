@@ -1,17 +1,19 @@
-import { View, Image, Text, StyleSheet, Pressable, Alert } from "react-native";
-import { useRouter } from 'expo-router';
-import { themes } from "../../styles/themes";
-import createLoginStyles from "../../styles/loginStyles";
+import {
+  View,
+  Image,
+  Text,
+  Pressable,
+  KeyboardAvoidingView,
+  Platform,
+} from "react-native";
 
-const bonusStyles = StyleSheet.create({
-  tinyLogo: {
-    width: 50,
-    height: 50,
-  },
-  subHeader: {
-    fontSize: 16,
-  }
-});
+import { SafeAreaView } from "react-native-safe-area-context";
+import { useState } from "react";
+import { useRouter } from "expo-router";
+import { themes } from "../../styles/themes";
+import createLoginStyles from "../../styles/style";
+
+
 
 export default function Welcome() {
   const theme = themes.blue;
@@ -19,34 +21,34 @@ export default function Welcome() {
   const router = useRouter();
 
 
-  function onSignUpPress() {
-    router.navigate('/signup');
-  }
-
   function onInviteCodePress() {
-    // To implement
+/*still gotta make this work */
   }
 
   function onLoginPress() {
-    router.navigate('/login');
+    router.navigate("/login");
   }
 
   return (
-    <View style={styles.container}>
-      <Image style={bonusStyles.tinyLogo} accessibilityLabel="hello hi" source={require("../../assets/images/favi.webp")}/>
-      <Text style={styles.title}>Welcome to GoodPuppy</Text>
-      <Text style={bonusStyles.subHeader}>
-        A place for pets: earn PuppyPoints, redeem rewards, and keep score together.
-      </Text>
-      <Pressable onPress={onSignUpPress}>
-        <Text>You can press me</Text>
-      </Pressable>
-      <Pressable onPress={onInviteCodePress}>
-        <Text>Please push my button~ (not implemented yet)</Text>
-      </Pressable>
-      <Pressable onPress={onLoginPress}>
-        <Text>I already have an account.</Text>
-      </Pressable>
-    </View>
+    <SafeAreaView style={{ flex: 1 }}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+        <View style={styles.container}>
+          <View style={styles.contain}>
+          <Image style={styles.logo} accessibilityLabel="goodpuppy logo" source={require("../../assets/images/favi.webp")}/>
+
+          <Text style={styles.title}>goodpuppy.app</Text>
+
+          <Text style={styles.subh}>a place to take care of your pets! 18+</Text>
+
+          <Pressable onPress={onLoginPress} accessibilityRole="button">
+            <Text style={styles.sectext}>
+              already have an account?
+            </Text>
+          </Pressable>
+
+          </View>
+        </View>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }
