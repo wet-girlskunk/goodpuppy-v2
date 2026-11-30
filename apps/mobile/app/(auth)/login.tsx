@@ -9,7 +9,7 @@ import createLoginStyles from "../../styles/style";
 export default function Login() {
   const { login } = useSession();
   {/* probably replace with user first then fallback to blue? */}
-  const theme = themes.pink;
+  const theme = themes.orange;
   const styles = createLoginStyles(theme);
   const [identity, setIdentity] = useState("");
   const [password, setPassword] = useState("");
@@ -28,6 +28,7 @@ export default function Login() {
         <Text style={styles.buttonText}>dev button</Text>
       </Pressable>
 
+  
       <Link style={styles.link} href="/signup">need an account?</Link>
     </View>
   );

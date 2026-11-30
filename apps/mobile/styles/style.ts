@@ -36,11 +36,12 @@ export default function createLoginStyles(theme: any) {
       fontSize: 16,
       fontFamily: "ComicRelief_400Regular",
       fontWeight: "600",
+      paddingVertical: 20,
     },
 
     input: {
       borderRadius: 4,
-      maxWidth: 450,
+      maxWidth: 400,
       width: "100%",
       height: 45,
       backgroundColor: theme.p,
@@ -68,10 +69,11 @@ export default function createLoginStyles(theme: any) {
     },
 
     subh: {
+      paddingTop: 20,
       fontSize: 16,
       textAlign: "center",
-      paddingVertical: 20,
       lineHeight: 24,
+      fontFamily: "ComicRelief_400Regular",
     },
 
     signupContainer: {
