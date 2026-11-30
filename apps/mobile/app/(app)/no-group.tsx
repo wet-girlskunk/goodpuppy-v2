@@ -15,7 +15,7 @@ import createLoginStyles from "../../styles/style";
 
 
 
-export default function Welcome() {
+export default function NoGroup() {
   const theme = themes.blue;
   const styles = createLoginStyles(theme);
   const router = useRouter();
