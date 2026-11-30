@@ -3,7 +3,7 @@ import { Link } from "expo-router";
 import { useSession } from "../../src/session";
 import { themes } from "../../styles/themes";
 import { useState } from "react";
-import createLoginStyles from "../../styles/styles";
+import createLoginStyles from "../../styles/style";
 
 
 export default function Login() {
