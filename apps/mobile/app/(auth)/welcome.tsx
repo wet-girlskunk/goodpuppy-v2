@@ -41,7 +41,7 @@ export default function Welcome() {
           <Text style={styles.subh}>a place to take care of your pets! 18+</Text>
 
           <Pressable onPress={onLoginPress} accessibilityRole="button">
-            <Text style={styles.sectext}>
+            <Text style={styles.link}>
               already have an account?
             </Text>
           </Pressable>

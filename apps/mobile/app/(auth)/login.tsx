@@ -25,7 +25,7 @@ export default function Login() {
 
       {/* dev button */}
       <Pressable style={styles.button} onPress={() => login("test@example.com", "password")}>
-        <Text style={styles.buttonText}>log in</Text>
+        <Text style={styles.buttonText}>dev button</Text>
       </Pressable>
 
       <Link style={styles.link} href="/signup">need an account?</Link>

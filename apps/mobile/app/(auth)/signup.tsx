@@ -1,64 +1,125 @@
-import { useState } from "react";
-import { Text, Button, StyleSheet, TextInput, Pressable } from "react-native";
-import { Link } from "expo-router";
-import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
-import { useSession } from "../../src/session";
+import { useState } from "react";
+import {
+  Text,
+  TextInput,
+  Pressable,
+  View,
+  Alert,
+} from "react-native";
+
+import { useRouter } from "expo-router";
+import {
+  SafeAreaProvider,
+  SafeAreaView,
+} from "react-native-safe-area-context";
+
 import { themes } from "../../styles/themes";
 import createLoginStyles from "../../styles/style";
 
-const bonusStyles = StyleSheet.create({
-  input: {
-    height: 40,
-    margin: 12,
-    borderWidth: 1,
-    padding: 10
-  },
-  label: {
-    fontSize: 12,
-  }
-});
+const ROLES = ["puppy", "owner"];
 
 export default function SignUp() {
-  const theme = themes.blue;
-  const styles = createLoginStyles(theme);
+const theme = themes.pink;
+const styles = createLoginStyles(theme);
+const router = useRouter();
+const [name, setName] = useState("");
+const [role, setRole] = useState<string | null>(null);
+const canContinue = name.trim().length > 0 && role !== null;
 
-  const { signup } = useSession();
+function onContinuePress() {
+   if (!name.trim() && !role) {
+     Alert.alert("pick", "enter name choose role");
+     return;
+   }
 
-  const [name, onChangeName] = useState('E.g. Luna');
+   if (!name.trim()) {
+     Alert.alert("pick", "name");
+     return;
+   }
 
-  function onContinuePress() {
-    // Load then next page where u putin username and password.
-  }
+   if (!role) {
+     Alert.alert("pick", "role");
+     return;
+   }
 
-  return (
-    <SafeAreaProvider>
-      <SafeAreaView style={styles.container}>
-        <Text style={styles.title}>
-          What's your name?
-        </Text>
-        <SafeAreaView style={styles.container}>
-          <Text style={bonusStyles.label}>
-            Your name
-          </Text>
-          <TextInput style={bonusStyles.input} onChangeText={onChangeName} value={name} />
-        </SafeAreaView>
-        <SafeAreaView style={styles.container}>
-          <Text style={bonusStyles.label}>
-            Pick your avatar
-          </Text>
-          <Text>CHOOSE YOUR COLOR</Text>
-        </SafeAreaView>
-        <SafeAreaView style={styles.container}>
-          <Text style={bonusStyles.label}>
-            Your Role
-          </Text>
-          <Text>TWO BUTTONS TO CHOOSE FROM CHOOSE YOUR FATE</Text>
-        </SafeAreaView>
-        <Pressable onPress={onContinuePress}>
-          <Text>Continue</Text>
-        </Pressable>
-      </SafeAreaView>
-    </SafeAreaProvider>
-  );
+   router.push({
+     pathname: "/signup-details",
+     params: {
+       name: name.trim(),
+       role,
+     },
+   });
+ }
+
+ return (
+   <SafeAreaProvider>
+     <SafeAreaView
+       style={{
+         flex: 1,
+         backgroundColor: theme.bg,
+       }}>
+       <View style={styles.signupContainer}>
+
+         <View style={styles.signupHeader}>
+           <Text style={styles.signupTitle}>
+             signup
+           </Text>
+         </View>
+
+         <View style={styles.section}>
+           <Text style={styles.label}>name</Text>
+
+           <TextInput style={styles.input} placeholder="enter name" value={name} onChangeText={setName} autoCapitalize="words" autoCorrect={false} returnKeyType="done" maxLength={30} />
+         </View>
+        {/* we add avatar stuff later prob */}
+
+         <View style={styles.section}>
+           <Text style={styles.label}>
+             role
+           </Text>
+
+           <View style={styles.roleContainer}>
+             {ROLES.map((item) => (
+               <Pressable key={item} onPress={() => setRole(item)}
+                 style={[
+                   styles.roleOption,
+                   role === item && styles.selectedRole,
+                 ]} accessibilityRole="radio" accessibilityState={{
+                   checked: role === item,
+                 }} >
+                 <Text style={styles.roleEmoji}>
+                   {item === "puppy" ? "🐶" : "🐾"}
+                 </Text>
+
+                 <Text
+                   style={[
+                     styles.roleText,
+                     role === item && styles.selectedRoleText,
+                   ]} >
+                   {item}
+                 </Text>
+               </Pressable>
+             ))}
+           </View>
+         </View>
+
+         <Pressable onPress={onContinuePress} disabled={!canContinue}
+           style={[
+             styles.continueButton,
+             !canContinue && styles.disabledButton,
+           ]}>
+           <Text style={styles.CT}>
+             continue
+           </Text>
+         </Pressable>
+
+         <Text style={styles.footer}>
+           footer shit
+         </Text>
+
+       </View>
+     </SafeAreaView>
+   </SafeAreaProvider>
+ );
 }
