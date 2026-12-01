@@ -64,6 +64,8 @@ export default function SignUpDetails() {
         email: email,
         password: password,
         passwordConfirm: passwordConfirm,
+        avatar_key: "default", // TODO: this is placeholder value
+        lang: "en" // TODO: this is placeholder value twoo
       })
     };
 
