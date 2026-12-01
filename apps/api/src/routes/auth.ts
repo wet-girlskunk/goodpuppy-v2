@@ -15,7 +15,7 @@ function userRecord(u: typeof users.$inferSelect) {
     return safe;
 }
 
-router.post("/api/collections/users/auth-with-password", async (req, res) => {
+router.post("/api/account/login", async (req, res) => {
     const parsed = LoginSchema.safeParse(req.body);
     if (!parsed.success) return res.status(400).json({message:"Failed to authenticate", data:{}});
 
@@ -31,7 +31,7 @@ router.post("/api/collections/users/auth-with-password", async (req, res) => {
     res.json({token, record:userRecord(user)}); // only ever return from userRecord() as this strips password 
 });
 
-router.post("/api/collections/users/records", async (req, res) => {
+router.post("/api/account/signup", async (req, res) => {
     const parsed = RegisterSchema.safeParse(req.body);
     if (!parsed.success) {
         const data: Record<string, {message:string}> = {};
@@ -53,7 +53,7 @@ router.post("/api/collections/users/records", async (req, res) => {
     res.status(200).json(userRecord(user)); // strip password again
 });
 
-router.post("/api/collections/users/auth-refresh", requireAuth, async (req, res) => {
+router.post("/api/account/refresh", requireAuth, async (req, res) => {
   const [user] = await db.select().from(users).where(eq(users.id, req.userId!)).limit(1);
   if (!user || user.tokenVersion !== req.tokenVersion) return res.status(401).json({message: "Failed to authenticate", data: {}}); //invalid after pw reset
 
