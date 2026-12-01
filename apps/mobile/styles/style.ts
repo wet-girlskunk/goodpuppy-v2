@@ -240,5 +240,28 @@ export default function createLoginStyles(theme: any) {
     color: theme.t,
   },
 
+  login: {
+    flex: 1,
+    height: 50,
+    marginVertical: 0,
+    paddingVertical: 0,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  loginc: {
+    flexDirection: "row",
+    width: "100%",
+    gap: 8,
+    alignItems: "center",
+    marginTop: 8,
+  },
+
+  two: {
+    flex: 4,
+    height: 50,
+    marginVertical: 0,
+  }
+
   });
 }

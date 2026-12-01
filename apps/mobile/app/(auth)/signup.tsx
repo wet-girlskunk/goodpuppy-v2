@@ -51,11 +51,7 @@ export default function SignUp() {
   }
 
   return (
-    <SafeAreaView
-      style={{
-        flex: 1,
-        backgroundColor: theme.bg,
-      }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg }}>
       <View style={styles.signupContainer}>
 
         <View>
