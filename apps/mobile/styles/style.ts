@@ -44,7 +44,7 @@ export default function createLoginStyles(theme: any) {
       maxWidth: 400,
       width: "100%",
       height: 45,
-      backgroundColor: theme.p,
+      backgroundColor: theme.p5,
       color: theme.t,
       fontFamily: "ComicRelief_400Regular",
       paddingHorizontal: 12,

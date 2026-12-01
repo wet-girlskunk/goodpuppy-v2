@@ -1,15 +1,34 @@
 
-import { View, Text } from "react-native";
+import { View, Text, Pressable, TextInput } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { useState } from "react";
 import { themes } from "../../styles/themes";
 import createLoginStyles from "../../styles/style";
 
 export default function NoGroup() {
   const theme = themes.blue;
   const styles = createLoginStyles(theme);
+  const [text, setText] = useState("");
+
+  function onCreatePress() {
+    /* still gotta make this work */
+  }
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>create group</Text>
-    </View>
+    <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg }}>
+      <View style={styles.signupContainer}>
+        <View>
+          <Text style={styles.h2}>create group</Text>
+
+          <TextInput style={styles.input} placeholder="enter group name" value={text} onChangeText={setText} />
+
+          <Pressable style={styles.button} onPress={onCreatePress} accessibilityRole="button">
+            <Text style={styles.buttonText}>
+              ok!
+            </Text>
+          </Pressable>
+        </View>
+      </View>
+    </SafeAreaView>
   );
 }

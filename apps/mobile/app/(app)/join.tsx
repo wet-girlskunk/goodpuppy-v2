@@ -1,15 +1,36 @@
 
-import { View, Text } from "react-native";
+import { View, Text, Pressable, TextInput } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { useRouter } from "expo-router";
+import { useState } from "react";
 import { themes } from "../../styles/themes";
 import createLoginStyles from "../../styles/style";
 
 export default function NoGroup() {
   const theme = themes.blue;
   const styles = createLoginStyles(theme);
+  const router = useRouter();
+  const [text, setText] = useState("");
+
+  function onJoinPress() {
+    router.navigate("/create");
+  }
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>join group</Text>
-    </View>
+    <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg }}>
+      <View style={styles.signupContainer}>
+        <View>
+          <Text style={styles.h2}>join group</Text>
+
+          <TextInput style={styles.input} placeholder="enter code" value={text} onChangeText={setText} />
+
+          <Pressable style={styles.button} onPress={onJoinPress} accessibilityRole="button">
+            <Text style={styles.buttonText}>
+              ok!
+            </Text>
+          </Pressable>
+        </View>
+      </View>
+    </SafeAreaView>
   );
 }

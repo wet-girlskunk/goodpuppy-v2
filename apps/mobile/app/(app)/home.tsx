@@ -55,14 +55,12 @@ export default function Home() {
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg, }} >
       <View style={styles.signupContainer}>
 
-        {/* header */}
         <View>
           <Text style={styles.h2}>
             {role === "owner" ? "owner dashboard" : "pet dashboard"}
           </Text>
         </View>
 
-        {/* dashboard sections */}
         <Hell role={role} />
 
       </View>
