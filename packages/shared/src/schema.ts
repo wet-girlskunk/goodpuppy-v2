@@ -38,6 +38,8 @@ export const GroupMembershipSchema = z.object({
   role: RoleSchema,
   petLabel: z.string(), // "puppy" | "kitty" | "bunny" | "owner" etc, purely cosmetic
   name: z.string(), // display name snapshot, avoids joining users
+                    // make sure we dont use soulkiller on this 1
+                    // know it can cause issues later down the line but i think we're in the clear
   joinedAt: z.string(),
   leftAt: z.string().nullable(),
 });

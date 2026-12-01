@@ -15,7 +15,6 @@ import { themes } from "../../styles/themes";
 import createLoginStyles from "../../styles/style";
 
 
-
 export default function NoGroup() {
 const theme = themes.blue;
 const styles = createLoginStyles(theme);

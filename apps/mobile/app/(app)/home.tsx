@@ -1,54 +1,58 @@
-
-import { View, Text } from "react-native";
-import { useSession } from "../../src/session";
+import { View, Text, ScrollView } from "react-native";
 import { themes } from "../../styles/themes";
 import createLoginStyles from "../../styles/style";
 
-// needs to be real api call
-const role: "owner" | "pet" = "owner";
+const theme = themes.blue;
+const styles = createLoginStyles(theme);
 
-const OwnerHome = () => (
-  <View>
-    <Text>section 1</Text>
-    <Text>section 2</Text>
-    <Text>section 3</Text>
-    <Text>section 4</Text>
-  </View>
-);
+type Role = "owner" | "pet";
 
-const PetHome = () => (
-  <View>
-    <Text>section 1</Text>
-    <Text>section 2</Text>
-    <Text>section 3</Text>
-  </View>
-);
+const sections = {
+  owner: [
+    { id: "1", title: "test 1" },
+    { id: "2", title: "test 2" },
+  ],
+  pet: [
+    { id: "1", title: "test 1" },
+    { id: "2", title: "test 2" },
+  ],
+};
+
+function Ouuu({
+  title,
+}: {
+  title: string;
+}) {
+  return (
+    <View style={styles.contain2}>
+      <Text style={styles.tits}>{title}</Text>
+    </View>
+  );
+}
+
+function Hell({ role }: { role: Role }) {
+  return (
+    <ScrollView style={{ width: "100%" }}
+      contentContainerStyle={{ alignItems: "center", paddingVertical: 20, paddingBottom: 100,
+      }} showsVerticalScrollIndicator={false} >
+      {sections[role].map((section) => (
+        <Ouuu key={section.id} title={section.title} />
+      ))}
+    </ScrollView>
+  );
+}
 
 export default function Home() {
-  const theme = themes.blue;
-  const styles = createLoginStyles(theme);
+  // temp
+  const role: Role = "owner";
 
   return (
     <View style={styles.container}>
       <Text style={styles.title}>
-        {role}
+        {role === "owner" ? "owner dashboard" : "pet dashboard"}
       </Text>
 
-      {role === "owner" ? (
-    <View style={styles.container}>
-      <Text style={styles.title}>owner stuff</Text>
-      <Text style={styles.subh}>fuck</Text>
-
-      <OwnerHome />
-    </View>
-  ) : (
-    <View style={styles.container}>
-      <Text style={styles.title}>pet stuff</Text>
-      <Text style={styles.subh}>shit</Text>
-
-      <PetHome />
-    </View>
-  )}
+      <Hell role={role} />
     </View>
   );
 }

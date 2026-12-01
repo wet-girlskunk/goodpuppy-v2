@@ -61,6 +61,28 @@ export default function createLoginStyles(theme: any) {
       paddingHorizontal: 20,
     },
 
+    contain2: {
+      width: "100%",
+      maxWidth: 450,
+      minHeight: 100,
+      alignSelf: "center",
+      justifyContent: "center",
+      alignItems: "flex-start",
+      padding: 20,
+      marginBottom: 16,
+      borderWidth: 1.5,
+      borderColor: theme.p,
+      borderRadius: 4,
+      backgroundColor: theme.p,
+    },
+
+    tits: {
+      fontFamily: "ComicRelief_400Regular",
+      fontSize: 18,
+      fontWeight: "bold",
+      color: theme.t,
+    },
+
     logo: {
       width: 200,
       height: 200,
