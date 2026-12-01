@@ -59,7 +59,8 @@ export default function SignUpDetails() {
     };
 
     try {
-      const response = await fetch('/api/collections/users/records', requestOptions)
+      const url = new URL(`${window.location.protocol}//${window.location.hostname}:3000/api/account/signup`);
+      const response = await fetch(url, requestOptions)
 
       if (!response.ok) {
         Alert.alert("oops", `Something went wrong creating the account.\nResponse status: ${response.status}`);
