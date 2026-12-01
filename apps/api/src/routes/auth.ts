@@ -43,13 +43,13 @@ router.post("/api/account/signup", async (req, res) => {
     const {email, password, name, avatar_key, lang} = parsed.data; // avatar key likely to become 'theme' or similar in 2.1 or 3.0
     const [existingRecord] = await db.select().from(users).where(eq(users.email, email)).limit(1);
     if (existingRecord) return res.status(400).json({error: "validation_error", fields: { email: "Email already in use"}});
-
+    
     const hash = await bcrypt.hash(password, 12); // 12 throughout, in-line w/ legay pocketbase system
     const [user] = await db.insert(users).values({id: randomUUID(), email, password: hash, name, avatarKey: avatar_key, lang: "en", verified: false, tokenVersion: 0}).returning(); // currently only english available, so no point sending anything else. can be changed later if we get translators
     // user.created now defaults to PG's now()
+    const token = sign({id: user.id, tokenVersion:user.tokenVersion});
 
-
-    res.status(201).json({user: userRecord(user)}); // strip password again
+    res.status(201).json({token, user: userRecord(user)}); // strip password again
 });
 
 router.post("/api/account/refresh", requireAuth, async (req, res) => {
