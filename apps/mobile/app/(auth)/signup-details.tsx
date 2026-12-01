@@ -146,7 +146,7 @@ export default function SignUpDetails() {
           </View>
 
           <View style={styles.section}>
-            <Text>By clicking submit, I accept the <Link href="/terms" style={styles.link}>terms</Link> and <Link href="/privacy" style={styles.link}>privacy policy</Link>.</Text>
+            <Text style={styles.label}>By clicking submit, I accept the <Link href="/terms" style={styles.link}>terms</Link> and <Link href="/privacy" style={styles.link}>privacy policy</Link>.</Text>
           </View>
 
           <Pressable onPress={onSubmitPress} disabled={!canContinue}
