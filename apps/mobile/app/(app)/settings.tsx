@@ -53,7 +53,7 @@ export default function NoGroup() {
             <Text style={styles.tits}>change theme</Text>
 
             {Object.keys(themes).map((item) => (
-              <Pressable key={item} style={[ styles.button, themeName === item && styles.selectedRole, ]} onPress={() => setThemeName(item as keyof typeof themes)} >
+              <Pressable key={item} style={({ pressed }) => [ styles.button, themeName === item && styles.selectedRole, pressed && styles.buttonPressed, ]} onPress={() => setThemeName(item as keyof typeof themes)} >
                 <Text style={styles.buttonText}>
                   {item}
                 </Text>

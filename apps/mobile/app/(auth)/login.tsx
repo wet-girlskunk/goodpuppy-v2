@@ -31,25 +31,20 @@ export default function Login() {
         <View>
           <Text style={styles.h2}>login</Text>
 
-          <TextInput
-            style={styles.input}
-            placeholder="email address"
-            value={identity}
-            onChangeText={setIdentity} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
-
+<TextInput style={styles.input} placeholder="email address" value={identity} onChangeText={setIdentity} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
           <View
             style={styles.loginc}>
             <TextInput style={[styles.input, styles.two]} placeholder="password" value={password} onChangeText={setPassword} secureTextEntry autoComplete="current-password" />
 
             <Pressable
-              style={[styles.button, styles.login]}
+              style={({ pressed }) => [ styles.button, styles.login, pressed && styles.buttonPressed, ]}
               onPress={onLoginPress} accessibilityRole="button" >
               <Text style={styles.buttonText}>log in</Text>
             </Pressable>
           </View>
 
           {/* dev button */}
-          <Pressable style={styles.button} onPress={onDevLoginPress} accessibilityRole="button">
+          <Pressable style={({ pressed }) => [ styles.button, pressed && styles.buttonPressed, ]} onPress={onDevLoginPress} accessibilityRole="button">
             <Text style={styles.buttonText}>dev button</Text>
           </Pressable>
 

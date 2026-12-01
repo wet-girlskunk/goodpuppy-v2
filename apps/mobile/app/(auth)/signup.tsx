@@ -74,26 +74,15 @@ export default function SignUp() {
 
           <View style={styles.roleContainer}>
             {ROLES.map((item) => (
-              <Pressable
-                key={item}
-                onPress={() => setRole(item)}
-                style={[
-                  styles.roleOption,
-                  role === item && styles.selectedRole,
-                ]}
+              <Pressable key={item} onPress={() => setRole(item)} style={({ pressed }) => [ styles.roleOption, role === item && styles.selectedRole, pressed && styles.buttonPressed, ]}
                 accessibilityRole="radio"
                 accessibilityState={{
-                  checked: role === item,
-                }} >
+                  checked: role === item, }} >
                 <Text style={styles.roleEmoji}>
                   {item === "puppy" ? "🐶" : "🐾"}
                 </Text>
 
-                <Text
-                  style={[
-                    styles.roleText,
-                    role === item && styles.selectedRoleText,
-                  ]} >
+                <Text style={[ styles.roleText, role === item && styles.selectedRoleText, ]} >
                   {item}
                 </Text>
               </Pressable>
@@ -101,11 +90,7 @@ export default function SignUp() {
           </View>
         </View>
 
-        <Pressable onPress={onContinuePress} disabled={!canContinue}
-          style={[
-            styles.continueButton,
-            !canContinue && styles.disabledButton,
-          ]}>
+        <Pressable onPress={onContinuePress} disabled={!canContinue} style={({ pressed }) => [ styles.continueButton, !canContinue && styles.disabledButton, pressed && canContinue && styles.buttonPressed, ]}>
           <Text style={styles.CT}>
             continue
           </Text>

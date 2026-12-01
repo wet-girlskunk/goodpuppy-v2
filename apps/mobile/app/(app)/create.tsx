@@ -24,7 +24,8 @@ export default function NoGroup() {
 
           <TextInput style={styles.input} placeholder="enter group name" value={text} onChangeText={setText} />
 
-          <Pressable style={styles.button} onPress={onCreatePress} accessibilityRole="button">
+          <Pressable style={({ pressed }) => [ styles.button, pressed && styles.buttonPressed, ]} onPress={onCreatePress} accessibilityRole="button" >
+            
             <Text style={styles.buttonText}>
               ok!
             </Text>

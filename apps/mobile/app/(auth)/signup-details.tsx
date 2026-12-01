@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import {
   Text,
@@ -50,7 +51,7 @@ export default function SignUpDetails() {
   const canTryContinue = isAdult && email != "" && password != "" && passwordConfirm != "";
 
   function emailValid() {
-    return email.match(/^((?!\.)[\w\-_.]*[^.])(@\w+)(\.\w+(\.\w+)?[^.\W])$/gm); // regex yoinked from the first google result I found
+    return email.match(/^((?!\.)[\w\-\_.]*[^.])(@\w+)(\.\w+(\.\w+)?[^.\W])$/gm); // regex yoinked from the first google result I found
   }
 
   function passwordValid() {
@@ -60,7 +61,7 @@ export default function SignUpDetails() {
     // - at least one lowercase English letter
     // - at least one digit
     // - at least one special character
-    return password.match(/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/); // regex yoinked from the first google result I found.
+    return password.match(/^(?=.\*?[A-Z])(?=.\*?[a-z])(?=.\*?[0-9])(?=.\*?[#?!@$%^&\*-]).{8,}$/); // regex yoinked from the first google result I found.
   }
 
   function passwordsMatch() {
@@ -88,8 +89,8 @@ export default function SignUpDetails() {
       if (!password.match(/[0-9]/)) {
         errors.push("Must contain at least one digit (0-9)")
       }
-      if (!password.match(/[#?!@$%^&*-]/)) {
-        errors.push("Must contain at least one special character (#?!@$%^&*-)")
+      if (!password.match(/[#?!@$%^&\*-]/)) {
+        errors.push("Must contain at least one special character (#?!@$%^&\*-)")
       }
       setPasswordError(errors.join("\n"));
     } else {
@@ -176,14 +177,14 @@ export default function SignUpDetails() {
           <View style={styles.section}>
             <Text style={styles.label}>password</Text>
 
-            <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={password} onChangeText={setPassword} onBlur={validateForm} autoComplete="new-password" />
+            <TextInput style={styles.input} placeholder="*******" secureTextEntry={true} value={password} onChangeText={setPassword} onBlur={validateForm} autoComplete="new-password" />
             {(passwordError != "") && <Text style={bonusStyles.formInputErrorMessage}>{passwordError}</Text>}
           </View>
 
           <View style={styles.section}>
             <Text style={styles.label}>confirm password</Text>
 
-            <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={passwordConfirm} onChangeText={setPasswordConfirm} onBlur={validateForm} autoComplete="new-password" />
+            <TextInput style={styles.input} placeholder="*******" secureTextEntry={true} value={passwordConfirm} onChangeText={setPasswordConfirm} onBlur={validateForm} autoComplete="new-password" />
             {(passwordConfirmError != "") && <Text style={bonusStyles.formInputErrorMessage}>{passwordConfirmError}</Text>}
           </View>
 
@@ -200,9 +201,10 @@ export default function SignUpDetails() {
           </View>
 
           <Pressable onPress={onSubmitPress} disabled={!canTryContinue}
-            style={[
+            style={({ pressed }) => [
               styles.continueButton,
               !canTryContinue && styles.disabledButton,
+              pressed && canTryContinue && styles.buttonPressed,
             ]}>
             <Text style={styles.CT}>
               submit

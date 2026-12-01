@@ -18,18 +18,28 @@ export default function createLoginStyles(theme: any) {
       color: theme.t,
     },
 
+    
     button: {
       borderRadius: 4,
       marginTop: 10,
       backgroundColor: theme.p,
       padding: 12,
+      shadowOpacity: 1,
+      shadowRadius: 0,
+      elevation: 4,
+    },
+        
+    buttonPressed: {
+      opacity: 0.8,
     },
 
     buttonText: {
       fontFamily: "ComicRelief_400Regular",
       color: theme.t,
       fontSize: 16,
+      fontWeight: "bold",
     },
+
 
     link: {
       color: theme.p,
@@ -40,7 +50,6 @@ export default function createLoginStyles(theme: any) {
     },
 
     input: {
-      borderRadius: 4,
       maxWidth: 400,
       width: "100%",
       height: 45,
@@ -49,6 +58,9 @@ export default function createLoginStyles(theme: any) {
       fontFamily: "ComicRelief_400Regular",
       paddingHorizontal: 12,
       marginTop: 12,
+      borderWidth: 2,
+      borderColor: theme.p,
+      borderRadius: 4,
     },
 
     contain: {
@@ -254,7 +266,7 @@ export default function createLoginStyles(theme: any) {
     width: "100%",
     gap: 8,
     alignItems: "center",
-    marginTop: 8,
+    marginTop: 4,
   },
 
   two: {

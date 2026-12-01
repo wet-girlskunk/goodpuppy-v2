@@ -8,12 +8,12 @@ const ThemeContext = createContext<{
   themeName: ThemeName;
   setThemeName: (name: ThemeName) => void;
 }>({
-  themeName: "blue",
+  themeName: "pink",
   setThemeName: () => {},
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [themeName, setThemeName] = useState<ThemeName>("blue");
+  const [themeName, setThemeName] = useState<ThemeName>("pink");
 
   return (
     <ThemeContext.Provider value={{ themeName, setThemeName }}>

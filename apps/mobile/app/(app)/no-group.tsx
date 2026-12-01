@@ -59,19 +59,37 @@ export default function NoGroup() {
               would you like to...
             </Text>
 
-            <Pressable style={styles.button} onPress={onJoinPress} accessibilityRole="button" >
+            <Pressable
+              style={({ pressed }) => [
+                styles.button,
+                pressed && styles.buttonPressed,
+              ]}
+              onPress={onJoinPress}
+              accessibilityRole="button" >
               <Text style={styles.buttonText}>
                 join one
               </Text>
             </Pressable>
 
-            <Pressable style={styles.button} onPress={onCreatePress} accessibilityRole="button">
+            <Pressable
+              style={({ pressed }) => [
+                styles.button,
+                pressed && styles.buttonPressed,
+              ]}
+              onPress={onCreatePress}
+              accessibilityRole="button">
               <Text style={styles.buttonText}>
                 create one
               </Text>
             </Pressable>
 
-            <Pressable style={styles.button} onPress={superCoolDevButton} accessibilityRole="button" >
+            <Pressable
+              style={({ pressed }) => [
+                styles.button,
+                pressed && styles.buttonPressed,
+              ]}
+              onPress={superCoolDevButton}
+              accessibilityRole="button" >
               <Text style={styles.buttonText}>
                 riley's extra-cool dev button
               </Text>

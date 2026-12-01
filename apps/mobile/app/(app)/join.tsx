@@ -26,7 +26,7 @@ export default function NoGroup() {
 
           <TextInput style={styles.input} placeholder="enter code" value={text} onChangeText={setText} />
 
-          <Pressable style={styles.button} onPress={onJoinPress} accessibilityRole="button">
+          <Pressable style={({ pressed }) => [ styles.button, pressed && styles.buttonPressed, ]} onPress={onJoinPress} accessibilityRole="button" >
             <Text style={styles.buttonText}>
               ok!
             </Text>
