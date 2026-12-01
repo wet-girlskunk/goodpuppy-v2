@@ -30,6 +30,12 @@ export const GroupSchema = z.object({
 });
 export type Group = z.infer<typeof GroupSchema>;
 
+export const CreateGroupSchema = z.object({
+  name: z.string(),
+  currency: z.string(),
+})
+export type CreateGroup = z.infer<typeof CreateGroupSchema>;
+
 //membership of a group
 export const GroupMembershipSchema = z.object({
   membershipId: z.string().uuid(),
@@ -106,4 +112,5 @@ export const GivePointsSchema = z.object({
   memberId: z.string().uuid(), // the receiving membershipId (givenTo)
   amount: z.number().int(), // maybe add rules/amounts? fits better with original sticker system. ±1, ±5, ±10, ±50 etc
   reason: z.string().min(1).max(200),
+  type: LedgerTypeSchema,
 });
