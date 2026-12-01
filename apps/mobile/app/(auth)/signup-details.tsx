@@ -23,7 +23,7 @@ import { themes } from "../../styles/themes";
 import createLoginStyles from "../../styles/style";
 
 export default function SignUpDetails() {
-  const theme = themes.pink;
+  const theme = themes.blue;
   const styles = createLoginStyles(theme);
   const router = useRouter();
   const { name, role } = useLocalSearchParams<{ name?: string; role?: string }>();

@@ -17,7 +17,7 @@ import createLoginStyles from "../../styles/style";
 const ROLES = ["puppy", "owner"];
 
 export default function SignUp() {
-  const theme = themes.pink;
+  const theme = themes.blue;
   const styles = createLoginStyles(theme);
   const router = useRouter();
   const [name, setName] = useState("");
