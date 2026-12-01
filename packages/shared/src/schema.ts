@@ -30,6 +30,12 @@ export const GroupSchema = z.object({
 });
 export type Group = z.infer<typeof GroupSchema>;
 
+export const CreateGroupSchema = z.object({
+  name: z.string(),
+  currency: z.string(),
+})
+export type CreateGroup = z.infer<typeof CreateGroupSchema>;
+
 //membership of a group
 export const GroupMembershipSchema = z.object({
   membershipId: z.string().uuid(),
