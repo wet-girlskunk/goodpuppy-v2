@@ -113,4 +113,5 @@ export const GivePointsSchema = z.object({
   amount: z.number().int(), // maybe add rules/amounts? fits better with original sticker system. ±1, ±5, ±10, ±50 etc
   reason: z.string().min(1).max(200),
   type: LedgerTypeSchema,
+  groupId: z.string().uuid(),
 });
