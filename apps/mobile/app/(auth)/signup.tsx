@@ -77,11 +77,15 @@ export default function SignUp() {
 
           <View style={styles.roleContainer}>
             {ROLES.map((item) => (
-              <Pressable key={item} onPress={() => setRole(item)}
+              <Pressable
+                key={item}
+                onPress={() => setRole(item)}
                 style={[
                   styles.roleOption,
                   role === item && styles.selectedRole,
-                ]} accessibilityRole="radio" accessibilityState={{
+                ]}
+                accessibilityRole="radio"
+                accessibilityState={{
                   checked: role === item,
                 }} >
                 <Text style={styles.roleEmoji}>
