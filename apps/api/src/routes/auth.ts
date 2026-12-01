@@ -51,6 +51,14 @@ router.post("/api/collections/users/records", async (req, res) => {
 
 
     res.status(200).json(userRecord(user)); // strip password again
-})
+});
+
+router.post("/api/collections/users/auth-refresh", requireAuth, async (req, res) => {
+  const [user] = await db.select().from(users).where(eq(users.id, req.userId!)).limit(1);
+  if (!user || user.tokenVersion !== req.tokenVersion) return res.status(401).json({message: "Failed to authenticate", data: {}}); //invalid after pw reset
+
+  const token = sign({id: user.id, tokenVersion: user.tokenVersion});
+  res.json({ token, record: userRecord(user) });
+});
 
 export default router;
