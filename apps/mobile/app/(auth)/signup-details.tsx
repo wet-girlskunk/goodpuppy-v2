@@ -6,6 +6,9 @@ import {
   View,
   Alert,
   Switch,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
 } from "react-native";
 
 import {
@@ -26,8 +29,9 @@ export default function SignUpDetails() {
   const { name, role } = useLocalSearchParams<{ name?: string; role?: string }>();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [passwordConfirm, setPasswordConfirm] = useState("");
   const [isAdult, setIsAdult] = useState(false);
-  const canContinue = isAdult && emailValid() && passwordValid(); // TODO: email & pw validation
+  const canContinue = isAdult && emailValid() && passwordValid() && passwordsMatch(); // TODO: email & pw validation
 
   function emailValid() {
     return email.match(/^((?!\.)[\w\-_.]*[^.])(@\w+)(\.\w+(\.\w+)?[^.\W])$/gm); // regex yoinked from the first google result I found
@@ -46,6 +50,10 @@ export default function SignUpDetails() {
     //   maybe just split up all the regex parts and track an error state in the signup form.
   }
 
+  function passwordsMatch() {
+    return password == passwordConfirm;
+  }
+
   async function postAccount() {
     const requestOptions = {
       method: 'POST',
@@ -55,11 +63,13 @@ export default function SignUpDetails() {
         role: role,
         email: email,
         password: password,
+        passwordConfirm: passwordConfirm,
       })
     };
 
     try {
-      const response = await fetch('/api/collections/users/records', requestOptions)
+      const url = new URL(`${window.location.protocol}//${window.location.hostname}:3000/api/account/signup`);
+      const response = await fetch(url, requestOptions)
 
       if (!response.ok) {
         Alert.alert("oops", `Something went wrong creating the account.\nResponse status: ${response.status}`);
@@ -97,48 +107,57 @@ export default function SignUpDetails() {
         flex: 1,
         backgroundColor: theme.bg,
       }}>
-      <View style={styles.signupContainer}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
 
-        <View>
-          <Text style={styles.h2}>
-            signup part two
-          </Text>
-        </View>
+        <ScrollView style={styles.signupContainer}>
 
-        <View style={styles.section}>
-          <Text style={styles.label}>email</Text>
+          <View>
+            <Text style={styles.h2}>
+              signup part two
+            </Text>
+          </View>
 
-          <TextInput style={styles.input} placeholder="enter email" value={email} onChangeText={setEmail} autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect={false} />
-        </View>
+          <View style={styles.section}>
+            <Text style={styles.label}>email</Text>
 
-        <View style={styles.section}>
-          <Text style={styles.label}>password</Text>
+            <TextInput style={styles.input} placeholder="enter email" value={email} onChangeText={setEmail} autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect={false} />
+          </View>
 
-          <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={password} onChangeText={setPassword} autoComplete="new-password" />
-        </View>
+          <View style={styles.section}>
+            <Text style={styles.label}>password</Text>
 
-        <View style={styles.section}>
-          <Switch value={isAdult} onValueChange={setIsAdult} />
+            <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={password} onChangeText={setPassword} autoComplete="new-password" />
+          </View>
 
-          <Text style={styles.label}>
-            I am 18 years or older.
-          </Text>
-        </View>
+          <View style={styles.section}>
+            <Text style={styles.label}>confirm password</Text>
 
-        <View style={styles.section}>
-          <Text>By clicking submit, I accept the <Link href="/terms" style={styles.link}>terms</Link> and <Link href="/privacy" style={styles.link}>privacy policy</Link>.</Text>
-        </View>
+            <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={passwordConfirm} onChangeText={setPasswordConfirm} autoComplete="new-password" />
+          </View>
 
-        <Pressable onPress={onSubmitPress} disabled={!canContinue}
-          style={[
-            styles.continueButton,
-            !canContinue && styles.disabledButton,
-          ]}>
-          <Text style={styles.CT}>
-            submit
-          </Text>
-        </Pressable>
-      </View>
+          <View style={styles.section}>
+            <Switch value={isAdult} onValueChange={setIsAdult} />
+
+            <Text style={styles.label}>
+              I am 18 years or older.
+            </Text>
+          </View>
+
+          <View style={styles.section}>
+            <Text>By clicking submit, I accept the <Link href="/terms" style={styles.link}>terms</Link> and <Link href="/privacy" style={styles.link}>privacy policy</Link>.</Text>
+          </View>
+
+          <Pressable onPress={onSubmitPress} disabled={!canContinue}
+            style={[
+              styles.continueButton,
+              !canContinue && styles.disabledButton,
+            ]}>
+            <Text style={styles.CT}>
+              submit
+            </Text>
+          </Pressable>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   )
 }
