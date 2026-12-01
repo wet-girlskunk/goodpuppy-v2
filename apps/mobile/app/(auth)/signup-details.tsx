@@ -47,13 +47,36 @@ export default function SignUpDetails() {
   const [passwordConfirm, setPasswordConfirm] = useState("");
   const [passwordConfirmError, setPasswordConfirmError] = useState("");
   const [isAdult, setIsAdult] = useState(false);
-  const canTryContinue = isAdult && email != "" && password != "" && passwordConfirm != "";
 
-  function emailValid() {
+  const canTryContinue =
+    isAdult &&
+    email != "" &&
+    password != "" &&
+    passwordConfirm != "" &&
+    isEmailValid(email) &&
+    isPasswordValid(password) &&
+    isPasswordsMatch(password, passwordConfirm);
+
+  // ----- Email -----
+  function isEmailValid(email: string) {
     return email.match(/^((?!\.)[\w\-_.]*[^.])(@\w+)(\.\w+(\.\w+)?[^.\W])$/gm); // regex yoinked from the first google result I found
   }
 
-  function passwordValid() {
+  function validateEmail(email: string) {
+    if (email != "" && !isEmailValid(email)) {
+      setEmailError("Email invalid");
+    } else {
+      setEmailError("");
+    }
+  }
+
+  function handleEmailChange(newText: string) {
+    validateEmail(newText);
+    setEmail(newText);
+  }
+
+  // ----- Password -----
+  function isPasswordValid(password: string) {
     // Requires:
     // - at least 8 characters
     // - at least one uppercase English letter
@@ -63,18 +86,8 @@ export default function SignUpDetails() {
     return password.match(/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/); // regex yoinked from the first google result I found.
   }
 
-  function passwordsMatch() {
-    return password == passwordConfirm;
-  }
-
-  function validateForm() {
-    if (email != "" && !emailValid()) {
-      setEmailError("Email invalid");
-    } else {
-      setEmailError("");
-    }
-
-    if (password != "" && !passwordValid()) {
+  function validatePassword(password: string) {
+    if (password != "" && !isPasswordValid(password)) {
       let errors: string[] = [];
       if (password.length < 8) {
         errors.push("Must be at least 8 characters");
@@ -95,14 +108,41 @@ export default function SignUpDetails() {
     } else {
       setPasswordError("");
     }
+  }
 
-    if (passwordConfirm != "" && !passwordsMatch()) {
+  function handlePasswordChange(newText: string) {
+    validatePassword(newText);
+    if (passwordConfirm != "") { // passwordConfirm validation depends on password so lets check that too if its been filled in.
+      validatePasswordConfirm(newText, passwordConfirm);
+    }
+    setPassword(newText);
+  }
+
+  // ----- passwordConfirm -----
+  function isPasswordsMatch(password: string, passwordConfirm: string) {
+    return password == passwordConfirm;
+  }
+
+  function validatePasswordConfirm(password: string, passwordConfirm: string) {
+    if (passwordConfirm != "" && !isPasswordsMatch(password, passwordConfirm)) {
       setPasswordConfirmError("Passwords don't match");
     } else {
       setPasswordConfirmError("");
     }
+  }
 
-    return (!!(isAdult && emailValid() && passwordValid() && passwordsMatch()));
+  function handlePasswordConfirmChange(newText: string) {
+    validatePasswordConfirm(password, newText);
+    setPasswordConfirm(newText);
+  }
+
+  // ----- the rest -----
+  function validateForm() {
+    validateEmail(email);
+    validatePassword(password);
+    validatePasswordConfirm(password, passwordConfirm);
+
+    return (!!(isAdult && isEmailValid(email) && isPasswordValid(password) && isPasswordsMatch(password, passwordConfirm)));
   }
 
   async function postAccount() {
@@ -169,21 +209,21 @@ export default function SignUpDetails() {
           <View style={styles.section}>
             <Text style={styles.label}>email</Text>
 
-            <TextInput style={styles.input} placeholder="enter email" value={email} onChangeText={setEmail} onBlur={validateForm} autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect={false} />
+            <TextInput style={styles.input} placeholder="enter email" value={email} onChangeText={handleEmailChange} autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect={false} />
             {(emailError != "") && <Text style={bonusStyles.formInputErrorMessage}>{emailError}</Text>}
           </View>
 
           <View style={styles.section}>
             <Text style={styles.label}>password</Text>
 
-            <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={password} onChangeText={setPassword} onBlur={validateForm} autoComplete="new-password" />
+            <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={password} onChangeText={handlePasswordChange} autoComplete="new-password" />
             {(passwordError != "") && <Text style={bonusStyles.formInputErrorMessage}>{passwordError}</Text>}
           </View>
 
           <View style={styles.section}>
             <Text style={styles.label}>confirm password</Text>
 
-            <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={passwordConfirm} onChangeText={setPasswordConfirm} onBlur={validateForm} autoComplete="new-password" />
+            <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={passwordConfirm} onChangeText={handlePasswordConfirmChange} autoComplete="new-password" />
             {(passwordConfirmError != "") && <Text style={bonusStyles.formInputErrorMessage}>{passwordConfirmError}</Text>}
           </View>
 
