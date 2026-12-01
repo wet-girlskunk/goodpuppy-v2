@@ -6,6 +6,9 @@ import {
   View,
   Alert,
   Switch,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
 } from "react-native";
 
 import {
@@ -104,25 +107,27 @@ export default function SignUpDetails() {
         flex: 1,
         backgroundColor: theme.bg,
       }}>
-      <View style={styles.signupContainer}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
 
-        <View>
-          <Text style={styles.h2}>
-            signup part two
-          </Text>
-        </View>
+        <ScrollView style={styles.signupContainer}>
 
-        <View style={styles.section}>
-          <Text style={styles.label}>email</Text>
+          <View>
+            <Text style={styles.h2}>
+              signup part two
+            </Text>
+          </View>
 
-          <TextInput style={styles.input} placeholder="enter email" value={email} onChangeText={setEmail} autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect={false} />
-        </View>
+          <View style={styles.section}>
+            <Text style={styles.label}>email</Text>
 
-        <View style={styles.section}>
-          <Text style={styles.label}>password</Text>
+            <TextInput style={styles.input} placeholder="enter email" value={email} onChangeText={setEmail} autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect={false} />
+          </View>
 
-          <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={password} onChangeText={setPassword} autoComplete="new-password" />
-        </View>
+          <View style={styles.section}>
+            <Text style={styles.label}>password</Text>
+
+            <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={password} onChangeText={setPassword} autoComplete="new-password" />
+          </View>
 
           <View style={styles.section}>
             <Text style={styles.label}>confirm password</Text>
@@ -130,28 +135,29 @@ export default function SignUpDetails() {
             <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={passwordConfirm} onChangeText={setPasswordConfirm} autoComplete="new-password" />
           </View>
 
-        <View style={styles.section}>
-          <Switch value={isAdult} onValueChange={setIsAdult} />
+          <View style={styles.section}>
+            <Switch value={isAdult} onValueChange={setIsAdult} />
 
-          <Text style={styles.label}>
-            I am 18 years or older.
-          </Text>
-        </View>
+            <Text style={styles.label}>
+              I am 18 years or older.
+            </Text>
+          </View>
 
-        <View style={styles.section}>
-          <Text>By clicking submit, I accept the <Link href="/terms" style={styles.link}>terms</Link> and <Link href="/privacy" style={styles.link}>privacy policy</Link>.</Text>
-        </View>
+          <View style={styles.section}>
+            <Text>By clicking submit, I accept the <Link href="/terms" style={styles.link}>terms</Link> and <Link href="/privacy" style={styles.link}>privacy policy</Link>.</Text>
+          </View>
 
-        <Pressable onPress={onSubmitPress} disabled={!canContinue}
-          style={[
-            styles.continueButton,
-            !canContinue && styles.disabledButton,
-          ]}>
-          <Text style={styles.CT}>
-            submit
-          </Text>
-        </Pressable>
-      </View>
+          <Pressable onPress={onSubmitPress} disabled={!canContinue}
+            style={[
+              styles.continueButton,
+              !canContinue && styles.disabledButton,
+            ]}>
+            <Text style={styles.CT}>
+              submit
+            </Text>
+          </Pressable>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   )
 }
