@@ -11,13 +11,13 @@ const router = Router();
 const DUMMY_HASH = bcrypt.hashSync("a-really-long-super-duper-secure-post-quantum-string", 12); // generate once at startup time. running at checktime will result in running bcrypt x2, creating space for timing attack in the other way 
 
 function userRecord(u: typeof users.$inferSelect) {
-    const {password, tokenVersion, ...safe} = u;
-    return safe;
+    const { id, email, name, avatar, avatarKey, lang, verified, created, updated } = u;
+    return { id, email, name, avatar, avatarKey, lang, verified, created, updated };
 }
 
 router.post("/api/account/login", async (req, res) => {
     const parsed = LoginSchema.safeParse(req.body);
-    if (!parsed.success) return res.status(400).json({message:"Failed to authenticate", data:{}});
+    if (!parsed.success) return res.status(400).json({error: "invalid_request"});
 
     const {identity, password} = parsed.data;
     const [user] = await db.select().from(users).where(eq(users.email, identity)).limit(1);
@@ -25,40 +25,39 @@ router.post("/api/account/login", async (req, res) => {
     const targetHash = user ? user.password : DUMMY_HASH; 
     const isPasswordValid = await bcrypt.compare(password, targetHash); // prevent timing attacks
 
-    if (!user || !isPasswordValid) return res.status(400).json({message:"Failed to authenticate", data:{}});
+    if (!user || !isPasswordValid) return res.status(401).json({error: "invalid_credentials"});
 
     const token = sign({id: user.id, tokenVersion:user.tokenVersion});
-    res.json({token, record:userRecord(user)}); // only ever return from userRecord() as this strips password 
+    res.json({token, user:userRecord(user)}); // only ever return from userRecord() as this strips password 
 });
 
 router.post("/api/account/signup", async (req, res) => {
     const parsed = RegisterSchema.safeParse(req.body);
     if (!parsed.success) {
-        const data: Record<string, {message:string}> = {};
-        for (const issue of parsed.error.issues) data[issue.path[0]?.toString() ?? "message"] = {message: issue.message};
-        return res.status(400).json({message: "Failed to create reocrd",data});
+        const fields: Record<string, string> = {};
+        for (const issue of parsed.error.issues) fields[issue.path[0]?.toString() ?? "form"] = issue.message;
+
+        return res.status(400).json({error: "validation_error", fields});
     }
 
     const {email, password, name, avatar_key, lang} = parsed.data; // avatar key likely to become 'theme' or similar in 2.1 or 3.0
     const [existingRecord] = await db.select().from(users).where(eq(users.email, email)).limit(1);
-    if (existingRecord) return res.status(400).json({message: "Failed to create record", data:{email:{message: "E-Mail address already registered!"}}});
+    if (existingRecord) return res.status(400).json({error: "validation_error", fields: { email: "Email already in use"}});
 
     const hash = await bcrypt.hash(password, 12); // 12 throughout, in-line w/ legay pocketbase system
     const [user] = await db.insert(users).values({id: randomUUID(), email, password: hash, name, avatarKey: avatar_key, lang: "en", verified: false, tokenVersion: 0}).returning(); // currently only english available, so no point sending anything else. can be changed later if we get translators
-    /* RILEY TODO: no `created` is passed here. so whilst yes, it works,
-    this is incomplete. either amend db to GENERATE create_at at PG level
-    or send unix timestamp w/ rest of payload. */
+    // user.created now defaults to PG's now()
 
 
-    res.status(200).json(userRecord(user)); // strip password again
+    res.status(201).json({user: userRecord(user)}); // strip password again
 });
 
 router.post("/api/account/refresh", requireAuth, async (req, res) => {
-  const [user] = await db.select().from(users).where(eq(users.id, req.userId!)).limit(1);
-  if (!user || user.tokenVersion !== req.tokenVersion) return res.status(401).json({message: "Failed to authenticate", data: {}}); //invalid after pw reset
+    const [user] = await db.select().from(users).where(eq(users.id, req.userId!)).limit(1);
+    if (!user || user.tokenVersion !== req.tokenVersion) return res.status(401).json({error: "invalid_token"}); //invalid after pw reset
 
-  const token = sign({id: user.id, tokenVersion: user.tokenVersion});
-  res.json({ token, record: userRecord(user) });
+    const token = sign({id: user.id, tokenVersion: user.tokenVersion});
+    res.json({token, user: userRecord(user)});
 });
 
 export default router;
