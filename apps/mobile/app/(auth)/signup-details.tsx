@@ -25,14 +25,29 @@ import createLoginStyles from "../../styles/style";
 export default function SignUpDetails() {
   const { themeName } = useTheme();
   const theme = themes[themeName];
+  const bonusStyles = {
+    formInputErrorMessage: {
+      color: 'red',
+    }
+  }
+
+  // TODO: instead validate form when:
+  // - email has been touched and unfocused
+  // - any time password or confirm password changes
+  // - the adult button is pressed
+
   const styles = createLoginStyles(theme);
   const router = useRouter();
   const { name, role } = useLocalSearchParams<{ name?: string; role?: string }>();
+
   const [email, setEmail] = useState("");
+  const [emailError, setEmailError] = useState("");
   const [password, setPassword] = useState("");
+  const [passwordError, setPasswordError] = useState("");
   const [passwordConfirm, setPasswordConfirm] = useState("");
+  const [passwordConfirmError, setPasswordConfirmError] = useState("");
   const [isAdult, setIsAdult] = useState(false);
-  const canContinue = isAdult && emailValid() && passwordValid() && passwordsMatch(); // TODO: email & pw validation
+  const canTryContinue = isAdult && email != "" && password != "" && passwordConfirm != "";
 
   function emailValid() {
     return email.match(/^((?!\.)[\w\-_.]*[^.])(@\w+)(\.\w+(\.\w+)?[^.\W])$/gm); // regex yoinked from the first google result I found
@@ -46,13 +61,48 @@ export default function SignUpDetails() {
     // - at least one digit
     // - at least one special character
     return password.match(/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/); // regex yoinked from the first google result I found.
-
-    // Sure would be nice if we could extract what exactly is missing and display it to the user here.
-    //   maybe just split up all the regex parts and track an error state in the signup form.
   }
 
   function passwordsMatch() {
     return password == passwordConfirm;
+  }
+
+  function validateForm() {
+    if (email != "" && !emailValid()) {
+      setEmailError("Email invalid");
+    } else {
+      setEmailError("");
+    }
+
+    if (password != "" && !passwordValid()) {
+      let errors: string[] = [];
+      if (password.length < 8) {
+        errors.push("Must be at least 8 characters");
+      }
+      if (!password.match(/[a-z]/)) {
+        errors.push("Must contain at least one lowercase Latin character (a-z)")
+      }
+      if (!password.match(/[A-Z]/)) {
+        errors.push("Must contain at least one uppercase Latin character (A-Z)")
+      }
+      if (!password.match(/[0-9]/)) {
+        errors.push("Must contain at least one digit (0-9)")
+      }
+      if (!password.match(/[#?!@$%^&*-]/)) {
+        errors.push("Must contain at least one special character (#?!@$%^&*-)")
+      }
+      setPasswordError(errors.join("\n"));
+    } else {
+      setPasswordError("");
+    }
+
+    if (passwordConfirm != "" && !passwordsMatch()) {
+      setPasswordConfirmError("Passwords don't match");
+    } else {
+      setPasswordConfirmError("");
+    }
+
+    return (!!(isAdult && emailValid() && passwordValid() && passwordsMatch()));
   }
 
   async function postAccount() {
@@ -99,9 +149,9 @@ export default function SignUpDetails() {
   }
 
   function onSubmitPress() {
-    // validations
-
-    postAccount();
+    if (validateForm()) {
+      postAccount();
+    }
   }
 
   return (
@@ -123,19 +173,22 @@ export default function SignUpDetails() {
           <View style={styles.section}>
             <Text style={styles.label}>email</Text>
 
-            <TextInput style={styles.input} placeholder="enter email" value={email} onChangeText={setEmail} autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect={false} />
+            <TextInput style={styles.input} placeholder="enter email" value={email} onChangeText={setEmail} onBlur={validateForm} autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect={false} />
+            {(emailError != "") && <Text style={bonusStyles.formInputErrorMessage}>{emailError}</Text>}
           </View>
 
           <View style={styles.section}>
             <Text style={styles.label}>password</Text>
 
-            <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={password} onChangeText={setPassword} autoComplete="new-password" />
+            <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={password} onChangeText={setPassword} onBlur={validateForm} autoComplete="new-password" />
+            {(passwordError != "") && <Text style={bonusStyles.formInputErrorMessage}>{passwordError}</Text>}
           </View>
 
           <View style={styles.section}>
             <Text style={styles.label}>confirm password</Text>
 
-            <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={passwordConfirm} onChangeText={setPasswordConfirm} autoComplete="new-password" />
+            <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={passwordConfirm} onChangeText={setPasswordConfirm} onBlur={validateForm} autoComplete="new-password" />
+            {(passwordConfirmError != "") && <Text style={bonusStyles.formInputErrorMessage}>{passwordConfirmError}</Text>}
           </View>
 
           <View style={styles.section}>
@@ -150,10 +203,10 @@ export default function SignUpDetails() {
             <Text style={styles.label}>By clicking submit, I accept the <Link href="/terms" style={styles.link}>terms</Link> and <Link href="/privacy" style={styles.link}>privacy policy</Link>.</Text>
           </View>
 
-          <Pressable onPress={onSubmitPress} disabled={!canContinue}
+          <Pressable onPress={onSubmitPress} disabled={!canTryContinue}
             style={[
               styles.continueButton,
-              !canContinue && styles.disabledButton,
+              !canTryContinue && styles.disabledButton,
             ]}>
             <Text style={styles.CT}>
               submit
