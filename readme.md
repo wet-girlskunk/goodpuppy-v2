@@ -3,6 +3,7 @@
 ## Requirements
 - Node
 - pnpm
+- Wireguard (for staging db)
 
 ## Set up
 ### Server
@@ -13,7 +14,12 @@ Works out of the box. You can run `pnpm i` if you really like.
 
 ## Running the application
 ### Server
-From `/apps/api`:
+If you want to use the staging db, make sure your VPN is running:
+```
+sudo wg-quick up wg0
+```
+
+Then, from `/apps/api`:
 ```
 > pnpm run dev
 ```
