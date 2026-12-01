@@ -1,77 +1,68 @@
 //db schema setup, exact copy of pgsql schema in drizzle
-import { pgTable, text, boolean, numeric, integer } from "drizzle-orm/pg-core";
+import { pgTable, text, boolean, numeric, integer, uuid, timestamp } from "drizzle-orm/pg-core";
 
 export const users = pgTable("users", {
-  id: text("id").primaryKey(),
+  id: uuid("id").primaryKey().defaultRandom(),
   avatar: text("avatar").notNull().default(""),
-  created: text("created").notNull().default(""),
+  created: timestamp("created", {withTimezone: true}).notNull().defaultNow(),
   email: text("email").notNull().default(""),
   emailVisibility: boolean("emailVisibility").notNull().default(false),
   name: text("name").notNull().default(""),
   password: text("password").notNull().default(""),
-  tokenKey:text("tokenKey").notNull().default(""),
-  updated: text("updated").notNull().default(""),
+  tokenKey: text("tokenKey").notNull().default(""),
+  updated: timestamp("updated", {withTimezone: true}).notNull().defaultNow(),
   verified: boolean("verified").notNull().default(false),
   lang: text("lang").notNull().default(""),
   avatarKey: text("avatar_key").notNull().default(""),
   tokenVersion: integer("tokenVersion").notNull().default(0),
 });
 
-export const pairs = pgTable("pairs", {
-  id: text("id").primaryKey(),
-  created: text("created").notNull().default(""),
-  inviteCode: text("invite_code").notNull().default(""),
-  status: text("status").notNull().default(""),
-  updated: text("updated").notNull().default(""),
-  inviteExpires: text("invite_expires").notNull().default(""),
+export const groups = pgTable("groups", {
+  groupId: uuid("groupId").primaryKey().defaultRandom(),
+  name: text("name").notNull(),
+  inviteCode: text("inviteCode").notNull(),
   currency: text("currency").notNull().default(""),
-  ownerLabel: text("owner_label").notNull().default(""),
-  ownerPlural: text("owner_plural").notNull().default(""),
-  puppyLabel: text("puppy_label").notNull().default(""),
-  puppyPlural: text("puppy_plural").notNull().default(""),
+  createdAt: timestamp("createdAt", {withTimezone: true}).notNull().defaultNow(),
+  updatedAt: timestamp("updatedAt", {withTimezone: true}).notNull().defaultNow(),
 });
 
-export const members = pgTable("members", {
-  id:text("id").primaryKey(),
-  created: text("created").notNull().default(""),
-  pair: text("pair"),
-  role: text("role_in_group").notNull().default(""),
-  updated: text("updated").notNull().default(""),
-  user: text("user"),
+export const groupMemberships = pgTable("group_memberships", {
+  membershipId: uuid("membershipId").primaryKey().defaultRandom(),
+  userId: uuid("userId").notNull(),
+  groupId: uuid("groupId").notNull(),
+  role: text("role").notNull(),
+  petLabel: text("petLabel").notNull().default("puppy"),
+  name: text("name").notNull(),
+  joinedAt: timestamp("joinedAt", {withTimezone: true}).notNull().defaultNow(),
+  leftAt: timestamp("leftAt", {withTimezone: true}),
 });
 
 export const rewards = pgTable("rewards", {
-  id: text("id").primaryKey(),
-  active: boolean("active").notNull().default(false),
-  cost: numeric("cost").notNull().default("0"),
-  created: text("created").notNull().default(""),
+  rewardId: uuid("rewardId").primaryKey().defaultRandom(),
+  groupId: uuid("groupId").notNull(),
+  title: text("title").notNull(),
   description: text("description").notNull().default(""),
-  pair: text("pair"),
-  title: text("title").notNull().default(""),
-  updated: text("updated").notNull().default(""),
+  price: numeric("price").notNull(),
+  offeredBy: uuid("offeredBy"),
+  createdAt: timestamp("createdAt", {withTimezone: true}).notNull().defaultNow(),
 });
 
 export const redemptions = pgTable("redemptions", {
-  id: text("id").primaryKey(),
-  cost: numeric("redeem_cost").notNull().default("0"),
-  created: text("created").notNull().default(""),
-  pair: text("pair"),
-  requestedBy: text("requested_by"),
-  reward:text("reward"),
-  rewardTitle: text("reward_title").notNull().default(""),
-  status: text("status").notNull().default(""),
-  updated: text("updated").notNull().default(""),
+  id: uuid("id").primaryKey().defaultRandom(),
+  groupId: uuid("groupId").notNull(),
+  rewardId: uuid("rewardId").notNull(),
+  redeemedBy: uuid("redeemedBy").notNull(),
+  redeemedAt: timestamp("redeemedAt", {withTimezone: true}).notNull().defaultNow(),
 });
 
 export const ledger = pgTable("ledger", {
-  id: text("id").primaryKey(),
-  amount: numeric("amount").notNull().default("0"),
-  created: text("created").notNull().default(""),
-  createdBy: text("created_by"),
-  pair: text("pair"),
+  id: uuid("id").primaryKey().defaultRandom(),
+  groupId: uuid("groupId").notNull(),
+  givenBy: uuid("givenBy").notNull(),
+  givenTo: uuid("givenTo").notNull(),
+  quant: numeric("quant").notNull(),
+  type: text("type").notNull(),
   reason: text("reason").notNull().default(""),
-  redemption: text("redemption"),
-  type: text("type").notNull().default(""),
-  updated: text("updated").notNull().default(""),
-  puppy: text("puppy"),
+  created: timestamp("created", {withTimezone: true}).notNull().defaultNow(),
+  updated: timestamp("updated", {withTimezone: true}).notNull().defaultNow(),
 });
