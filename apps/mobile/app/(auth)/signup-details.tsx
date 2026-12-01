@@ -18,12 +18,13 @@ import {
 } from "expo-router";
 
 import { SafeAreaView } from "react-native-safe-area-context";
-
+import { useTheme } from "../../src/theme";
 import { themes } from "../../styles/themes";
 import createLoginStyles from "../../styles/style";
 
 export default function SignUpDetails() {
-  const theme = themes.blue;
+  const { themeName } = useTheme();
+  const theme = themes[themeName];
   const styles = createLoginStyles(theme);
   const router = useRouter();
   const { name, role } = useLocalSearchParams<{ name?: string; role?: string }>();

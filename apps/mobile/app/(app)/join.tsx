@@ -5,9 +5,11 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { themes } from "../../styles/themes";
 import createLoginStyles from "../../styles/style";
+import { useTheme } from "../../src/theme";
 
 export default function NoGroup() {
-  const theme = themes.blue;
+  const { themeName } = useTheme();
+  const theme = themes[themeName];
   const styles = createLoginStyles(theme);
   const router = useRouter();
   const [text, setText] = useState("");

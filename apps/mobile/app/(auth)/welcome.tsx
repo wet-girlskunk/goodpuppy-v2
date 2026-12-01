@@ -12,12 +12,13 @@ import { useState } from "react";
 import { useRouter } from "expo-router";
 import { themes } from "../../styles/themes";
 import createLoginStyles from "../../styles/style";
-
+import { useTheme } from "../../src/theme";
 
 
 export default function Welcome() {
-  const theme = themes.blue;
-  const styles = createLoginStyles(theme);
+const { themeName } = useTheme();
+const theme = themes[themeName];
+const styles = createLoginStyles(theme);
   const router = useRouter();
 
 

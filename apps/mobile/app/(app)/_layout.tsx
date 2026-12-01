@@ -1,12 +1,14 @@
-import { Slot, Link, usePathname } from "expo-router";
+
+import { Slot, Link } from "expo-router";
 import { View, Text, Pressable } from "react-native";
 import { themes } from "../../styles/themes";
 import createLoginStyles from "../../styles/style";
+import { ThemeProvider, useTheme } from "../../src/theme";
 
-export default function AppLayout() {
-  const theme = themes.blue;
+function AppLayoutContent() {
+  const { themeName } = useTheme();
+  const theme = themes[themeName];
   const styles = createLoginStyles(theme);
-  const pathname = usePathname();
 
   const links = [
     { name: "home", href: "/" },
@@ -20,13 +22,21 @@ export default function AppLayout() {
           <Link key={item.name} href={item.href} asChild>
             <Pressable>
               <Text style={styles.navh}>
-              {item.name}
-            </Text>
+                {item.name}
+              </Text>
             </Pressable>
           </Link>
         ))}
       </View>
       <Slot />
     </View>
+  );
+}
+
+export default function AppLayout() {
+  return (
+    <ThemeProvider>
+      <AppLayoutContent />
+    </ThemeProvider>
   );
 }

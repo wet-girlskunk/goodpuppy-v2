@@ -4,9 +4,11 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useState } from "react";
 import { themes } from "../../styles/themes";
 import createLoginStyles from "../../styles/style";
+import { useTheme } from "../../src/theme";
 
 export default function NoGroup() {
-  const theme = themes.blue;
+  const { themeName } = useTheme();
+  const theme = themes[themeName];
   const styles = createLoginStyles(theme);
   const [text, setText] = useState("");
 

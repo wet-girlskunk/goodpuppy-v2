@@ -10,14 +10,15 @@ import {
 
 import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
-
 import { themes } from "../../styles/themes";
 import createLoginStyles from "../../styles/style";
+import { useTheme } from "../../src/theme";
 
 const ROLES = ["puppy", "owner"];
 
 export default function SignUp() {
-  const theme = themes.blue;
+  const { themeName } = useTheme();
+  const theme = themes[themeName];
   const styles = createLoginStyles(theme);
   const router = useRouter();
   const [name, setName] = useState("");

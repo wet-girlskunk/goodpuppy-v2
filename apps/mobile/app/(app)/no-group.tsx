@@ -1,3 +1,4 @@
+
 import {
   View,
   Text,
@@ -11,9 +12,11 @@ import { useRouter } from "expo-router";
 
 import { themes } from "../../styles/themes";
 import createLoginStyles from "../../styles/style";
+import { useTheme } from "../../src/theme";
 
 export default function NoGroup() {
-  const theme = themes.blue;
+  const { themeName } = useTheme();
+  const theme = themes[themeName];
   const styles = createLoginStyles(theme);
   const router = useRouter();
 
@@ -63,10 +66,10 @@ export default function NoGroup() {
             </Pressable>
 
             <Pressable style={styles.button} onPress={onCreatePress} accessibilityRole="button">
-            <Text style={styles.buttonText}>
-              create one
-            </Text>
-          </Pressable>
+              <Text style={styles.buttonText}>
+                create one
+              </Text>
+            </Pressable>
 
             <Pressable style={styles.button} onPress={superCoolDevButton} accessibilityRole="button" >
               <Text style={styles.buttonText}>

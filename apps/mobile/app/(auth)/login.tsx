@@ -1,15 +1,17 @@
+
 import { View, Text, Pressable, TextInput } from "react-native";
 import { Link } from "expo-router";
 import { useSession } from "../../src/session";
 import { themes } from "../../styles/themes";
 import { useState } from "react";
 import createLoginStyles from "../../styles/style";
+import { useTheme } from "../../src/theme";
 
 
 export default function Login() {
   const { login } = useSession();
-  {/* probably replace with user first then fallback to blue? */}
-  const theme = themes.orange;
+  const { themeName } = useTheme();
+  const theme = themes[themeName];
   const styles = createLoginStyles(theme);
   const [identity, setIdentity] = useState("");
   const [password, setPassword] = useState("");
@@ -27,7 +29,6 @@ export default function Login() {
       <Pressable style={styles.button} onPress={() => login("test@example.com", "password")}>
         <Text style={styles.buttonText}>dev button</Text>
       </Pressable>
-  
       <Link style={styles.link} href="/signup">need an account?</Link>
     </View>
   );

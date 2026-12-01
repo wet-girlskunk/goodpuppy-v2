@@ -76,6 +76,21 @@ export default function createLoginStyles(theme: any) {
       backgroundColor: theme.p,
     },
 
+    contain3: {
+      width: "100%",
+      maxWidth: 450,
+      minHeight: 100,
+      alignSelf: "center",
+      justifyContent: "center",
+      alignItems: "flex-start",
+      padding: 20,
+      marginBottom: 16,
+      borderWidth: 2,
+      borderColor: theme.p,
+      borderRadius: 4,
+      backgroundColor: theme.bg,
+    },
+
     tits: {
       fontFamily: "ComicRelief_400Regular",
       fontSize: 18,
@@ -125,7 +140,7 @@ export default function createLoginStyles(theme: any) {
       fontSize: 12,
       fontWeight: "bold",
       color: theme.t,
-      marginBottom: 10,
+      marginTop: 20,
     },
 
     selectedColor: {
