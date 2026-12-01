@@ -1,19 +1,19 @@
-import {z} from 'zod';
+import { z } from 'zod';
 
 //role
-export const RoleSchema = z.enum(["owenr", "pet"]);
+export const RoleSchema = z.enum(["owner", "pet"]);
 export type Role = z.infer<typeof RoleSchema>;
 
 //user
 export const UserSchema = z.object({
-    id: z.string(),
-    email: z.string().email(),
-    name: z.string(),
-    avatar_key: z.string(),
-    lang: z.string(),
-    verified: z.boolean(),
-    created: z.string(),
-    updated: z.string(),
+  id: z.string(),
+  email: z.string().email(),
+  name: z.string(),
+  avatar_key: z.string(),
+  lang: z.string(),
+  verified: z.boolean(),
+  created: z.string(),
+  updated: z.string(),
 }) // password and tokenkey not returned to client
 export type User = z.infer<typeof UserSchema>;
 
@@ -109,5 +109,5 @@ export const RegisterSchema = z.object({
 export const GivePointsSchema = z.object({
   puppy: z.string(), //string id
   amount: z.number().int(), // maybe add rules/amounts? fits better with original sticker system. ±1, ±5, ±10, ±50 etc
-  reason: z.string().min(1).max(200), 
+  reason: z.string().min(1).max(200),
 });
