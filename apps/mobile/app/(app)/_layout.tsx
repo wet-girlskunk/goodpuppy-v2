@@ -1,19 +1,33 @@
-import { Stack } from "expo-router";
-import { useSession } from "../../src/session";
+
+import { Slot, Link, usePathname } from "expo-router";
+import { View, Text, Pressable } from "react-native";
+import { themes } from "../../styles/themes";
+import createLoginStyles from "../../styles/style";
 
 export default function AppLayout() {
-  const { hasGroup } = useSession();
+  const theme = themes.blue;
+  const styles = createLoginStyles(theme);
+  const pathname = usePathname();
+
+  const links = [
+    { name: "home", href: "/" },
+    { name: "settings", href: "/settings" },
+  ] as const;
 
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Protected guard={!hasGroup}>
-        <Stack.Screen name="no-group" />
-        <Stack.Screen name="join" />
-      </Stack.Protected>
-      <Stack.Protected guard={hasGroup}>
-        <Stack.Screen name="home" />
-        <Stack.Screen name="settings" />
-      </Stack.Protected>
-    </Stack>
+    <View style={{ flex: 1, backgroundColor: theme.bg }}>
+      <View style={styles.nav}>
+        {links.map((item) => (
+          <Link key={item.name} href={item.href} asChild>
+            <Pressable>
+              <Text style={styles.navh}>
+              {item.name}
+            </Text>
+            </Pressable>
+          </Link>
+        ))}
+      </View>
+      <Slot />
+    </View>
   );
 }

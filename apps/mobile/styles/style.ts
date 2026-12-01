@@ -182,5 +182,26 @@ export default function createLoginStyles(theme: any) {
       color: theme.t,
       marginTop: 15,
     },
+
+      nav: {
+      position: "absolute",
+      bottom: 0,
+      left: 0,
+      right: 0,
+      zIndex: 999,
+      flexDirection: "row",
+      justifyContent: "space-around",
+      alignItems: "center",
+      paddingVertical: 18,
+      backgroundColor: theme.p,
+      elevation: 10,
+    },
+
+  navh: {
+    fontFamily: "ComicRelief_400Regular",
+    fontSize: 15,
+    color: theme.t,
+  },
+
   });
 }
