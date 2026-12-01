@@ -4,6 +4,7 @@ import { SessionProvider, useSession } from "../src/session";
 import { useFonts } from "expo-font";
 import { ComicRelief_400Regular } from "@expo-google-fonts/comic-relief";
 import { ComicRelief_700Bold } from "@expo-google-fonts/comic-relief";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 
 const queryClient = new QueryClient();
 
@@ -35,7 +36,9 @@ export default function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
       <SessionProvider>
-        <RootNavigator />
+        <SafeAreaProvider>
+          <RootNavigator />
+        </SafeAreaProvider>
       </SessionProvider>
     </QueryClientProvider>
   );
