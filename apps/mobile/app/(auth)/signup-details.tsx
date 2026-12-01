@@ -26,8 +26,9 @@ export default function SignUpDetails() {
   const { name, role } = useLocalSearchParams<{ name?: string; role?: string }>();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [passwordConfirm, setPasswordConfirm] = useState("");
   const [isAdult, setIsAdult] = useState(false);
-  const canContinue = isAdult && emailValid() && passwordValid(); // TODO: email & pw validation
+  const canContinue = isAdult && emailValid() && passwordValid() && passwordsMatch(); // TODO: email & pw validation
 
   function emailValid() {
     return email.match(/^((?!\.)[\w\-_.]*[^.])(@\w+)(\.\w+(\.\w+)?[^.\W])$/gm); // regex yoinked from the first google result I found
@@ -46,6 +47,10 @@ export default function SignUpDetails() {
     //   maybe just split up all the regex parts and track an error state in the signup form.
   }
 
+  function passwordsMatch() {
+    return password == passwordConfirm;
+  }
+
   async function postAccount() {
     const requestOptions = {
       method: 'POST',
@@ -55,6 +60,7 @@ export default function SignUpDetails() {
         role: role,
         email: email,
         password: password,
+        passwordConfirm: passwordConfirm,
       })
     };
 
@@ -117,6 +123,12 @@ export default function SignUpDetails() {
 
           <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={password} onChangeText={setPassword} autoComplete="new-password" />
         </View>
+
+          <View style={styles.section}>
+            <Text style={styles.label}>confirm password</Text>
+
+            <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={passwordConfirm} onChangeText={setPasswordConfirm} autoComplete="new-password" />
+          </View>
 
         <View style={styles.section}>
           <Switch value={isAdult} onValueChange={setIsAdult} />
