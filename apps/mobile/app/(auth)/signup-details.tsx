@@ -1,0 +1,148 @@
+import { useState } from "react";
+import {
+  Text,
+  TextInput,
+  Pressable,
+  View,
+  Alert,
+  Switch,
+} from "react-native";
+
+import {
+  Link,
+  useLocalSearchParams,
+  useRouter
+} from "expo-router";
+
+import {
+  SafeAreaProvider,
+  SafeAreaView,
+} from "react-native-safe-area-context";
+
+import { themes } from "../../styles/themes";
+import createLoginStyles from "../../styles/style";
+
+export default function SignUpDetails() {
+  const theme = themes.pink;
+  const styles = createLoginStyles(theme);
+  const router = useRouter();
+  const { name, role } = useLocalSearchParams<{ name?: string; role?: string }>();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [isAdult, setIsAdult] = useState(false);
+  const canContinue = isAdult && emailValid() && passwordValid(); // TODO: email & pw validation
+
+  function emailValid() {
+    return email.match(/^((?!\.)[\w\-_.]*[^.])(@\w+)(\.\w+(\.\w+)?[^.\W])$/gm); // regex yoinked from the first google result I found
+  }
+
+  function passwordValid() {
+    // Requires:
+    // - at least 8 characters
+    // - at least one uppercase English letter
+    // - at least one lowercase English letter
+    // - at least one digit
+    // - at least one special character
+    return password.match(/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/); // regex yoinked from the first google result I found.
+
+    // Sure would be nice if we could extract what exactly is missing and display it to the user here.
+    //   maybe just split up all the regex parts and track an error state in the signup form.
+  }
+
+  async function postAccount() {
+    const requestOptions = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: name,
+        role: role,
+        email: email,
+        password: password,
+      })
+    };
+
+    try {
+      const response = await fetch('/api/collections/users/records', requestOptions)
+
+      if (!response.ok) {
+        Alert.alert("oops", `Something went wrong creating the account.\nResponse status: ${response.status}`);
+        return false;
+      }
+
+      const result = await response.json();
+
+      // Do something with the result here or just go on to the pairing page idk.
+
+      router.push({
+        pathname: "/pair",
+        params: {
+          role
+        }
+      })
+    } catch (error) {
+      if (error instanceof Error) {
+        console.error(error.message);
+        Alert.alert("oops", `Something went wrong creating the account.\nError: ${error.message}`);
+      }
+    }
+  }
+
+  function onSubmitPress() {
+    // validations
+
+    postAccount();
+  }
+
+  return (
+    <SafeAreaProvider>
+      <SafeAreaView
+        style={{
+          flex: 1,
+          backgroundColor: theme.bg,
+        }}>
+        <View style={styles.signupContainer}>
+
+          <View>
+            <Text style={styles.h2}>
+              signup part two
+            </Text>
+          </View>
+
+          <View style={styles.section}>
+            <Text style={styles.label}>email</Text>
+
+            <TextInput style={styles.input} placeholder="enter email" value={email} onChangeText={setEmail} autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect={false} />
+          </View>
+
+          <View style={styles.section}>
+            <Text style={styles.label}>password</Text>
+
+            <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={password} onChangeText={setPassword} autoComplete="new-password" />
+          </View>
+
+          <View style={styles.section}>
+            <Switch value={isAdult} onValueChange={setIsAdult} />
+
+            <Text style={styles.label}>
+              I am 18 years or older.
+            </Text>
+          </View>
+
+          <View style={styles.section}>
+            <Text>By clicking submit, I accept the <Link href="/terms" style={styles.link}>terms</Link> and <Link href="/privacy" style={styles.link}>privacy policy</Link>.</Text>
+          </View>
+
+          <Pressable onPress={onSubmitPress} disabled={!canContinue}
+            style={[
+              styles.continueButton,
+              !canContinue && styles.disabledButton,
+            ]}>
+            <Text style={styles.CT}>
+              submit
+            </Text>
+          </Pressable>
+        </View>
+      </SafeAreaView>
+    </SafeAreaProvider>
+  )
+}
