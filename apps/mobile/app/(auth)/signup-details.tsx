@@ -14,10 +14,7 @@ import {
   useRouter
 } from "expo-router";
 
-import {
-  SafeAreaProvider,
-  SafeAreaView,
-} from "react-native-safe-area-context";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 import { themes } from "../../styles/themes";
 import createLoginStyles from "../../styles/style";
@@ -72,6 +69,7 @@ export default function SignUpDetails() {
       const result = await response.json();
 
       // Do something with the result here or just go on to the pairing page idk.
+      //  - COOKIES!! of course... the user has to get signed in with the signup response
 
       router.push({
         pathname: "/pair",
@@ -94,55 +92,53 @@ export default function SignUpDetails() {
   }
 
   return (
-    <SafeAreaProvider>
-      <SafeAreaView
-        style={{
-          flex: 1,
-          backgroundColor: theme.bg,
-        }}>
-        <View style={styles.signupContainer}>
+    <SafeAreaView
+      style={{
+        flex: 1,
+        backgroundColor: theme.bg,
+      }}>
+      <View style={styles.signupContainer}>
 
-          <View>
-            <Text style={styles.h2}>
-              signup part two
-            </Text>
-          </View>
-
-          <View style={styles.section}>
-            <Text style={styles.label}>email</Text>
-
-            <TextInput style={styles.input} placeholder="enter email" value={email} onChangeText={setEmail} autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect={false} />
-          </View>
-
-          <View style={styles.section}>
-            <Text style={styles.label}>password</Text>
-
-            <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={password} onChangeText={setPassword} autoComplete="new-password" />
-          </View>
-
-          <View style={styles.section}>
-            <Switch value={isAdult} onValueChange={setIsAdult} />
-
-            <Text style={styles.label}>
-              I am 18 years or older.
-            </Text>
-          </View>
-
-          <View style={styles.section}>
-            <Text>By clicking submit, I accept the <Link href="/terms" style={styles.link}>terms</Link> and <Link href="/privacy" style={styles.link}>privacy policy</Link>.</Text>
-          </View>
-
-          <Pressable onPress={onSubmitPress} disabled={!canContinue}
-            style={[
-              styles.continueButton,
-              !canContinue && styles.disabledButton,
-            ]}>
-            <Text style={styles.CT}>
-              submit
-            </Text>
-          </Pressable>
+        <View>
+          <Text style={styles.h2}>
+            signup part two
+          </Text>
         </View>
-      </SafeAreaView>
-    </SafeAreaProvider>
+
+        <View style={styles.section}>
+          <Text style={styles.label}>email</Text>
+
+          <TextInput style={styles.input} placeholder="enter email" value={email} onChangeText={setEmail} autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect={false} />
+        </View>
+
+        <View style={styles.section}>
+          <Text style={styles.label}>password</Text>
+
+          <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={password} onChangeText={setPassword} autoComplete="new-password" />
+        </View>
+
+        <View style={styles.section}>
+          <Switch value={isAdult} onValueChange={setIsAdult} />
+
+          <Text style={styles.label}>
+            I am 18 years or older.
+          </Text>
+        </View>
+
+        <View style={styles.section}>
+          <Text>By clicking submit, I accept the <Link href="/terms" style={styles.link}>terms</Link> and <Link href="/privacy" style={styles.link}>privacy policy</Link>.</Text>
+        </View>
+
+        <Pressable onPress={onSubmitPress} disabled={!canContinue}
+          style={[
+            styles.continueButton,
+            !canContinue && styles.disabledButton,
+          ]}>
+          <Text style={styles.CT}>
+            submit
+          </Text>
+        </Pressable>
+      </View>
+    </SafeAreaView>
   )
 }
