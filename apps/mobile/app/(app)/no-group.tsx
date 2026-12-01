@@ -32,6 +32,7 @@ function onJoinPress() {
 function onCreatePress() {
     router.navigate("/create");
 }
+function superCoolDevButton() {router.navigate("/home");} /* do not deploy */
 
   return (
     <SafeAreaView style={{ flex: 1 }}>
@@ -51,6 +52,12 @@ function onCreatePress() {
           <Pressable style={styles.button} onPress={onCreatePress} accessibilityRole="button">
             <Text style={styles.buttonText}>
               create one
+            </Text>
+          </Pressable>
+
+          <Pressable style={styles.button} onPress={superCoolDevButton} accessibilityRole="button">
+            <Text style={styles.buttonText}>
+              riley's extra-cool dev button
             </Text>
           </Pressable>
 
