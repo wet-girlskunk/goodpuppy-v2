@@ -1,4 +1,3 @@
-
 import { Slot, Link, usePathname } from "expo-router";
 import { View, Text, Pressable } from "react-native";
 import { themes } from "../../styles/themes";

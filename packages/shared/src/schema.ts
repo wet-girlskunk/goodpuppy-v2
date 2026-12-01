@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { soulkiller } from "./username/test2.ts";
 
 //role
 export const RoleSchema = z.enum(["owner", "pet"]);
@@ -8,7 +9,7 @@ export type Role = z.infer<typeof RoleSchema>;
 export const UserSchema = z.object({
   id: z.string().uuid(),
   email: z.string().email(),
-  name: z.string(),
+  name: soulkiller,
   avatar: z.string(),
   avatarKey: z.string(),
   lang: z.string(),
@@ -91,7 +92,7 @@ export const RegisterSchema = z.object({
   email: z.string().email(),
   password: z.string().min(8),
   passwordConfirm: z.string().min(8),
-  name: z.string().min(1).max(40),
+  name: soulkiller,
   avatar_key: z.string(),
   lang: z.string(),
 }).refine((d) => d.password === d.passwordConfirm, {
