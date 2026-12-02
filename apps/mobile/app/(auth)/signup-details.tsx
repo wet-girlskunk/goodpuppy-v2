@@ -21,6 +21,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "../../src/theme";
 import { themes } from "../../styles/themes";
 import createLoginStyles from "../../styles/style";
+import { useSession } from "../../src/session";
 
 export default function SignUpDetails() {
   const { themeName } = useTheme();
@@ -47,6 +48,7 @@ export default function SignUpDetails() {
   const [passwordConfirm, setPasswordConfirm] = useState("");
   const [passwordConfirmError, setPasswordConfirmError] = useState("");
   const [isAdult, setIsAdult] = useState(false);
+  const {signup} = useSession();
 
   const canTryContinue =
     isAdult &&
@@ -175,7 +177,7 @@ export default function SignUpDetails() {
       //  - COOKIES!! of course... the user has to get signed in with the signup response
 
       router.push({
-        pathname: "/pair",
+        pathname: "/",
         params: {
           role
         }
@@ -191,9 +193,12 @@ export default function SignUpDetails() {
   }
 
   function onSubmitPress() {
-    if (validateForm()) {
-      postAccount();
+    if (!validateForm()) return;
+    if (!name ){
+      setEmailError("name_not_provided");
+      return;
     }
+    signup(email, password, name);
   }
 
   return (
