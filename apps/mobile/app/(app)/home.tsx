@@ -11,6 +11,11 @@ import DynamicDropdown from './dynamic-dropdown'; // WIP to show off the compone
 
 import { Role } from "@goodpuppy/shared";
 
+import { GroupSwitcher } from "./components/group-switcher";
+import { useGroups } from "../../src/groups";
+
+import { useState } from "react";
+
 const sections = {
   owner: [
     { id: "1", title: "test 1" },
@@ -53,6 +58,9 @@ export default function Home() {
   const theme = themes[themeName];
   const styles = createLoginStyles(theme);
 
+  const { memberships } = useGroups();
+  const [activeGroupId, setActiveGroupId] = useState<string | null>(null); // use this to query api for /ledger?groupid=${activeGroupId}
+
   // temp
   const role: Role = "owner";
 
@@ -65,7 +73,14 @@ export default function Home() {
             {role === "owner" ? "owner dashboard" : "pet dashboard"}
           </Text>
           <DynamicDropdown /> {/* pls remove when done showing off component */}
+          <GroupSwitcher 
+            memberships={memberships ?? []}
+            activeGroupId={activeGroupId}
+            onSelect={setActiveGroupId}
+          /> {/*riley group switcher from never finished app*/}
         </View>
+
+
 
         <Hell role={role} />
 
