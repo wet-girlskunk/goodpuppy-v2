@@ -50,6 +50,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   //if gp_token present go home
   useEffect(() => {
     (async()=> {
+      setStatus("loading");
       const token = await getToken();
       if (!token) {setStatus("signed_out"); return;}
 
@@ -106,7 +107,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
         setStatus("signed_in");
       },
       signOut: async () =>{
-        clearToken();
+        await clearToken();
         setStatus("signed_out");
       }
     }),
