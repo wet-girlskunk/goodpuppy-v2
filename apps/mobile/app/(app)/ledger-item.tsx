@@ -2,10 +2,9 @@
 import {
   View,
   Text,
-  type TextStyle,
-  type ViewStyle,
 } from "react-native";
 
+import createLoginStyles from "../../styles/style";
 import { themes } from "../../styles/themes";
 import { useTheme } from "../../src/theme";
 
@@ -24,32 +23,7 @@ export default function LedgerItem({
   const { themeName } = useTheme();
   const theme = themes[themeName];
 
-  const bonusStyles: {
-    ledgerItemContainer: ViewStyle;
-    ledgerItemTitle: TextStyle;
-    ledgerItemDescription: TextStyle;
-    goodPoints: TextStyle;
-    badPoints: TextStyle;
-  } = {
-    ledgerItemContainer: {
-      borderBottomWidth: 1,
-      borderBottomColor: theme.t,
-      padding: 12,
-    },
-    ledgerItemTitle: {
-      fontSize: 16,
-      fontWeight: "bold",
-    },
-    ledgerItemDescription: {
-      fontSize: 12,
-    },
-    goodPoints: {
-      color: "green",
-    },
-    badPoints: {
-      color: "red",
-    },
-  };
+  const styles = createLoginStyles(theme);
 
   const dateString = new Date(created).toLocaleString("en", {
     day: "numeric",
@@ -57,17 +31,16 @@ export default function LedgerItem({
   });
 
   return (
-    <View style={bonusStyles.ledgerItemContainer}>
-      <Text style={bonusStyles.ledgerItemTitle}>
+    <View style={styles.ledgerItemContainer}>
+      <Text style={styles.ledgerItemTitle}>
         {reason}
       </Text>
 
-      <Text style={bonusStyles.ledgerItemDescription}>
+      <Text style={styles.ledgerItemDescription}>
         {dateString}
       </Text>
 
-      <Text
-        style={ Number.parseInt(quant, 10) >= 0 ? bonusStyles.goodPoints : bonusStyles.badPoints } >
+      <Text style={ Number.parseInt(quant, 10) >= 0 ? styles.goodPoints : styles.badPoints } >
         {quant}
       </Text>
     </View>

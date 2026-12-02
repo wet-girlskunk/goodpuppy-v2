@@ -19,10 +19,7 @@ export default function LedgerPage() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg }}>
       <View style={styles.container}>
-        <Text style={styles.title}>Ledger</Text>
-
-        <Text style={styles.subh}>Everything that you have achieved.</Text>
-
+        <Text style={styles.title}>Transactions</Text>
         <View style={styles.container}>
           <Ledger />
         </View>

@@ -18,7 +18,6 @@ export default function createLoginStyles(theme: any) {
       color: theme.t,
     },
 
-    
     button: {
       borderRadius: 4,
       marginTop: 10,
@@ -28,7 +27,7 @@ export default function createLoginStyles(theme: any) {
       shadowRadius: 0,
       elevation: 4,
     },
-        
+
     buttonPressed: {
       opacity: 0.8,
     },
@@ -39,7 +38,6 @@ export default function createLoginStyles(theme: any) {
       fontSize: 16,
       fontWeight: "bold",
     },
-
 
     link: {
       color: theme.p,
@@ -114,7 +112,6 @@ export default function createLoginStyles(theme: any) {
       width: 200,
       height: 200,
       marginBottom: 20,
-      resizeMode: "contain",
     },
 
     subh: {
@@ -232,7 +229,7 @@ export default function createLoginStyles(theme: any) {
       marginTop: 15,
     },
 
-      nav: {
+    nav: {
       position: "absolute",
       bottom: 0,
       left: 0,
@@ -246,34 +243,67 @@ export default function createLoginStyles(theme: any) {
       elevation: 10,
     },
 
-  navh: {
-    fontFamily: "ComicRelief_400Regular",
-    fontSize: 15,
-    color: theme.t,
-  },
+    navh: {
+      fontFamily: "ComicRelief_400Regular",
+      fontSize: 15,
+      color: theme.t,
+    },
 
-  login: {
-    flex: 1,
-    height: 50,
-    marginVertical: 0,
-    paddingVertical: 0,
-    justifyContent: "center",
-    alignItems: "center",
-  },
+    login: {
+      flex: 1,
+      height: 50,
+      marginVertical: 0,
+      paddingVertical: 0,
+      justifyContent: "center",
+      alignItems: "center",
+    },
 
-  loginc: {
-    flexDirection: "row",
-    width: "100%",
-    gap: 8,
-    alignItems: "center",
-    marginTop: 4,
-  },
+    loginc: {
+      flexDirection: "row",
+      width: "100%",
+      gap: 8,
+      alignItems: "center",
+      marginTop: 4,
+    },
 
-  two: {
-    flex: 4,
-    height: 50,
-    marginVertical: 0,
-  }
+    two: {
+      flex: 4,
+      height: 50,
+      marginVertical: 0,
+    },
 
+    hr: {
+      borderBottomWidth: 0,
+      borderTopWidth:0,
+      borderBottomColor: theme.t,
+    },
+
+    ledgerItemContainer: {
+      borderBottomWidth: 1,
+      borderBottomColor: theme.t,
+      padding: 12,
+      
+    },
+
+    ledgerItemTitle: {
+      fontSize: 16,
+      fontWeight: "bold",
+      color: theme.t,
+      fontFamily: "ComicRelief_400Regular",
+    },
+
+    ledgerItemDescription: {
+      fontSize: 12,
+      color: theme.t,
+      fontFamily: "ComicRelief_400Regular",
+    },
+
+    goodPoints: {
+      color: theme.pos,
+    },
+
+    badPoints: {
+      color: theme.neg,
+    },
   });
 }
