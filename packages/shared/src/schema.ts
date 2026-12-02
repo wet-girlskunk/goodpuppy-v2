@@ -33,6 +33,8 @@ export type Group = z.infer<typeof GroupSchema>;
 export const CreateGroupSchema = z.object({
   name: z.string(),
   currency: z.string(),
+  role: RoleSchema,
+  displayName: z.string().min(1).max(64),
 })
 export type CreateGroup = z.infer<typeof CreateGroupSchema>;
 
@@ -114,4 +116,20 @@ export const GivePointsSchema = z.object({
   reason: z.string().min(1).max(200),
   type: LedgerTypeSchema,
   groupId: z.string().uuid(),
+});
+
+export const GroupMembershipSummarySchema = z.object({
+  groupId: z.string().uuid(),
+  membershipId: z.string().uuid(),
+  role: RoleSchema,
+  petLabel: z.string(),
+  name: z.string(),
+});
+export type GroupMembershipSummary = z.infer<typeof GroupMembershipSummarySchema>;
+
+export const JoinGroupSchema = z.object({
+  memberId: z.string().uuid(),
+  inviteCode: z.string().min(8).max(8),
+  role: RoleSchema,
+  displayName: z.string().min(1).max(64),
 });
