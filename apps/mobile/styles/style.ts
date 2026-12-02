@@ -305,5 +305,47 @@ export default function createLoginStyles(theme: any) {
     badPoints: {
       color: theme.neg,
     },
+
+    // really not too sure about this color but its a start
+    // maybe needs to be theme dependent?? idk
+    backdrop: {
+      flex: 1,
+      backgroundColor: "rgba(0, 0, 0, 0.3)",
+      justifyContent: "flex-start",
+      alignItems: "flex-start",
+      padding: 20,
+    },
+
+    sheet: {
+      width: "100%",
+      maxWidth: 450,
+      backgroundColor: theme.bg,
+      borderRadius: 4,
+      borderWidth: 2,
+      borderColor: theme.p,
+    },
+
+    sheetRow: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      padding: 16,
+      borderBottomWidth: 2,
+      borderBottomColor: theme.p,
+    },
+
+    sheetText: {
+      fontFamily: "ComicRelief_400Regular",
+      fontSize: 16,
+      color: theme.t,
+    },
+
+    sheetLastRow: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      padding: 16,
+    },
+
   });
 }

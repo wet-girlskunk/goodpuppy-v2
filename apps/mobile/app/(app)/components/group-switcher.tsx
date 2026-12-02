@@ -30,6 +30,7 @@ export function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
         style={[styles.button, { backgroundColor: theme.p5 }]}
       >
         <Text style={styles.link}>{active?.name ?? "no group yet"}</Text>
+        {/* wats the V for */}
         <Text style={styles.link}>V</Text>
       </Pressable>{/* the always visible 'select a group' or ${groupname} */}
 
@@ -37,13 +38,7 @@ export function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
         <Pressable style={styles.backdrop} onPress={() => setOpen(false)}>
           <View style={styles.sheet}>{/* container for options */}
             {memberships.map((m) => (
-              <Pressable
-                key={m.groupId}
-                onPress={() => { onSelect(m.groupId); setOpen(false); }}
-                accessibilityRole="button"
-                accessibilityState={{ selected: m.groupId === activeGroupId }}
-                style={styles.sheetRow}
-              >
+              <Pressable key={m.groupId} onPress={() => { onSelect(m.groupId); setOpen(false); }} accessibilityRole="button" accessibilityState={{ selected: m.groupId === activeGroupId }} style={styles.sheetRow} >
                 <Text style={styles.sheetText}>{m.name}</Text>
                 {m.groupId === activeGroupId && <Text style={styles.sheetText}>✓</Text>}{/* actual selectable group */} 
               </Pressable> 
@@ -51,9 +46,9 @@ export function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
             <Pressable style={styles.sheetRow} onPress={() => { setOpen(false); router.push("/create"); }}>
               <Text style={styles.sheetText}>+ create a group</Text>
             </Pressable> {/* same style as actual selectable group */}
-            <Pressable style={styles.sheetRow} onPress={() => { setOpen(false); router.push("/join"); }}>
-              <Text style={styles.sheetText}>+ join a group</Text>
-            </Pressable> {/* same style as actual selectable group */}
+            <Pressable style={styles.sheetLastRow} onPress={() => { setOpen(false); router.push("/join"); }} >
+            <Text style={styles.sheetText}>+ join a group</Text>
+          </Pressable> {/* same style as actual selectable group */}
           </View>
         </Pressable>
       </Modal>
