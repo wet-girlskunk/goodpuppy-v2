@@ -13,11 +13,15 @@ export default function NoGroup() {
   const theme = themes[themeName];
   const styles = createLoginStyles(theme);
   const [name, setName] = useState("");
+  const [displayName, setDisplayName] = useState("");
+  const [role, setRole] = useState<"owner"|"pet"|"">("");
   const {createGroup} = useGroups();
   const router = useRouter();
 
+
   async function onCreatePress() {
-    await createGroup(name);
+    if(role === "") return;
+    await createGroup(name, displayName, role);
     router.push("/");
   }
 
@@ -28,6 +32,36 @@ export default function NoGroup() {
           <Text style={styles.h2}>create group</Text>
 
           <TextInput style={styles.input} placeholder="enter group name" value={name} onChangeText={setName} />
+          <TextInput style={styles.input} placeholder="enter your display name" value={name} onChangeText={setName} />
+          <View style={styles.roleContainer}>
+            <Pressable
+              onPress={() => setRole("pet")}
+              style={({ pressed }) => [
+                styles.roleOption,
+                role === "pet" && styles.selectedRole,
+                pressed && styles.buttonPressed,
+              ]}
+              accessibilityRole="radio"
+              accessibilityState={{ checked: role === "pet" }}
+            >
+              <Text style={styles.roleEmoji}>🐶</Text>
+              <Text style={[styles.roleText, role === "pet" && styles.selectedRoleText]}>puppy</Text>
+            </Pressable>
+
+            <Pressable
+              onPress={() => setRole("owner")}
+              style={({ pressed }) => [
+                styles.roleOption,
+                role === "owner" && styles.selectedRole,
+                pressed && styles.buttonPressed,
+              ]}
+              accessibilityRole="radio"
+              accessibilityState={{ checked: role === "owner" }}
+            >
+              <Text style={styles.roleEmoji}>🐾</Text>
+              <Text style={[styles.roleText, role === "owner" && styles.selectedRoleText]}>owner</Text>
+            </Pressable>
+          </View>
 
           <Pressable style={({ pressed }) => [ styles.button, pressed && styles.buttonPressed, ]} onPress={onCreatePress} accessibilityRole="button" >
             
