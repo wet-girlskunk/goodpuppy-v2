@@ -1,22 +1,22 @@
 import {createContext, useContext, useState, useCallback, useEffect} from "react";
 import {useSession} from "./session";
-import {Group} from "@goodpuppy/shared";
+import {Group, GroupMembership, GroupMembershipSummary, Role} from "@goodpuppy/shared";
 import {getToken} from "./session";
 
 const API_URL = "http://172.27.17.147:3000";
 
 type GroupsCtx = {
-    groups: Group[] | null;
+    memberships: GroupMembershipSummary[] | null;
     loading: boolean;
     refetch: () => Promise<void>;
-    createGroup: (name:string) => Promise<Group>;
+    createGroup: (name:string,displayName:string, role:Role) => Promise<Group>;
 }
 
 const Ctx = createContext<GroupsCtx|null>(null);
 
 export function GroupsProvider({children}:{children:React.ReactNode}) {
     const {status} = useSession();
-    const [groups, setGroups] = useState<Group[]|null>(null);
+    const [memberships, setMemberships] = useState<GroupMembershipSummary[]|null>(null);
     const [loading, setLoading] = useState(false);
 
     const refetch = useCallback(async()=>{
@@ -29,7 +29,7 @@ export function GroupsProvider({children}:{children:React.ReactNode}) {
             });
             if (!res.ok) throw new Error("fetch_groups_failed");
             const data = await res.json();
-            setGroups(data.groups);
+            setMemberships(data.groups);
         } finally {
             setLoading(false);
         }
@@ -37,10 +37,10 @@ export function GroupsProvider({children}:{children:React.ReactNode}) {
 
     useEffect(()=>{
         if (status==="signed_in") refetch();
-        if (status==="signed_out") setGroups(null);
+        if (status==="signed_out") setMemberships(null);
     },[status,refetch]);
 
-    const createGroup = useCallback(async(name:string)=>{
+    const createGroup = useCallback(async(name:string, displayName:string, role:Role)=>{
         const token = await getToken();
         const res = await fetch(`${API_URL}/api/groups`, {
             method: "POST",
@@ -48,19 +48,19 @@ export function GroupsProvider({children}:{children:React.ReactNode}) {
                 "Content-Type":"application/json",
                 Authorization:`Bearer ${token}`,
             },
-            body: JSON.stringify({name, currency:"puppypoints"}),
+            body: JSON.stringify({name, currency:"puppypoints", displayName, role}),
         });
         if (!res.ok) {
             const err = await res.json();
             throw new Error(err.error ?? "create_group_failed");
         }
         const data = await res.json();
-        setGroups((prev) => (prev ? [...prev, data.group]:[data.group]));
+        //setGroups((prev) => (prev ? [...prev, data.group]:[data.group]));
         return data.group;
     }, []);
 
     return (
-        <Ctx.Provider value={{groups, loading, refetch, createGroup}}>{children}</Ctx.Provider>
+        <Ctx.Provider value={{memberships, loading, refetch, createGroup}}>{children}</Ctx.Provider>
     )
 }
 
