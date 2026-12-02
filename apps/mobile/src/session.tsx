@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useMemo, useState, useEffect } from "react";
 import {Platform} from "react-native";
 import * as SecureStore from "expo-secure-store";
 
@@ -46,6 +46,29 @@ const Ctx = createContext<SessionCtx | null>(null);
 export function SessionProvider({ children }: { children: React.ReactNode }) {
   const [status, setStatus] = useState<Status>("signed_out");
   const [hasGroup, setHasGroup] = useState(false);
+
+  //if gp_token present go home
+  useEffect(() => {
+    (async()=> {
+      const token = await getToken();
+      if (!token) {setStatus("signed_out"); return;}
+
+      //get up-to-date token, since we already have one
+      const res=await fetch(`${API_URL}/api/account/refresh`, {
+        method: "POST",
+        headers: {Authorization:`${token}`},
+      });
+      if (!res.ok) { //token not valid, do not progress do not pass go
+        await clearToken();
+        console.log("tokencleared");
+        setStatus("signed_out");
+        return;
+      }
+      const data=await res.json();
+      await saveToken(data.token);
+      setStatus("signed_in"); //pass go and collect £200 
+    })();
+  }, []);
 
   const value = useMemo<SessionCtx>(
     () => ({
