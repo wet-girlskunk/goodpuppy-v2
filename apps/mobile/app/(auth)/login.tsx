@@ -7,6 +7,7 @@ import { themes } from "../../styles/themes";
 import { useState } from "react";
 import createLoginStyles from "../../styles/style";
 import { useTheme } from "../../src/theme";
+import { useRouter } from "expo-router";
 
 export default function Login() {
   const { login } = useSession();
@@ -16,9 +17,15 @@ export default function Login() {
 
   const [identity, setIdentity] = useState("");
   const [password, setPassword] = useState("");
+  const router = useRouter();
 
-  function onLoginPress() {
-    login(identity.trim(), password);
+  async function onLoginPress() {
+    try {
+      await login(identity.trim(), password);
+      router.replace("/"); // 
+    }catch(e) {
+      
+    }
   }
 
   function onDevLoginPress() {
