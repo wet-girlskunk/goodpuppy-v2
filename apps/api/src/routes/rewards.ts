@@ -15,7 +15,7 @@ router.get("/api/rewards", requireAuth, async(req, res) =>{
     if (!membership) return res.status(403).json({error:"not_a_member"});
 
     const records = await db
-        .select({title: rewards.title, description: rewards.description, price: rewards.price, offeredBy: rewards.offeredBy})
+        .select({rewardId: rewards.rewardId, title: rewards.title, description: rewards.description, price: rewards.price, offeredBy: rewards.offeredBy})
         .from(rewards)
         .where(eq(rewards.groupId, groupId)); 
     res.status(200).json({rewards:records});
