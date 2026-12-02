@@ -4,9 +4,9 @@ import {
   Text,
 } from "react-native";
 
-import createLoginStyles from "../../styles/style";
-import { themes } from "../../styles/themes";
-import { useTheme } from "../../src/theme";
+import createLoginStyles from "../../../styles/style";
+import { themes } from "../../../styles/themes";
+import { useTheme } from "../../../src/theme";
 
 export type LedgerItemProps = {
   id: string;
@@ -40,7 +40,7 @@ export default function LedgerItem({
         {dateString}
       </Text>
 
-      <Text style={ Number.parseInt(quant, 10) >= 0 ? styles.goodPoints : styles.badPoints } >
+      <Text style={Number.parseInt(quant, 10) >= 0 ? styles.goodPoints : styles.badPoints} >
         {quant}
       </Text>
     </View>

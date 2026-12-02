@@ -9,7 +9,7 @@ import { themes } from "../../styles/themes";
 import createLoginStyles from "../../styles/style";
 import { useTheme } from "../../src/theme";
 
-import Ledger from "./ledger";
+import Ledger from "./components/ledger";
 
 export default function LedgerPage() {
   const { themeName } = useTheme();

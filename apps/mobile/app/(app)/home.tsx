@@ -7,7 +7,7 @@ import { themes } from "../../styles/themes";
 import createLoginStyles from "../../styles/style";
 import { useTheme } from "../../src/theme";
 
-import DynamicDropdown from './dynamic-dropdown'; // WIP to show off the component pls remove
+import DynamicDropdown from './components/dynamic-dropdown'; // WIP to show off the component pls remove
 
 import { Role } from "@goodpuppy/shared";
 
