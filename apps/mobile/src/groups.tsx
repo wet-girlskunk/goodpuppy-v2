@@ -3,7 +3,7 @@ import {useSession} from "./session";
 import {Group} from "@goodpuppy/shared";
 import {getToken} from "./session";
 
-const API_URL = "http://localhost:3000";
+const API_URL = "http://172.27.17.147:3000";
 
 type GroupsCtx = {
     groups: Group[] | null;

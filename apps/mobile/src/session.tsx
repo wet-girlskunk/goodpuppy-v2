@@ -10,10 +10,11 @@ type SessionCtx = {
   login: (identity: string, password: string) => Promise<void>;
   signup: (email: string, password: string, name: string) => Promise<void>;
   signOut: () => void;
+  devLogin:() => Promise<void>;
 };
 
 const TOKEN_KEY = "gp_token";
-const API_URL = "http://localhost:3000" // eventually pull from a file
+const API_URL = "http://172.27.17.147:3000" // eventually pull from a file
 // api.goodpuppy.app vs goodpuppy.app/api ? 
 
 export async function saveToken(token: string) {
@@ -108,6 +109,9 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       signOut: async () =>{
         await clearToken();
         setStatus("signed_out");
+      },
+      devLogin: async() => {
+        setStatus("signed_in");
       }
     }),
     [status, hasGroup],
