@@ -30,8 +30,7 @@ export function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
         style={[styles.button, { backgroundColor: theme.p5 }]}
       >
         <Text style={styles.link}>{active?.name ?? "no group yet"}</Text>
-        {/* wats the V for */}
-        <Text style={styles.link}>V</Text>
+        {/* arrow removed for now */}
       </Pressable>{/* the always visible 'select a group' or ${groupname} */}
 
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>

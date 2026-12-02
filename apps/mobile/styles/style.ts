@@ -132,6 +132,13 @@ export default function createLoginStyles(theme: any) {
       paddingBottom: 20,
     },
 
+    signupContainerFuck: {
+      flex: 1,
+      width: "100%",
+      maxWidth: 450,
+      alignSelf: "center",
+    },
+
     h2: {
       fontFamily: "ComicRelief_400Regular",
       fontSize: 30,
