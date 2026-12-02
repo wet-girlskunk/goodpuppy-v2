@@ -184,6 +184,8 @@ export default function SignUpDetails() {
       if (error instanceof Error) {
         console.error(error.message);
         Alert.alert("oops", `Something went wrong creating the account.\nError: ${error.message}`);
+      } else {
+        throw error;
       }
     }
   }
