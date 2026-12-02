@@ -38,38 +38,28 @@ export default function NoGroup() {
         <Text style={styles.label}>display name</Text>
         <TextInput style={styles.input} placeholder="enter your display name" value={displayName} onChangeText={setDisplayName} />
         </View>
+
+        <View style={styles.section}>
+        <Text style={styles.label}>choose ur role</Text>
           <View style={styles.roleContainer}>
-            <Pressable
-              onPress={() => setRole("pet")}
-              style={({ pressed }) => [
-                styles.roleOption,
-                role === "pet" && styles.selectedRole,
-                pressed && styles.buttonPressed,
-              ]}
-              accessibilityRole="radio"
-              accessibilityState={{ checked: role === "pet" }}
-            >
+            <Pressable onPress={() => setRole("pet")} style={({ pressed }) => [ styles.roleOption, role === "pet" && styles.selectedRole, pressed && styles.buttonPressed, ]}  accessibilityRole="radio" accessibilityState={{ checked: role === "pet" }} >
               <Text style={styles.roleEmoji}>🐶</Text>
-              <Text style={[styles.roleText, role === "pet" && styles.selectedRoleText]}>puppy</Text>
+              <Text style={[styles.roleText, role === "pet" && styles.selectedRoleText]}>pet</Text>
             </Pressable>
 
-            <Pressable
-              onPress={() => setRole("owner")}
-              style={({ pressed }) => [
-                styles.roleOption,
-                role === "owner" && styles.selectedRole,
-                pressed && styles.buttonPressed,
-              ]}
-              accessibilityRole="radio"
-              accessibilityState={{ checked: role === "owner" }}
-            >
+            <Pressable onPress={() => setRole("owner")} style={({ pressed }) => [ styles.roleOption, role === "owner" && styles.selectedRole, pressed && styles.buttonPressed, ]} accessibilityRole="radio" accessibilityState={{ checked: role === "owner" }} >
               <Text style={styles.roleEmoji}>🐾</Text>
               <Text style={[styles.roleText, role === "owner" && styles.selectedRoleText]}>owner</Text>
             </Pressable>
           </View>
+          </View>
+
+          <View style={styles.section}>
+          <Text style={styles.label}>pet label</Text>
+          <TextInput style={styles.input} placeholder="kitty, puppy, etc"/>
+          </View>
 
           <Pressable style={({ pressed }) => [ styles.button, pressed && styles.buttonPressed, ]} onPress={onCreatePress} accessibilityRole="button" >
-            
             <Text style={styles.buttonText}>
               ok!
             </Text>

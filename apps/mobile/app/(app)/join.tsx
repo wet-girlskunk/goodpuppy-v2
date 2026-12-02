@@ -11,6 +11,7 @@ export default function NoGroup() {
   const { themeName } = useTheme();
   const theme = themes[themeName];
   const styles = createLoginStyles(theme);
+  const [role, setRole] = useState<"owner"|"pet"|"">("");
   const router = useRouter();
   const [text, setText] = useState("");
 
@@ -24,12 +25,31 @@ export default function NoGroup() {
         <View>
           <Text style={styles.h2}>join group</Text>
 
-
-
         <View style={styles.section}>
           <Text style={styles.label}>enter code</Text>
           <TextInput style={styles.input} placeholder="enter code" value={text} onChangeText={setText} />
         </View>
+        <View style={styles.section}>
+        <Text style={styles.label}>choose ur role</Text>
+        <View style={styles.roleContainer}>
+          
+            <Pressable onPress={() => setRole("pet")} style={({ pressed }) => [ styles.roleOption, role === "pet" && styles.selectedRole, pressed && styles.buttonPressed, ]} accessibilityRole="radio" accessibilityState={{ checked: role === "pet" }} >
+              <Text style={styles.roleEmoji}>🐶</Text>
+              <Text style={[styles.roleText, role === "pet" && styles.selectedRoleText]}>pet</Text>
+            </Pressable>
+
+            <Pressable onPress={() => setRole("owner")} style={({ pressed }) => [ styles.roleOption, role === "owner" && styles.selectedRole, pressed && styles.buttonPressed, ]} accessibilityRole="radio" accessibilityState={{ checked: role === "owner" }} >
+              <Text style={styles.roleEmoji}>🐾</Text>
+              <Text style={[styles.roleText, role === "owner" && styles.selectedRoleText]}>owner</Text>
+            </Pressable>
+          </View>
+          </View>
+
+          <View style={styles.section}>
+          <Text style={styles.label}>pet label</Text>
+          <TextInput style={styles.input} placeholder="kitty, puppy, etc" />
+          </View>
+
           <Pressable style={({ pressed }) => [ styles.button, pressed && styles.buttonPressed, ]} onPress={onJoinPress} accessibilityRole="button" >
             <Text style={styles.buttonText}>
               ok!

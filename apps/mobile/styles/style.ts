@@ -55,7 +55,6 @@ export default function createLoginStyles(theme: any) {
       color: theme.t,
       fontFamily: "ComicRelief_400Regular",
       paddingHorizontal: 12,
-      marginTop: 12,
       borderWidth: 2,
       borderColor: theme.p,
       borderRadius: 4,
@@ -157,6 +156,7 @@ export default function createLoginStyles(theme: any) {
       fontWeight: "bold",
       color: theme.t,
       marginTop: 20,
+      marginBottom: 10,
     },
 
     selectedColor: {
@@ -173,15 +173,20 @@ export default function createLoginStyles(theme: any) {
       flex: 1,
       padding: 16,
       borderRadius: 4,
-      borderWidth: 1.5,
       borderColor: theme.p,
       backgroundColor: theme.p,
       alignItems: "center",
+      borderWidth: 2,
     },
 
     selectedRole: {
+      backgroundColor: theme.bg,
       borderColor: theme.p,
-      backgroundColor: theme.p,
+      borderWidth: 2,
+    },
+
+    selectedRoleText: {
+      color: theme.p,
     },
 
     roleEmoji: {
@@ -193,10 +198,6 @@ export default function createLoginStyles(theme: any) {
       fontFamily: "ComicRelief_400Regular",
       fontSize: 16,
       fontWeight: "bold",
-      color: theme.t,
-    },
-
-    selectedRoleText: {
       color: theme.t,
     },
 
@@ -388,5 +389,7 @@ export default function createLoginStyles(theme: any) {
     theme4: {
       opacity: 1,
     },
+
+    
   });
 }
