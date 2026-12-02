@@ -7,6 +7,8 @@ import { themes } from "../../styles/themes";
 import createLoginStyles from "../../styles/style";
 import { useTheme } from "../../src/theme";
 
+import DynamicDropdown from './dynamic-dropdown'; // WIP to show off the component pls remove
+
 type Role = "owner" | "pet";
 
 const sections = {
@@ -41,7 +43,7 @@ function Hell({ role }: { role: Role }) {
     <ScrollView style={{ width: "100%" }} contentContainerStyle={{ alignItems: "center", paddingVertical: 20, paddingBottom: 100, }}
       showsVerticalScrollIndicator={false} >
       {sections[role].map((section) => (
-        <Ouuu key={section.id} title={section.title} /> ))}
+        <Ouuu key={section.id} title={section.title} />))}
     </ScrollView>
   );
 }
@@ -62,6 +64,7 @@ export default function Home() {
           <Text style={styles.h2}>
             {role === "owner" ? "owner dashboard" : "pet dashboard"}
           </Text>
+          <DynamicDropdown /> {/* pls remove when done showing off component */}
         </View>
 
         <Hell role={role} />
