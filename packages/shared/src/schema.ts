@@ -5,6 +5,9 @@ import { soulkiller } from "./username/test2";
 export const RoleSchema = z.enum(["owner", "pet"]);
 export type Role = z.infer<typeof RoleSchema>;
 
+export const PetLabelSchema = z.enum(["puppy", "kitty", "bunny"]);
+export type PetLabel = z.infer<typeof PetLabelSchema>;
+
 //user
 export const UserSchema = z.object({
   id: z.string().uuid(),
@@ -35,6 +38,7 @@ export const CreateGroupSchema = z.object({
   currency: z.string(),
   role: RoleSchema,
   displayName: z.string().min(1).max(64),
+  petLabel: PetLabelSchema
 })
 export type CreateGroup = z.infer<typeof CreateGroupSchema>;
 
@@ -128,10 +132,11 @@ export const GroupMembershipSummarySchema = z.object({
 export type GroupMembershipSummary = z.infer<typeof GroupMembershipSummarySchema>;
 
 export const JoinGroupSchema = z.object({
-  memberId: z.string().uuid(),
+  // memberId: z.string().uuid(), // actually infered in backend from requireAuth
   inviteCode: z.string().min(8).max(8),
   role: RoleSchema,
   displayName: z.string().min(1).max(64),
+  petLabel: PetLabelSchema,
 });
 
 export const CreateRewardSchema = z.object({
