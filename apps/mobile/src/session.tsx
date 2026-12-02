@@ -61,7 +61,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       });
       if (!res.ok) { //token not valid, do not progress do not pass go
         await clearToken();
-        console.log("tokencleared");
+        //console.log("tokencleared");
         setStatus("signed_out");
         return;
       }
