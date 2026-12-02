@@ -56,7 +56,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       //get up-to-date token, since we already have one
       const res=await fetch(`${API_URL}/api/account/refresh`, {
         method: "POST",
-        headers: {Authorization:`${token}`},
+        headers: {Authorization:`Bearer ${token}`},
       });
       if (!res.ok) { //token not valid, do not progress do not pass go
         await clearToken();
@@ -106,7 +106,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
         setStatus("signed_in");
       },
       signOut: async () =>{
-        clearToken();
+        await clearToken();
         setStatus("signed_out");
       }
     }),
