@@ -37,9 +37,9 @@ router.post("/api/groups", requireAuth, async (req,res) => {
     const [groupRecord] = await db.insert(groups).values({groupId: randomUUID(),name: name,inviteCode: await generateInvite(),currency: currency}).returning();
 
     if (!groupRecord) return res.status(422).json({error:"failed_to_create"});  
-    const newMembership = await db.insert(groupMemberships).values({userId: req.userId!, groupId: groupRecord.groupId, role: parsed.data.role,  name: parsed.data.displayName,}).returning();
+    const [newMembership] = await db.insert(groupMemberships).values({userId: req.userId!, groupId: groupRecord.groupId, role: parsed.data.role,  name: parsed.data.displayName,}).returning();
     if (!newMembership) return res.status(422).json({error:"failed_to_join"});
-    return res.json({groupRecord});
+    return res.json({groupRecord, newMembership});
 })
 
 router.post("/api/groups/join", requireAuth, async (req,res)=>{
@@ -55,7 +55,7 @@ router.post("/api/groups/join", requireAuth, async (req,res)=>{
     if (!groupToJoin) {
         return res.status(422).json({error: "invalid_invite_code"});
     }
-    const newMembership = await db.insert(groupMemberships).values({userId: req.userId!, groupId: groupToJoin.groupId, role: parsed.data.role,  name: parsed.data.displayName,}).returning();
+    const [newMembership] = await db.insert(groupMemberships).values({userId: req.userId!, groupId: groupToJoin.groupId, role: parsed.data.role,  name: parsed.data.displayName,}).returning();
     if (!newMembership) return res.status(422).json({error:"failed_to_join"});
     return res.json({newMembership});
 })
