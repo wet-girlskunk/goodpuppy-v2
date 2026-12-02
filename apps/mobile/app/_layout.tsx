@@ -19,6 +19,9 @@ function RootNavigator() {
       <Stack.Protected guard={status === "signed_in"}>
         <Stack.Screen name="(app)" />
       </Stack.Protected>
+      <Stack.Protected guard={status === "loading"}>
+        <Stack.Screen name="loading"/>
+      </Stack.Protected>
     </Stack>
   );
 }
