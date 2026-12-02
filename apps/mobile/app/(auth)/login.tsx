@@ -22,7 +22,6 @@ export default function Login() {
   async function onLoginPress() {
     try {
       await login(identity.trim(), password);
-      router.replace("/"); // 
     }catch(e) {
       
     }
