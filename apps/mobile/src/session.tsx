@@ -95,7 +95,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
         const res = await fetch(`${API_URL}/api/account/signup`, {
           method: "POST",
           headers: {"Content-Type":"application/json"},
-          body: JSON.stringify({identity: email, password, passwordConfirm: password, name, avatar_key:"", lang:"en"})
+          body: JSON.stringify({email: email, password, passwordConfirm: password, name, avatar_key:"", lang:"en"})
         });
         if (!res.ok) {
           const error = await res.json();
