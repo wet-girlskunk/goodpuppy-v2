@@ -1,14 +1,31 @@
-import { Redirect, Stack } from "expo-router";
+import { Stack } from "expo-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SessionProvider, useSession } from "../src/session";
 import { useFonts } from "expo-font";
 import { ComicRelief_400Regular } from "@expo-google-fonts/comic-relief";
 import { ComicRelief_700Bold } from "@expo-google-fonts/comic-relief";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import Loading from "./loading";
 import { GroupsProvider } from "../src/groups";
 
 const queryClient = new QueryClient();
+
+function RootNavigator() {
+  const { status } = useSession();
+
+  return (
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Protected guard={status === "signed_out"}>
+        <Stack.Screen name="(auth)" />
+      </Stack.Protected>
+      <Stack.Protected guard={status === "signed_in"}>
+        <Stack.Screen name="(app)" />
+      </Stack.Protected>
+      <Stack.Protected guard={status === "loading"}>
+        <Stack.Screen name="loading" />
+      </Stack.Protected>
+    </Stack>
+  );
+}
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
@@ -25,10 +42,7 @@ export default function RootLayout() {
       <SessionProvider>
         <GroupsProvider>
         <SafeAreaProvider>
-          <Stack screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="(auth)" />
-            <Stack.Screen name="(app)" />
-          </Stack>
+          <RootNavigator />
         </SafeAreaProvider>
         </GroupsProvider>
       </SessionProvider>

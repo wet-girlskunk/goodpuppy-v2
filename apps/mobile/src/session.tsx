@@ -50,18 +50,17 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   //if gp_token present go home
   useEffect(() => {
     (async()=> {
-      setStatus("loading");
       const token = await getToken();
       if (!token) {setStatus("signed_out"); return;}
 
       //get up-to-date token, since we already have one
       const res=await fetch(`${API_URL}/api/account/refresh`, {
         method: "POST",
-        headers: {Authorization:`Bearer ${token}`},
+        headers: {Authorization:`${token}`},
       });
       if (!res.ok) { //token not valid, do not progress do not pass go
         await clearToken();
-        //console.log("tokencleared");
+        console.log("tokencleared");
         setStatus("signed_out");
         return;
       }
@@ -107,7 +106,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
         setStatus("signed_in");
       },
       signOut: async () =>{
-        await clearToken();
+        clearToken();
         setStatus("signed_out");
       }
     }),
