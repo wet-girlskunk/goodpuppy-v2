@@ -133,3 +133,10 @@ export const JoinGroupSchema = z.object({
   role: RoleSchema,
   displayName: z.string().min(1).max(64),
 });
+
+export const CreateRewardSchema = z.object({
+  groupId: z.string().uuid(),
+  title: z.string().min(1).max(32),
+  description: z.string().max(500).default(""),
+  price: z.number().positive(),
+});
