@@ -9,7 +9,7 @@ import { useTheme } from "../../src/theme";
 
 import DynamicDropdown from './dynamic-dropdown'; // WIP to show off the component pls remove
 
-type Role = "owner" | "pet";
+import { Role } from "@goodpuppy/shared";
 
 const sections = {
   owner: [
