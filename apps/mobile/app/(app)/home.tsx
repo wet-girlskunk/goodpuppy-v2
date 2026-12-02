@@ -72,12 +72,12 @@ export default function Home() {
           <Text style={styles.h2}>
             {role === "owner" ? "owner dashboard" : "pet dashboard"}
           </Text>
-          <DynamicDropdown /> {/* pls remove when done showing off component */}
-          <GroupSwitcher 
+          <DynamicDropdown />
+          <GroupSwitcher
             memberships={memberships ?? []}
             activeGroupId={activeGroupId}
             onSelect={setActiveGroupId}
-          /> {/*riley group switcher from never finished app*/}
+          />
         </View>
 
 
