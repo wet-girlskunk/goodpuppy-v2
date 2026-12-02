@@ -3,7 +3,7 @@ import {eq, and, asc, desc, sql, isNull} from "drizzle-orm";
 import {db} from "../db/client";
 import {groups, groupMemberships} from "../db/schema";
 import {requireAuth} from "../middleware/auth";
-import {CreateGroupSchema, GroupSchema} from "@goodpuppy/shared";
+import {CreateGroupSchema, GroupSchema, JoinGroupSchema} from "@goodpuppy/shared";
 import {randomUUID} from "node:crypto";
 import { generateInvite } from "../plugins/inviteCode";
 
@@ -37,10 +37,28 @@ router.post("/api/groups", requireAuth, async (req,res) => {
     const [groupRecord] = await db.insert(groups).values({groupId: randomUUID(),name: name,inviteCode: await generateInvite(),currency: currency}).returning();
 
     if (!groupRecord) return res.status(422).json({error:"failed_to_create"});  
+    const newMembership = await db.insert(groupMemberships).values({userId: req.userId!, groupId: groupRecord.groupId, role: parsed.data.role,  name: parsed.data.displayName,}).returning();
+    if (!newMembership) return res.status(422).json({error:"failed_to_join"});
     return res.json({groupRecord});
 })
 
+router.post("/api/groups/join", requireAuth, async (req,res)=>{
+    const parsed = JoinGroupSchema.safeParse(req.body);
+    if(!parsed.success) {
+        const fields: Record<string, string> = {};
+        for (const issue of parsed.error.issues) fields[issue.path[0]?.toString() ?? "form"] = issue.message;
 
+        return res.status(400).json({error: "validation_error", fields});
+    }
+
+    const [groupToJoin] = await db.select({groupId: groups.groupId}).from(groups).where(eq(groups.inviteCode, parsed.data.inviteCode)).limit(1);
+    if (!groupToJoin) {
+        return res.status(422).json({error: "invalid_invite_code"});
+    }
+    const newMembership = await db.insert(groupMemberships).values({userId: req.userId!, groupId: groupToJoin.groupId, role: parsed.data.role,  name: parsed.data.displayName,}).returning();
+    if (!newMembership) return res.status(422).json({error:"failed_to_join"});
+    return res.json({newMembership});
+})
 
 router.patch("/api/groups/:groudId", requireAuth, async (req, res) => {
 
