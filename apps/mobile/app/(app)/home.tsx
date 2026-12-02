@@ -58,8 +58,7 @@ export default function Home() {
   const theme = themes[themeName];
   const styles = createLoginStyles(theme);
 
-  const { memberships } = useGroups();
-  const [activeGroupId, setActiveGroupId] = useState<string | null>(null); // use this to query api for /ledger?groupid=${activeGroupId}
+  const { memberships, activeGroupId, setActiveGroupId } = useGroups(); // use this to query api for /ledger?groupid=${activeGroupId}
 
   // temp
   const role: Role = "owner";

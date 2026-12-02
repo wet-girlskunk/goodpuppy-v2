@@ -1,7 +1,7 @@
-import {createContext, useContext, useState, useCallback, useEffect} from "react";
-import {useSession} from "./session";
-import {Group, GroupMembership, GroupMembershipSummary, Role} from "@goodpuppy/shared";
-import {getToken} from "./session";
+import { createContext, useContext, useState, useCallback, useEffect } from "react";
+import { useSession } from "./session";
+import { Group, GroupMembership, GroupMembershipSummary, Role } from "@goodpuppy/shared";
+import { getToken } from "./session";
 
 const API_URL = "http://172.27.17.147:3000";
 
@@ -9,23 +9,26 @@ type GroupsCtx = {
     memberships: GroupMembershipSummary[] | null;
     loading: boolean;
     refetch: () => Promise<void>;
-    createGroup: (name:string,displayName:string, role:Role) => Promise<Group>;
+    createGroup: (name: string, displayName: string, role: Role) => Promise<Group>;
+    activeGroupId: string;
+    setActiveGroupId: (groupId: string) => void;
 }
 
-const Ctx = createContext<GroupsCtx|null>(null);
+const Ctx = createContext<GroupsCtx | null>(null);
 
-export function GroupsProvider({children}:{children:React.ReactNode}) {
-    const {status} = useSession();
-    const [memberships, setMemberships] = useState<GroupMembershipSummary[]|null>(null);
+export function GroupsProvider({ children }: { children: React.ReactNode }) {
+    const { status } = useSession();
+    const [memberships, setMemberships] = useState<GroupMembershipSummary[] | null>(null);
     const [loading, setLoading] = useState(false);
+    const [activeGroupId, setActiveGroupId] = useState(""); // TODO: load from local storage // user record
 
-    const refetch = useCallback(async()=>{
+    const refetch = useCallback(async () => {
         if (status !== "signed_in") return;
         setLoading(true);
         try {
             const token = await getToken();
-            const res = await fetch(`${API_URL}/api/groups`,{
-                headers: {Authorization:`Bearer ${token}`}
+            const res = await fetch(`${API_URL}/api/groups`, {
+                headers: { Authorization: `Bearer ${token}` }
             });
             if (!res.ok) throw new Error("fetch_groups_failed");
             const data = await res.json();
@@ -33,22 +36,22 @@ export function GroupsProvider({children}:{children:React.ReactNode}) {
         } finally {
             setLoading(false);
         }
-    },[status]);
+    }, [status]);
 
-    useEffect(()=>{
-        if (status==="signed_in") refetch();
-        if (status==="signed_out") setMemberships(null);
-    },[status,refetch]);
+    useEffect(() => {
+        if (status === "signed_in") refetch();
+        if (status === "signed_out") setMemberships(null);
+    }, [status, refetch]);
 
-    const createGroup = useCallback(async(name:string, displayName:string, role:Role)=>{
+    const createGroup = useCallback(async (name: string, displayName: string, role: Role) => {
         const token = await getToken();
         const res = await fetch(`${API_URL}/api/groups`, {
             method: "POST",
-            headers:{
-                "Content-Type":"application/json",
-                Authorization:`Bearer ${token}`,
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
             },
-            body: JSON.stringify({name, currency:"puppypoints", displayName, role}),
+            body: JSON.stringify({ name, currency: "puppypoints", displayName, role }),
         });
         if (!res.ok) {
             const err = await res.json();
@@ -60,7 +63,7 @@ export function GroupsProvider({children}:{children:React.ReactNode}) {
     }, []);
 
     return (
-        <Ctx.Provider value={{memberships, loading, refetch, createGroup}}>{children}</Ctx.Provider>
+        <Ctx.Provider value={{ memberships, loading, refetch, createGroup, activeGroupId, setActiveGroupId }}>{children}</Ctx.Provider>
     )
 }
 
