@@ -1,9 +1,9 @@
-import {View, ActivityIndicator} from "react-native";
+import {View, ActivityIndicator, Text} from "react-native";
 
 export default function loading() {
     return (
         <View style={{flex:1, alignItems:"center", justifyContent:"center"}}>
-            <h1>Loading...</h1>
+            <Text>Loading...</Text>
             <ActivityIndicator size="large"></ActivityIndicator>
         </View>
     )
