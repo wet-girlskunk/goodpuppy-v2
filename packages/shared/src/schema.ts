@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { soulkiller } from "./username/test2.ts";
+import { soulkiller } from "./username/test2";
 
 //role
 export const RoleSchema = z.enum(["owner", "pet"]);
