@@ -33,11 +33,17 @@ router.post("/api/groups", requireAuth, async (req,res) => {
         return res.status(400).json({error: "validation_error", fields});
     }
 
-    const {name} = parsed.data;
-    const [groupRecord] = await db.insert(groups).values({groupId: randomUUID(),name: name,inviteCode: await generateInvite(),}).returning();
+    const {name,currency} = parsed.data;
+    const [groupRecord] = await db.insert(groups).values({groupId: randomUUID(),name: name,inviteCode: await generateInvite(),currency: currency}).returning();
 
     if (!groupRecord) return res.status(422).json({error:"failed_to_create"});  
     return res.json({groupRecord});
+})
+
+
+
+router.patch("/api/groups/:groudId", requireAuth, async (req, res) => {
+
 })
 
 export default router
