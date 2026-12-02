@@ -48,7 +48,7 @@ export function GroupsProvider({children}:{children:React.ReactNode}) {
                 "Content-Type":"application/json",
                 Authorization:`Bearer ${token}`,
             },
-            body: JSON.stringify({name}),
+            body: JSON.stringify({name, currency:"puppypoints"}),
         });
         if (!res.ok) {
             const err = await res.json();
