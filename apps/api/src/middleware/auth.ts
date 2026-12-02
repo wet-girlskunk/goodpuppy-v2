@@ -19,9 +19,10 @@ declare global {
 
 export function attachAuth(req: Request, _res: Response, next: NextFunction) {
     const auth = req.headers.authorization;
-    if (auth) {
+    const token = auth?.startsWith("Bearer ") ? auth.slice(7) : undefined;
+     if (token) {
         try {
-            const payload = verify(auth) as {id: string; tokenVersion:number};
+            const payload = verify(token) as {id: string; tokenVersion:number};
             req.userId = payload.id;
             req.tokenVersion = payload.tokenVersion;
         } catch { } //requireAuth rejects downstream if fails
