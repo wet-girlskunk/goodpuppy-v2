@@ -1,7 +1,7 @@
 import {Router} from "express";
 import {eq, and, asc, desc, sql} from "drizzle-orm";
 import {db} from "../db/client";
-import {rewards, redemptions} from "../db/schema";
+import {rewards, redemptions, groupMemberships} from "../db/schema";
 import {requireAuth} from "../middleware/auth";
 import {getMembership} from "../plugins/getMembership";
 import {CreateRewardSchema, GivePointsSchema, LedgerEntrySchema} from "@goodpuppy/shared";
@@ -15,8 +15,9 @@ router.get("/api/rewards", requireAuth, async(req, res) =>{
     if (!membership) return res.status(403).json({error:"not_a_member"});
 
     const records = await db
-        .select({title: rewards.title, description: rewards.description, price: rewards.price, offeredBy: rewards.offeredBy})
+        .select({rewardId: rewards.rewardId, title: rewards.title, description: rewards.description, price: rewards.price, offeredBy: rewards.offeredBy, offeredByName: groupMemberships.name,})
         .from(rewards)
+        .innerJoin(groupMemberships, eq(rewards.offeredBy, groupMemberships.membershipId))
         .where(eq(rewards.groupId, groupId)); 
     res.status(200).json({rewards:records});
 })
