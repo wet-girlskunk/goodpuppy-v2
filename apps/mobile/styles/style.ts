@@ -274,7 +274,7 @@ export default function createLoginStyles(theme: any) {
 
     hr: {
       borderBottomWidth: 0,
-      borderTopWidth:0,
+      borderTopWidth: 0,
       borderBottomColor: theme.t,
     },
 
@@ -282,7 +282,6 @@ export default function createLoginStyles(theme: any) {
       borderBottomWidth: 1,
       borderBottomColor: theme.t,
       padding: 12,
-      
     },
 
     ledgerItemTitle: {
@@ -306,8 +305,6 @@ export default function createLoginStyles(theme: any) {
       color: theme.neg,
     },
 
-    // really not too sure about this color but its a start
-    // maybe needs to be theme dependent?? idk
     backdrop: {
       flex: 1,
       backgroundColor: "rgba(0, 0, 0, 0.3)",
@@ -347,5 +344,42 @@ export default function createLoginStyles(theme: any) {
       padding: 16,
     },
 
+    flex: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      gap: 10,
+    },
+
+    HELP: {
+      width: "100%",
+    },
+
+    ajj: {
+      alignItems: "center",
+      paddingVertical: 20,
+      paddingBottom: 100,
+    },
+
+    theme2: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: 8,
+      width: "100%",
+      marginTop: 12,
+    },
+
+    theme3: {
+      borderRadius: 4,
+      paddingVertical: 10,
+      paddingHorizontal: 12,
+      alignItems: "center",
+      justifyContent: "center",
+      minWidth: 85,
+    },
+
+    theme4: {
+      opacity: 1,
+    },
   });
 }

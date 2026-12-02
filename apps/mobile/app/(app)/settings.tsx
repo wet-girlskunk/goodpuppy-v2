@@ -18,12 +18,13 @@ export default function NoGroup() {
   const { themeName, setThemeName } = useTheme();
   const theme = themes[themeName];
   const styles = createLoginStyles(theme);
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg, }} >
+    <SafeAreaView style={styles.container} >
       <View style={styles.signupContainer}>
 
         <View>
@@ -32,37 +33,57 @@ export default function NoGroup() {
           </Text>
         </View>
 
-        <ScrollView style={{ width: "100%" }} contentContainerStyle={{ alignItems: "center", paddingVertical: 20, paddingBottom: 100, }} showsVerticalScrollIndicator={false} >
+        <ScrollView style={styles.HELP} contentContainerStyle={styles.ajj} showsVerticalScrollIndicator={false} >
 
           <View style={styles.contain3}>
             <Text style={styles.tits}>
               change stuff
             </Text>
 
-            <Text style={styles.label}>change username</Text>
-            <TextInput style={styles.input} placeholder="change name" value={name} onChangeText={setName} />
+            <Text style={styles.label}>
+              change username
+            </Text>
 
-            <Text style={styles.label}>change email</Text>
-            <TextInput style={styles.input} placeholder="change email" value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" />
+            <TextInput style={styles.input} placeholder="change name" placeholderTextColor={theme.t} value={name} onChangeText={setName} />
 
-            <Text style={styles.label}>change password</Text>
-            <TextInput style={styles.input} placeholder="change password" value={password} onChangeText={setPassword} secureTextEntry />
+            <Text style={styles.label}>
+              change email
+            </Text>
+
+            <TextInput style={styles.input} placeholder="change email" placeholderTextColor={theme.t} value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" />
+
+            <Text style={styles.label}>
+              change password
+            </Text>
+
+            <TextInput style={styles.input} placeholder="change password" placeholderTextColor={theme.t} value={password} onChangeText={setPassword} secureTextEntry />
           </View>
 
           <View style={styles.contain3}>
-            <Text style={styles.tits}>change theme</Text>
+            <Text style={styles.tits}>
+              change theme
+            </Text>
 
-            {Object.keys(themes).map((item) => (
-              <Pressable key={item} style={({ pressed }) => [ styles.button, themeName === item && styles.selectedRole, pressed && styles.buttonPressed, ]} onPress={() => setThemeName(item as keyof typeof themes)} >
-                <Text style={styles.buttonText}>
-                  {item}
-                </Text>
-              </Pressable>
-            ))}
+            <View style={styles.theme2}>
+              {/* kinda hacky but it works.. */}
+              {Object.keys(themes).map((item) => {
+                const currentTheme =
+                  themes[item as keyof typeof themes];
+
+                const isSelected = themeName === item;
+
+                return (
+                  <Pressable key={item} style={({ pressed }) => [ styles.theme3, { backgroundColor: currentTheme.p, borderColor: isSelected ? theme.t : currentTheme.p, }, pressed && styles.buttonPressed, ]} onPress={() => setThemeName(item as keyof typeof themes) } >
+                    <Text style={[ styles.buttonText, { color: currentTheme.t }, ]} >
+                      {item}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
           </View>
 
         </ScrollView>
-
       </View>
     </SafeAreaView>
   );
