@@ -5,15 +5,20 @@ import { useState } from "react";
 import { themes } from "../../styles/themes";
 import createLoginStyles from "../../styles/style";
 import { useTheme } from "../../src/theme";
+import { useGroups } from "../../src/groups";
+import { useRouter } from "expo-router";
 
 export default function NoGroup() {
   const { themeName } = useTheme();
   const theme = themes[themeName];
   const styles = createLoginStyles(theme);
-  const [text, setText] = useState("");
+  const [name, setName] = useState("");
+  const {createGroup} = useGroups();
+  const router = useRouter();
 
-  function onCreatePress() {
-    /* still gotta make this work */
+  async function onCreatePress() {
+    await createGroup(name);
+    router.push("/");
   }
 
   return (
@@ -22,7 +27,7 @@ export default function NoGroup() {
         <View>
           <Text style={styles.h2}>create group</Text>
 
-          <TextInput style={styles.input} placeholder="enter group name" value={text} onChangeText={setText} />
+          <TextInput style={styles.input} placeholder="enter group name" value={name} onChangeText={setName} />
 
           <Pressable style={({ pressed }) => [ styles.button, pressed && styles.buttonPressed, ]} onPress={onCreatePress} accessibilityRole="button" >
             
