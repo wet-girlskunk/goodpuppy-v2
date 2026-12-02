@@ -38,3 +38,5 @@ router.post("/api/rewards", requireAuth, async(req,res) =>{
     const [reward] = await db.insert(rewards).values({groupId, title, description, price: price.toString(), offeredBy: membership.membershipId,}).returning();
     res.status(200).json({reward});
 })
+
+export default router;
