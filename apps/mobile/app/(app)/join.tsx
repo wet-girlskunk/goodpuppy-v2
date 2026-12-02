@@ -24,8 +24,12 @@ export default function NoGroup() {
         <View>
           <Text style={styles.h2}>join group</Text>
 
-          <TextInput style={styles.input} placeholder="enter code" value={text} onChangeText={setText} />
 
+
+        <View style={styles.section}>
+          <Text style={styles.label}>enter code</Text>
+          <TextInput style={styles.input} placeholder="enter code" value={text} onChangeText={setText} />
+        </View>
           <Pressable style={({ pressed }) => [ styles.button, pressed && styles.buttonPressed, ]} onPress={onJoinPress} accessibilityRole="button" >
             <Text style={styles.buttonText}>
               ok!

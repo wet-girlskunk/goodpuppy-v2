@@ -109,6 +109,15 @@ export default function NoGroup() {
 
           </View>
 
+          <View style={styles.signupContainerFuck}>
+          <Pressable style={({ pressed }) => [ styles.button, pressed && styles.buttonPressed, ]} accessibilityRole="button" >
+            <Text style={styles.buttonText}>
+              logout
+            </Text>
+          </Pressable> 
+
+          </View>
+
 
         </ScrollView>
       </View>

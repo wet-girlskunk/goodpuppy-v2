@@ -148,7 +148,7 @@ export default function createLoginStyles(theme: any) {
     },
 
     section: {
-      marginBottom: 32,
+      marginBottom: 10,
     },
 
     label: {
