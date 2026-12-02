@@ -18,7 +18,7 @@ router.get("/api/rewards", requireAuth, async(req, res) =>{
         .select({title: rewards.title, description: rewards.description, price: rewards.price, offeredBy: rewards.offeredBy})
         .from(rewards)
         .where(eq(rewards.groupId, groupId)); 
-    res.json({rewards:records});
+    res.status(200).json({rewards:records});
 })
 
 router.post("/api/rewards", requireAuth, async(req,res) =>{
