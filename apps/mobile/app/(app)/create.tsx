@@ -32,7 +32,7 @@ export default function NoGroup() {
           <Text style={styles.h2}>create group</Text>
 
           <TextInput style={styles.input} placeholder="enter group name" value={name} onChangeText={setName} />
-          <TextInput style={styles.input} placeholder="enter your display name" value={name} onChangeText={setName} />
+          <TextInput style={styles.input} placeholder="enter your display name" value={displayName} onChangeText={setDisplayName} />
           <View style={styles.roleContainer}>
             <Pressable
               onPress={() => setRole("pet")}
