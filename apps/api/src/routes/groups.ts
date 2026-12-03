@@ -37,7 +37,7 @@ router.post("/api/groups", requireAuth, async (req,res) => {
     const [groupRecord] = await db.insert(groups).values({groupId: randomUUID(),name: name,inviteCode: await generateInvite(),currency: currency}).returning();
 
     if (!groupRecord) return res.status(422).json({error:"failed_to_create"});  
-    const [newMembership] = await db.insert(groupMemberships).values({userId: req.userId!, groupId: groupRecord.groupId, role: parsed.data.role,  name: parsed.data.displayName,}).returning();
+    const [newMembership] = await db.insert(groupMemberships).values({userId: req.userId!, groupId: groupRecord.groupId, role: parsed.data.role,  name: parsed.data.displayName, petLabel: parsed.data.petLabel,}).returning();
     if (!newMembership) return res.status(422).json({error:"failed_to_join"});
     return res.json({groupRecord, newMembership});
 })
@@ -51,13 +51,13 @@ router.post("/api/groups/join", requireAuth, async (req,res)=>{
         return res.status(400).json({error: "validation_error", fields});
     }
 
-    const [groupToJoin] = await db.select({groupId: groups.groupId}).from(groups).where(eq(groups.inviteCode, parsed.data.inviteCode)).limit(1);
+    const [groupToJoin] = await db.select({groupId: groups.groupId, name: groups.name}).from(groups).where(eq(groups.inviteCode, parsed.data.inviteCode)).limit(1);
     if (!groupToJoin) {
         return res.status(422).json({error: "invalid_invite_code"});
     }
-    const [newMembership] = await db.insert(groupMemberships).values({userId: req.userId!, groupId: groupToJoin.groupId, role: parsed.data.role,  name: parsed.data.displayName,}).returning();
+    const [newMembership] = await db.insert(groupMemberships).values({userId: req.userId!, groupId: groupToJoin.groupId, role: parsed.data.role,  name: parsed.data.displayName, petLabel: parsed.data.petLabel}).returning();
     if (!newMembership) return res.status(422).json({error:"failed_to_join"});
-    return res.json({newMembership});
+    return res.json({groupToJoin, newMembership});
 })
 
 router.patch("/api/groups/:groudId", requireAuth, async (req, res) => {
