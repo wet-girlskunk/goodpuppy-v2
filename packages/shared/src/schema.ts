@@ -65,7 +65,7 @@ export const LedgerEntrySchema = z.object({
   groupId: z.string().uuid(),
   givenBy: z.string().uuid(),  // membershipId
   givenTo: z.string().uuid(),  // membershipId
-  quant: z.number(), // signed: positive = given, negative = redeemed/adjusted
+  quant: z.string(), // signed: positive = given, negative = redeemed/adjusted
   type: LedgerTypeSchema,
   reason: z.string().min(1),
   created: z.string(),
