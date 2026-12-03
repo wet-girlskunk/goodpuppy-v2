@@ -9,20 +9,16 @@ import {
 
 import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { themes } from "../../styles/themes";
-import createLoginStyles from "../../styles/style";
 import { useTheme } from "../../src/theme";
 
 
 export default function SignUp() {
-const { themeName } = useTheme();
-const theme = themes[themeName];
-const styles = createLoginStyles(theme);
-const router = useRouter();
-const [name, setName] = useState("");
-const canContinue = name.trim().length > 0;
+  const { theme, styles } = useTheme();
+  const router = useRouter();
+  const [name, setName] = useState("");
+  const canContinue = name.trim().length > 0;
 
-function onContinuePress() {
+  function onContinuePress() {
     if (!name.trim()) {
       Alert.alert("pick", "name");
       return;
@@ -53,7 +49,7 @@ function onContinuePress() {
         </View>
         {/* we add avatar stuff later prob */}
 
-        <Pressable onPress={onContinuePress} disabled={!canContinue} style={({ pressed }) => [ styles.continueButton, !canContinue && styles.disabledButton, pressed && canContinue && styles.buttonPressed, ]}>
+        <Pressable onPress={onContinuePress} disabled={!canContinue} style={({ pressed }) => [styles.continueButton, !canContinue && styles.disabledButton, pressed && canContinue && styles.buttonPressed,]}>
           <Text style={styles.CT}>
             continue
           </Text>

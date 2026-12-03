@@ -19,13 +19,10 @@ import {
 
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "../../src/theme";
-import { themes } from "../../styles/themes";
-import createLoginStyles from "../../styles/style";
 import { useSession } from "../../src/session";
 
 export default function SignUpDetails() {
-  const { themeName } = useTheme();
-  const theme = themes[themeName];
+  const { theme, styles } = useTheme();
   const bonusStyles = {
     formInputErrorMessage: {
       color: 'red',
@@ -37,7 +34,6 @@ export default function SignUpDetails() {
   // - any time password or confirm password changes
   // - the adult button is pressed
 
-  const styles = createLoginStyles(theme);
   const router = useRouter();
   const { name, role } = useLocalSearchParams<{ name?: string; role?: string }>();
 
@@ -48,7 +44,7 @@ export default function SignUpDetails() {
   const [passwordConfirm, setPasswordConfirm] = useState("");
   const [passwordConfirmError, setPasswordConfirmError] = useState("");
   const [isAdult, setIsAdult] = useState(false);
-  const {signup} = useSession();
+  const { signup } = useSession();
 
   const canTryContinue =
     isAdult &&
@@ -194,7 +190,7 @@ export default function SignUpDetails() {
 
   function onSubmitPress() {
     if (!validateForm()) return;
-    if (!name ){
+    if (!name) {
       setEmailError("name_not_provided");
       return;
     }

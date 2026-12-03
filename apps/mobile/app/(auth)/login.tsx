@@ -3,17 +3,13 @@ import { View, Text, Pressable, TextInput } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Link } from "expo-router";
 import { useSession } from "../../src/session";
-import { themes } from "../../styles/themes";
 import { useState } from "react";
-import createLoginStyles from "../../styles/style";
 import { useTheme } from "../../src/theme";
 import { useRouter } from "expo-router";
 
 export default function Login() {
   const { login } = useSession();
-  const { themeName } = useTheme();
-  const theme = themes[themeName];
-  const styles = createLoginStyles(theme);
+  const { theme, styles } = useTheme();
 
   const [identity, setIdentity] = useState("");
   const [password, setPassword] = useState("");
@@ -22,8 +18,8 @@ export default function Login() {
   async function onLoginPress() {
     try {
       await login(identity.trim(), password);
-    }catch(e) {
-      
+    } catch (e) {
+
     }
   }
 
@@ -40,7 +36,7 @@ export default function Login() {
           <TextInput style={styles.input} placeholder="email address" value={identity} onChangeText={setIdentity} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
           <View style={styles.loginc}>
             <TextInput style={[styles.input, styles.two]} placeholder="password" value={password} onChangeText={setPassword} secureTextEntry autoComplete="current-password" />
-            <Pressable style={({ pressed }) => [ styles.button, styles.login, pressed && styles.buttonPressed, ]} onPress={onLoginPress} accessibilityRole="button" >
+            <Pressable style={({ pressed }) => [styles.button, styles.login, pressed && styles.buttonPressed,]} onPress={onLoginPress} accessibilityRole="button" >
               <Text style={styles.buttonText}>log in</Text>
             </Pressable>
           </View>

@@ -3,16 +3,12 @@ import { View, Text, Pressable, TextInput } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { themes } from "../../styles/themes";
-import createLoginStyles from "../../styles/style";
 import { useTheme } from "../../src/theme";
 import { useGroups } from "../../src/groups";
 import { PetLabel, Role } from "@goodpuppy/shared";
 
 export default function NoGroup() {
-  const { themeName } = useTheme();
-  const theme = themes[themeName];
-  const styles = createLoginStyles(theme);
+  const { theme, styles } = useTheme();
   const [role, setRole] = useState<Role | "">("");
   const [petLabel, setPetLabel] = useState<PetLabel | "">("");
   const [displayName, setDisplayName] = useState("");

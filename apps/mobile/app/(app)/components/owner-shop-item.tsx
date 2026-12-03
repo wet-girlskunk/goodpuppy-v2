@@ -8,8 +8,6 @@ import {
   TextInput,
 } from "react-native";
 
-import createLoginStyles from "../../../styles/style";
-import { themes } from "../../../styles/themes";
 import { useTheme } from "../../../src/theme";
 import ShopItem from "./shop-item";
 
@@ -22,18 +20,16 @@ export default function OwnerShopItem({
   price,
   offeredByName,
 }: ShopItemPropsWithoutButton) {
-  const { themeName } = useTheme();
-  const theme = themes[themeName];
-  const styles = createLoginStyles(theme);
+  const { styles } = useTheme();
   const [open, setOpen] = useState(false);
   const [editedTitle, setEditedTitle] = useState(title);
   const [editedDescription, setEditedDescription] = useState(description);
   const [editedPrice, setEditedPrice] = useState(String(price));
-  
+
   // i gotchu twin (i think)
   function ShopItemButton() {
     return (
-      <Pressable onPress={() => setOpen(true)} style={({ pressed }) => [ styles.button, pressed && styles.buttonPressed, ]} accessibilityRole="button">
+      <Pressable onPress={() => setOpen(true)} style={({ pressed }) => [styles.button, pressed && styles.buttonPressed,]} accessibilityRole="button">
         <Text style={styles.buttonText}>
           edit reward
         </Text>

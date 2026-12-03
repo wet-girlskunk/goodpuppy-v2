@@ -4,8 +4,6 @@ import {
   Pressable,
 } from "react-native";
 
-import createLoginStyles from "../../../styles/style";
-import { themes } from "../../../styles/themes";
 import { useTheme } from "../../../src/theme";
 import { JSX } from "react/jsx-runtime";
 
@@ -30,9 +28,7 @@ export type ShopItemProps = {
 export default function ShopItem({
   id, title, description, price, offeredByName, actionButtonComponent
 }: ShopItemProps) {
-  const { themeName } = useTheme();
-  const theme = themes[themeName];
-  const styles = createLoginStyles(theme);
+  const { styles } = useTheme();
 
 
   return (

@@ -1,3 +1,12 @@
+export type ThemeType = {
+  bg: string;
+  t: string;
+  p: string;
+  p5: string;
+  pos: string;
+  neg: string;
+}
+
 export const themes = {
   blue: {
     bg: "#eaf8ff",

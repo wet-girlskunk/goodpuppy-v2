@@ -10,14 +10,10 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 
-import { themes } from "../../styles/themes";
-import createLoginStyles from "../../styles/style";
 import { useTheme } from "../../src/theme";
 
 export default function NoGroup() {
-  const { themeName } = useTheme();
-  const theme = themes[themeName];
-  const styles = createLoginStyles(theme);
+  const { theme, styles } = useTheme();
   const router = useRouter();
 
   function onInviteCodePress() {

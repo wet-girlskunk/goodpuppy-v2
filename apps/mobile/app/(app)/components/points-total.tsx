@@ -1,13 +1,9 @@
 import { View, Text } from "react-native";
 
 import { useTheme } from "../../../src/theme";
-import { themes } from "../../../styles/themes";
-import createLoginStyles from "../../../styles/style";
 
 export default function PointsTotal({ title, points }: { title: string; points: number; }) {
-  const { themeName } = useTheme();
-  const theme = themes[themeName];
-  const styles = createLoginStyles(theme);
+  const { styles } = useTheme();
 
   return (
     <View style={styles.contain2}>

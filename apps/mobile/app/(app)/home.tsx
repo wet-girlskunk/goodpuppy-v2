@@ -3,8 +3,6 @@ import { View, Text } from "react-native";
 
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { themes } from "../../styles/themes";
-import createLoginStyles from "../../styles/style";
 import { useTheme } from "../../src/theme";
 
 import { Role } from "@goodpuppy/shared";
@@ -15,9 +13,7 @@ import { useGroups } from "../../src/groups";
 import Dashboard from "./components/dashboard";
 
 export default function Home() {
-  const { themeName } = useTheme();
-  const theme = themes[themeName];
-  const styles = createLoginStyles(theme);
+  const { theme, styles } = useTheme();
 
   const { memberships, activeGroupId, saveActiveGroup, activeGroup } = useGroups(); // use this to query api for /ledger?groupid=${activeGroupId}
 

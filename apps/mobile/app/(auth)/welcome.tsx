@@ -10,15 +10,11 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useState } from "react";
 import { useRouter } from "expo-router";
-import { themes } from "../../styles/themes";
-import createLoginStyles from "../../styles/style";
 import { useTheme } from "../../src/theme";
 
 
 export default function Welcome() {
-const { themeName } = useTheme();
-const theme = themes[themeName];
-const styles = createLoginStyles(theme);
+  const { theme, styles } = useTheme();
   const router = useRouter();
 
   function onLoginPress() {
@@ -30,17 +26,17 @@ const styles = createLoginStyles(theme);
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <View style={styles.container}>
           <View style={styles.contain}>
-          <Image style={styles.logo} accessibilityLabel="goodpuppy logo" source={require("../../assets/images/favi.webp")}/>
+            <Image style={styles.logo} accessibilityLabel="goodpuppy logo" source={require("../../assets/images/favi.webp")} />
 
-          <Text style={styles.title}>goodpuppy.app</Text>
+            <Text style={styles.title}>goodpuppy.app</Text>
 
-          <Text style={styles.subh}>a place to take care of your pets! 18+</Text>
+            <Text style={styles.subh}>a place to take care of your pets! 18+</Text>
 
-          <Pressable onPress={onLoginPress} accessibilityRole="button">
-            <Text style={styles.link}>
-              already have an account?
-            </Text>
-          </Pressable>
+            <Pressable onPress={onLoginPress} accessibilityRole="button">
+              <Text style={styles.link}>
+                already have an account?
+              </Text>
+            </Pressable>
 
           </View>
         </View>

@@ -7,15 +7,11 @@ import { loadToken } from "../../../src/session";
 import { ShopItemPropsWithoutButton } from './shop-item';
 import OwnerShopItem from "./owner-shop-item";
 import { useTheme } from "../../../src/theme";
-import { themes } from "../../../styles/themes";
-import createLoginStyles from "../../../styles/style";
 
 const API_URL = "http://172.27.17.147:3000" // eventually pull from a file
 
 export default function OwnerShop() {
-  const { themeName } = useTheme();
-  const theme = themes[themeName];
-  const styles = createLoginStyles(theme);
+  const { theme, styles } = useTheme();
   const [open, setOpen] = useState(false);
 
   const { activeGroupId } = useGroups();

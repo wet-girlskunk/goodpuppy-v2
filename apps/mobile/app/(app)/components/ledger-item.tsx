@@ -4,8 +4,6 @@ import {
   Text,
 } from "react-native";
 
-import createLoginStyles from "../../../styles/style";
-import { themes } from "../../../styles/themes";
 import { useTheme } from "../../../src/theme";
 
 export type LedgerItemProps = {
@@ -20,10 +18,7 @@ export default function LedgerItem({
   reason,
   created,
 }: LedgerItemProps) {
-  const { themeName } = useTheme();
-  const theme = themes[themeName];
-
-  const styles = createLoginStyles(theme);
+  const { styles } = useTheme();
 
   const dateString = new Date(created).toLocaleString("en", {
     day: "numeric",

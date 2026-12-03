@@ -1,14 +1,10 @@
 
 import { Slot, Link } from "expo-router";
 import { View, Text, Pressable } from "react-native";
-import { themes } from "../../styles/themes";
-import createLoginStyles from "../../styles/style";
 import { ThemeProvider, useTheme } from "../../src/theme";
 
 function AppLayoutContent() {
-  const { themeName } = useTheme();
-  const theme = themes[themeName];
-  const styles = createLoginStyles(theme);
+  const { theme, styles } = useTheme();
 
   const links = [
     { name: "home", href: "/" },

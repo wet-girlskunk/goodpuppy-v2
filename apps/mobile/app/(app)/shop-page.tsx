@@ -5,8 +5,6 @@ import {
 
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { themes } from "../../styles/themes";
-import createLoginStyles from "../../styles/style";
 import { useTheme } from "../../src/theme";
 
 import PetShop from "./components/pet-shop";
@@ -14,9 +12,7 @@ import OwnerShop from "./components/owner-shop";
 import { useGroups } from "../../src/groups";
 
 export default function ShopPage() {
-  const { themeName } = useTheme();
-  const theme = themes[themeName];
-  const styles = createLoginStyles(theme);
+  const { theme, styles } = useTheme();
 
   const { activeGroup } = useGroups();
 

@@ -5,8 +5,6 @@ import {
 } from "react-native";
 
 import { useTheme } from "../../../src/theme";
-import { themes } from "../../../styles/themes";
-import createLoginStyles from "../../../styles/style";
 
 import { Role } from "@goodpuppy/shared";
 
@@ -25,9 +23,7 @@ const sections = {
 };
 
 function Ouuu({ title }: { title: string; }) {
-  const { themeName } = useTheme();
-  const theme = themes[themeName];
-  const styles = createLoginStyles(theme);
+  const { styles } = useTheme();
 
   return (
     <View style={styles.contain2}>

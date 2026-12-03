@@ -10,13 +10,10 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useState } from "react";
 import { useSession } from "../../src/session";
 import { themes } from "../../styles/themes";
-import createLoginStyles from "../../styles/style";
 import { useTheme } from "../../src/theme";
 
 export default function NoGroup() {
-  const { themeName, setThemeName } = useTheme();
-  const theme = themes[themeName];
-  const styles = createLoginStyles(theme);
+  const { theme, styles, themeName, setTheme } = useTheme();
   const { signOut } = useSession();
 
   const [name, setName] = useState("");
@@ -59,7 +56,7 @@ export default function NoGroup() {
             <TextInput style={styles.input} placeholder="change password" placeholderTextColor={theme.t} value={password} onChangeText={setPassword} secureTextEntry />
 
             <View style={styles.signupContainerFuck}>
-              <Pressable style={({ pressed }) => [ styles.button, pressed && styles.buttonPressed, ]} accessibilityRole="button" >
+              <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed,]} accessibilityRole="button" >
                 <Text style={styles.buttonText}>
                   ok!
                 </Text>
@@ -81,8 +78,8 @@ export default function NoGroup() {
                 const isSelected = themeName === item;
 
                 return (
-                  <Pressable key={item} style={({ pressed }) => [ styles.theme3, { backgroundColor: currentTheme.p, borderColor: isSelected ? theme.t : currentTheme.p, }, pressed && styles.buttonPressed, ]} onPress={() => setThemeName(item as keyof typeof themes) } >
-                    <Text style={[ styles.buttonText, { color: currentTheme.t }, ]} >
+                  <Pressable key={item} style={({ pressed }) => [styles.theme3, { backgroundColor: currentTheme.p, borderColor: isSelected ? theme.t : currentTheme.p, }, pressed && styles.buttonPressed,]} onPress={() => setTheme(item as keyof typeof themes)}>
+                    <Text style={[styles.buttonText, { color: currentTheme.t },]} >
                       {item}
                     </Text>
                   </Pressable>
@@ -98,7 +95,7 @@ export default function NoGroup() {
 
             {/* i can work on a modal for this if someone hooks it up backend wise */}
             <View style={styles.signupContainerFuck}>
-              <Pressable style={({ pressed }) => [ styles.button, pressed && styles.buttonPressed, ]} accessibilityRole="button" >
+              <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed,]} accessibilityRole="button" >
                 <Text style={styles.buttonText}>
                   delete account
                 </Text>

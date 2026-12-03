@@ -3,8 +3,6 @@ import { View, Text, Pressable, Modal } from "react-native";
 import { useRouter } from "expo-router";
 import type { GroupMembershipSummary } from "@goodpuppy/shared";
 
-import { themes } from "../../../styles/themes";
-import createLoginStyles from "../../../styles/style";
 import { useTheme } from "../../../src/theme";
 
 type Props = {
@@ -14,12 +12,10 @@ type Props = {
 };
 
 export function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
-  const { themeName } = useTheme();
-  const theme = themes[themeName];
+  const { theme, styles } = useTheme();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const active = memberships.find((m) => m.groupId === activeGroupId);
-  const styles = createLoginStyles(theme);
 
   return (
     <>
