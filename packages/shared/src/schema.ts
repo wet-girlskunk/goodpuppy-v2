@@ -72,6 +72,7 @@ export const LedgerEntrySchema = z.object({
   updated: z.string(),
 });
 export type LedgerEntry = z.infer<typeof LedgerEntrySchema>;
+export type LedgerType = z.infer<typeof LedgerTypeSchema>;
 
 //reward definition, reusable, redeemed many times via RedemptionSchema below
 export const RewardSchema = z.object({
