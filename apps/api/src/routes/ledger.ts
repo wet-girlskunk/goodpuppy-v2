@@ -4,6 +4,7 @@ import {db} from "../db/client";
 import {ledger, groupMemberships} from "../db/schema";
 import {requireAuth} from "../middleware/auth";
 import {GivePointsSchema, LedgerEntrySchema} from "@goodpuppy/shared";
+import {getMembership} from "../plugins/getMembership"
 
 const router = Router();
 
@@ -52,5 +53,32 @@ router.post("/api/ledger", requireAuth, async(req, res) =>{
 
     return res.status(200).json({ledgerEntry})
 })
+
+router.get("/api/ledger/totals", requireAuth, async (req, res) => {
+    const groupId = req.query.group as string | undefined;
+    if (!groupId) return res.status(400).json({error: "missing_group"});
+
+    const membership = await getMembership(groupId, req.userId!);
+    if (!membership) return res.status(403).json({error: "not_a_member"});
+    if (membership.role === "pet") return res.status(403).json({error:"insufficient_privileges"});
+
+    const totals = await db.select({membershipId: groupMemberships.membershipId,name: groupMemberships.name,total: sql<string>`COALESCE(SUM(CASE WHEN ${ledger.type}='given' THEN ${ledger.quant}::numeric ELSE -${ledger.quant}::numeric END), 0)`,})
+        .from(groupMemberships).leftJoin(ledger, eq(ledger.givenTo, groupMemberships.membershipId)).where(and(eq(groupMemberships.groupId, groupId), eq(groupMemberships.role, "pet"))).groupBy(groupMemberships.membershipId, groupMemberships.name);
+
+    res.json({totals});
+});
+
+router.get("/api/ledger/total", requireAuth, async (req, res) => {
+    const groupId = req.query.group as string | undefined;
+    if (!groupId) return res.status(400).json({error: "missing_group"});
+
+    const membership = await getMembership(groupId, req.userId!);
+    if (!membership) return res.status(403).json({error: "not_a_member"});
+    if (membership.role ==="owner") return res.status(422).json("cannot_get_owners_points");
+
+    const [row] = await db.select({total: sql<string>`COALESCE(SUM(CASE WHEN ${ledger.type} = 'given' THEN ${ledger.quant}::numeric ELSE -${ledger.quant}::numeric END), 0)`,}).from(ledger).where(and(eq(ledger.groupId, groupId), eq(ledger.givenTo, membership.membershipId)));
+
+    res.json({total: row?.total ?? "0"});
+});
 
 export default router
