@@ -5,7 +5,7 @@ import { soulkiller } from "./username/test2";
 export const RoleSchema = z.enum(["owner", "pet"]);
 export type Role = z.infer<typeof RoleSchema>;
 
-export const PetLabelSchema = z.enum(["puppy", "kitty", "bunny"]);
+export const PetLabelSchema = z.enum(["puppy", "kitty", "bunny", "owner"]);
 export type PetLabel = z.infer<typeof PetLabelSchema>;
 
 //user
