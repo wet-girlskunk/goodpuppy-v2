@@ -76,9 +76,9 @@ export default function OwnerShop() {
         <Pressable style={styles.backdrop} onPress={() => setOpen(false)}>
           <Pressable style={styles.sheet} onPress={(event) => event.stopPropagation()}>
             <Text style={styles.sheetText}>create reward</Text>
-            <TextInput placeholder="reward name" />
-            <TextInput placeholder="deward description" multiline />
-            <TextInput placeholder="price" keyboardType="numeric" />
+            <TextInput style={styles.input2} placeholder="reward name" />
+            <TextInput style={styles.input2} placeholder="description" multiline />
+            <TextInput style={styles.input2} placeholder="price" keyboardType="numeric" />
             <Pressable style={styles.sheetRow} onPress={() => setOpen(false)}>
               <Text style={styles.sheetText}>create reward</Text>
             </Pressable>

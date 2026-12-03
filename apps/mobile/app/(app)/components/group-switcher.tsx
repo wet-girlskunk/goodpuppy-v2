@@ -35,15 +35,18 @@ export function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
             {memberships.map((m) => (
               <Pressable key={m.groupId} onPress={() => { onSelect(m.groupId); setOpen(false); }} accessibilityRole="button" accessibilityState={{ selected: m.groupId === activeGroupId }} style={styles.sheetRow} >
                 <Text style={styles.sheetText}>{m.name}</Text>
-                {m.groupId === activeGroupId && <Text style={styles.sheetText}>✓</Text>}{/* actual selectable group */} 
-              </Pressable> 
+                {m.groupId === activeGroupId ? <Text style={styles.sheetText}>✓</Text> : null}
+                {/* actual selectable group */}
+              </Pressable>
             ))}
             <Pressable style={styles.sheetRow} onPress={() => { setOpen(false); router.push("/create"); }}>
               <Text style={styles.sheetText}>+ create a group</Text>
-            </Pressable> {/* same style as actual selectable group */}
-            <Pressable style={styles.sheetLastRow} onPress={() => { setOpen(false); router.push("/join"); }} >
-            <Text style={styles.sheetText}>+ join a group</Text>
-          </Pressable> {/* same style as actual selectable group */}
+            </Pressable>
+            {/* same style as actual selectable group */}
+            <Pressable style={styles.sheetLastRow} onPress={() => { setOpen(false); router.push("/join"); }}>
+              <Text style={styles.sheetText}>+ join a group</Text>
+            </Pressable>
+            {/* same style as actual selectable group */}
           </View>
         </Pressable>
       </Modal>

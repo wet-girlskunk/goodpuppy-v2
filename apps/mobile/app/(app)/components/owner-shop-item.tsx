@@ -61,11 +61,11 @@ export default function OwnerShopItem({
               edit reward
             </Text>
 
-            <TextInput value={editedTitle} onChangeText={setEditedTitle} placeholder="reward name" />
+            <TextInput style={styles.input2} value={editedTitle} onChangeText={setEditedTitle} placeholder="reward name" />
 
-            <TextInput value={editedDescription} onChangeText={setEditedDescription} placeholder="reward description" multiline />
+            <TextInput style={styles.input2} value={editedDescription} onChangeText={setEditedDescription} placeholder="reward description" multiline />
 
-            <TextInput value={editedPrice} onChangeText={setEditedPrice} placeholder="big bucks" keyboardType="numeric" />
+            <TextInput style={styles.input2} value={editedPrice} onChangeText={setEditedPrice} placeholder="big bucks" keyboardType="numeric" />
 
             <Pressable style={styles.sheetRow} onPress={saveChanges} >
               <Text style={styles.sheetText}>

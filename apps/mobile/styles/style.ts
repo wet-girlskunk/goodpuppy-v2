@@ -59,6 +59,17 @@ export default function createLoginStyles(theme: any) {
       borderRadius: 4,
     },
 
+    input2: {
+      textAlign: 'left',
+      height: 45,
+      backgroundColor: theme.p5,
+      color: theme.t,
+      fontFamily: "ComicRelief_400Regular",
+      borderWidth: 2,
+      borderColor: theme.p,
+      borderRadius: 4,
+    },
+
     contain: {
       flex: 1,
       width: "100%",
