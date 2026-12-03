@@ -16,6 +16,7 @@ router.get("/api/groups", requireAuth, async (req,res) => {
         role: groupMemberships.role,
         petLabel: groupMemberships.petLabel,
         name: groups.name,
+        inviteCode: groups.inviteCode,
     })
     .from(groupMemberships)
     .innerJoin(groups, eq(groups.groupId, groupMemberships.groupId))
