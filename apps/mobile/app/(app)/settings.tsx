@@ -1,4 +1,3 @@
-
 import {
   Text,
   View,
@@ -9,7 +8,7 @@ import {
 
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useState } from "react";
-
+import { useSession } from "../../src/session";
 import { themes } from "../../styles/themes";
 import createLoginStyles from "../../styles/style";
 import { useTheme } from "../../src/theme";
@@ -18,6 +17,7 @@ export default function NoGroup() {
   const { themeName, setThemeName } = useTheme();
   const theme = themes[themeName];
   const styles = createLoginStyles(theme);
+  const { signOut } = useSession();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -58,14 +58,13 @@ export default function NoGroup() {
 
             <TextInput style={styles.input} placeholder="change password" placeholderTextColor={theme.t} value={password} onChangeText={setPassword} secureTextEntry />
 
-          <View style={styles.signupContainerFuck}>
-          <Pressable style={({ pressed }) => [ styles.button, pressed && styles.buttonPressed, ]} accessibilityRole="button" >
-            <Text style={styles.buttonText}>
-              ok!
-            </Text>
-          </Pressable>
-
-          </View>
+            <View style={styles.signupContainerFuck}>
+              <Pressable style={({ pressed }) => [ styles.button, pressed && styles.buttonPressed, ]} accessibilityRole="button" >
+                <Text style={styles.buttonText}>
+                  ok!
+                </Text>
+              </Pressable>
+            </View>
           </View>
 
           <View style={styles.contain3}>
@@ -92,32 +91,35 @@ export default function NoGroup() {
             </View>
           </View>
 
-           <View style={styles.contain3}>
+          <View style={styles.contain3}>
             <Text style={styles.tits}>
               danger zone
             </Text>
 
-              {/* i can work on a modal for this if someone hooks it up backend wise */}
+            {/* i can work on a modal for this if someone hooks it up backend wise */}
             <View style={styles.signupContainerFuck}>
-          <Pressable style={({ pressed }) => [ styles.button, pressed && styles.buttonPressed, ]} accessibilityRole="button" >
-            <Text style={styles.buttonText}>
-              delete account
-            </Text>
-          </Pressable>
-
-          </View>
-
+              <Pressable style={({ pressed }) => [ styles.button, pressed && styles.buttonPressed, ]} accessibilityRole="button" >
+                <Text style={styles.buttonText}>
+                  delete account
+                </Text>
+              </Pressable>
+            </View>
           </View>
 
           <View style={styles.signupContainerFuck}>
-          <Pressable style={({ pressed }) => [ styles.button, pressed && styles.buttonPressed, ]} accessibilityRole="button" >
-            <Text style={styles.buttonText}>
-              logout
-            </Text>
-          </Pressable> 
-
+            <Pressable
+              style={({ pressed }) => [
+                styles.button,
+                pressed && styles.buttonPressed,
+              ]}
+              accessibilityRole="button"
+              onPress={signOut}
+            >
+              <Text style={styles.buttonText}>
+                logout
+              </Text>
+            </Pressable>
           </View>
-
 
         </ScrollView>
       </View>

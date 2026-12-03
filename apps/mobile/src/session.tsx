@@ -45,7 +45,9 @@ export async function clearToken() {
 const Ctx = createContext<SessionCtx | null>(null);
 
 export function SessionProvider({ children }: { children: React.ReactNode }) {
-  const [status, setStatus] = useState<Status>("signed_out");
+  // we should use loading instead of signed out here right?
+  // otherwise it shows welcome on first load, was bugging me
+  const [status, setStatus] = useState<Status>("loading");
   const [hasGroup, setHasGroup] = useState(false);
 
   //if gp_token present go home

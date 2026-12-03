@@ -20,7 +20,6 @@ export default function createLoginStyles(theme: any) {
 
     button: {
       borderRadius: 4,
-      marginTop: 10,
       backgroundColor: theme.p,
       padding: 12,
       shadowOpacity: 1,
@@ -136,6 +135,7 @@ export default function createLoginStyles(theme: any) {
       width: "100%",
       maxWidth: 450,
       alignSelf: "center",
+      marginTop: 10,
     },
 
     h2: {
@@ -271,7 +271,7 @@ export default function createLoginStyles(theme: any) {
       width: "100%",
       gap: 8,
       alignItems: "center",
-      marginTop: 4,
+      marginTop: 10,
     },
 
     two: {
