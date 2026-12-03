@@ -45,9 +45,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const loadTheme = useCallback(async () => {
     let storedThemeName: ThemeName = (await loadThemeFromStorage() || DEFAULT_THEME_NAME) as ThemeName;
 
-    console.log(`we are attempting to load the theme: ${storedThemeName}`);
-
-    setStyles(createLoginStyles(storedThemeName));
+    const createdStyles = createLoginStyles(themes[storedThemeName]);
+    setStyles(createdStyles);
 
     setThemeName(storedThemeName || DEFAULT_THEME_NAME);
     _setTheme(themes[storedThemeName]);
