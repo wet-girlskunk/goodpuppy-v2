@@ -13,15 +13,15 @@ export default function NoGroup() {
   const { themeName } = useTheme();
   const theme = themes[themeName];
   const styles = createLoginStyles(theme);
-  const [role, setRole] = useState<Role|"">("");
-  const [petLabel, setPetLabel] = useState<PetLabel|"">("");
+  const [role, setRole] = useState<Role | "">("");
+  const [petLabel, setPetLabel] = useState<PetLabel | "">("");
   const [displayName, setDisplayName] = useState("");
   const router = useRouter();
   const [inviteCode, setInviteCode] = useState("");
-  const {joinGroup} = useGroups();
+  const { joinGroup } = useGroups();
 
   async function onJoinPress() {
-    if (role===""||displayName===""||petLabel===""||inviteCode===""){
+    if (role === "" || displayName === "" || petLabel === "" || inviteCode === "") {
       //error here
       return;
     }
@@ -35,43 +35,43 @@ export default function NoGroup() {
         <View>
           <Text style={styles.h2}>join group</Text>
 
-        <View style={styles.section}>
-          <Text style={styles.label}>enter code</Text>
-          <TextInput style={styles.input} placeholder="enter code" value={inviteCode} onChangeText={setInviteCode} />
-        </View>
-        <View style={styles.section}>
-          <Text style={styles.label}>display name</Text>
-          <TextInput style={styles.input} placeholder="your name" value={displayName} onChangeText={setDisplayName} />
-        </View>
-        <View style={styles.section}>
-        <Text style={styles.label}>choose ur role</Text>
-        <View style={styles.roleContainer}>
-          
-            <Pressable onPress={() => setRole("pet")} style={({ pressed }) => [ styles.roleOption, role === "pet" && styles.selectedRole, pressed && styles.buttonPressed, ]} accessibilityRole="radio" accessibilityState={{ checked: role === "pet" }} >
-              <Text style={styles.roleEmoji}>🐶</Text>
-              <Text style={[styles.roleText, role === "pet" && styles.selectedRoleText]}>pet</Text>
-            </Pressable>
-
-            <Pressable onPress={() => setRole("owner")} style={({ pressed }) => [ styles.roleOption, role === "owner" && styles.selectedRole, pressed && styles.buttonPressed, ]} accessibilityRole="radio" accessibilityState={{ checked: role === "owner" }} >
-              <Text style={styles.roleEmoji}>🐾</Text>
-              <Text style={[styles.roleText, role === "owner" && styles.selectedRoleText]}>owner</Text>
-            </Pressable>
+          <View style={styles.section}>
+            <Text style={styles.label}>enter code</Text>
+            <TextInput style={styles.input} placeholder="enter code" value={inviteCode} onChangeText={setInviteCode} />
           </View>
+          <View style={styles.section}>
+            <Text style={styles.label}>display name</Text>
+            <TextInput style={styles.input} placeholder="your name" value={displayName} onChangeText={setDisplayName} />
+          </View>
+          <View style={styles.section}>
+            <Text style={styles.label}>choose ur role</Text>
+            <View style={styles.roleContainer}>
+
+              <Pressable onPress={() => setRole("pet")} style={({ pressed }) => [styles.roleOption, role === "pet" && styles.selectedRole, pressed && styles.buttonPressed,]} accessibilityRole="radio" accessibilityState={{ checked: role === "pet" }} >
+                <Text style={styles.roleEmoji}>🐶</Text>
+                <Text style={[styles.roleText, role === "pet" && styles.selectedRoleText]}>pet</Text>
+              </Pressable>
+
+              <Pressable onPress={() => setRole("owner")} style={({ pressed }) => [styles.roleOption, role === "owner" && styles.selectedRole, pressed && styles.buttonPressed,]} accessibilityRole="radio" accessibilityState={{ checked: role === "owner" }} >
+                <Text style={styles.roleEmoji}>🐾</Text>
+                <Text style={[styles.roleText, role === "owner" && styles.selectedRoleText]}>owner</Text>
+              </Pressable>
+            </View>
           </View>
 
-        <View style={styles.section}>
-         <Text style={styles.label}>pet label</Text>
-         <View style={styles.roleContainer}>
-           {(["kitty", "puppy", "bunny"] as const).map((item) => (
-             <Pressable key={item} onPress={() => setPetLabel(item)} style={({ pressed }) => [ styles.roleOption, petLabel === item && styles.selectedRole, pressed && styles.buttonPressed, ]} >
-               <Text style={[ styles.roleText, petLabel === item && styles.selectedRoleText, ]}>
-                 {item}
-               </Text>
-             </Pressable> ))}
-         </View>
-       </View>
+          <View style={styles.section}>
+            <Text style={styles.label}>pet label</Text>
+            <View style={styles.roleContainer}>
+              {(["kitty", "puppy", "bunny"] as const).map((item) => (
+                <Pressable key={item} onPress={() => setPetLabel(item)} style={({ pressed }) => [styles.roleOption, petLabel === item && styles.selectedRole, pressed && styles.buttonPressed,]} >
+                  <Text style={[styles.roleText, petLabel === item && styles.selectedRoleText,]}>
+                    {item}
+                  </Text>
+                </Pressable>))}
+            </View>
+          </View>
 
-          <Pressable style={({ pressed }) => [ styles.button, pressed && styles.buttonPressed, ]} onPress={onJoinPress} accessibilityRole="button" >
+          <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed,]} onPress={onJoinPress} accessibilityRole="button" >
             <Text style={styles.buttonText}>
               ok!
             </Text>

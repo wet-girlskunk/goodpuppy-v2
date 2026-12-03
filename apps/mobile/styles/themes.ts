@@ -3,16 +3,16 @@ export const themes = {
     bg: "#eaf8ff",
     t: "#14264b",
     p: "#35a4ff",
-    p5:"#35a4ff4f",
+    p5: "#35a4ff4f",
     pos: "#04965e",
     neg: "#d42792",
-   },
+  },
 
   pink: {
     bg: "rgb(253, 230, 247)",
     t: "#4d0731",
     p: "#ff81b5",
-    p5:"#ff81b64f",
+    p5: "#ff81b64f",
     pos: "#1dac1d",
     neg: "#fd5b7e",
   },
@@ -21,25 +21,25 @@ export const themes = {
     bg: "rgb(230, 253, 235)",
     t: "#053805",
     p: "#44c24a",
-    p5:"#44c24a52",
+    p5: "#44c24a52",
     pos: "#57ad06",
     neg: "#e03d8a",
   },
 
-   purple: {
+  purple: {
     bg: "rgb(245, 230, 253)",
     t: "#250438",
     p: "#aa83b9",
-    p5:"#aa83b957",
+    p5: "#aa83b957",
     pos: "#178f61",
     neg: "#eb37b5",
   },
 
-   orange: {
+  orange: {
     bg: "rgb(253, 238, 230)",
     t: "#662e09",
     p: "#ec9d53",
-    p5:"#ec9d5352",
+    p5: "#ec9d5352",
     pos: "#6ea30a",
     neg: "#eb4337",
   },
