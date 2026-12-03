@@ -1,0 +1,71 @@
+import {createContext, useContext, useState, useCallback, useEffect} from "react";
+import {useSession} from "./session";
+import {LedgerEntry, LedgerType} from "@goodpuppy/shared";
+import {getToken} from "./session";
+import {useGroups} from "./groups";
+
+const API_URL = "http://172.27.17.147:3000"; //we still need to move this to a .env or smth
+
+type LedgersCtx = {
+    entries: LedgerEntry[]|null;
+    loading: boolean;
+    refetch: (latest?:number) =>Promise<void>;
+    givePoints: (givenTo:string, amount:number, reason:string) => Promise<LedgerEntry>;
+}
+
+const Ctx = createContext<LedgersCtx|null>(null);
+
+export function LedgersProvider({children}: {children:React.ReactNode}) {
+    const {status} = useSession();
+    const {memberships, activeGroupId} = useGroups();
+    const [entries, setEntries] = useState<LedgerEntry[]|null>(null);
+    const [loading, setLoading] = useState(false);
+
+    const refetch = useCallback(async(latest?:number)=>{
+        if (status !== "signed_in" || !activeGroupId) {
+            setEntries(null);
+            return;
+        }
+        setLoading(true);
+        try {
+            const token = await getToken();
+            const url = new URL(`${API_URL}/api/ledger`);
+            url.searchParams.set("group", activeGroupId);
+            if (latest !== undefined) url.searchParams.set("latest", latest.toString()); // easier this way as latest can be null
+
+            const res = await fetch(url, {headers:{Authorization:`Bearer ${token}`}});
+            if (!res.ok) throw new Error("fetch_ledgers_failed");
+            const data = await res.json();
+            setEntries(data.ledgerEntries);
+        } finally {setLoading(false);}
+    }, [status, activeGroupId]);
+
+    const givePoints = useCallback(async(givenTo:string, amount:number, reason:string) =>{ //fixed uses type="given" as all details except givenTo are inferred 4 redemptions
+        const token = await getToken();
+        const res = await fetch(`${API_URL}/api/ledger`,{
+            method: "POST",
+            headers: {
+                "Content-Type":"application/json",
+                Authorizaiton: `Bearer ${token}`
+            },
+            body: JSON.stringify({groupId:activeGroupId, givenTo, amount, reason})
+        });
+        if (!res.ok){
+            const err= await res.json();
+            throw new Error(err.error ?? "give_points_failed")
+        }
+        const data = await res.json();
+        setEntries((prev)=>prev?[data.entry, ...prev]:[data.entry]);
+        return data.entry;
+    }, [activeGroupId]);
+
+    /*const redeemReward = useCallback(async(rewardId: string)=>{*/
+    useEffect(()=>{refetch()},[refetch]);
+
+    return(<Ctx.Provider value={{entries, refetch, givePoints, loading}}>{children}</Ctx.Provider>)
+}
+export function useLedgers() {
+    const ctx = useContext(Ctx);
+    if (!ctx) throw new Error("useledgers must be used within ledger provider");
+    return ctx;
+}
