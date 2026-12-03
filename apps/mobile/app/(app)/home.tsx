@@ -56,10 +56,13 @@ export default function Home() {
   const theme = themes[themeName];
   const styles = createLoginStyles(theme);
 
-  const { memberships, activeGroupId, setActiveGroupId } = useGroups(); // use this to query api for /ledger?groupid=${activeGroupId}
+  const { memberships, activeGroupId, setActiveGroupId, activeGroup } = useGroups(); // use this to query api for /ledger?groupid=${activeGroupId}
 
   // temp
-  const role: Role = "owner";
+  const role: Role | null = activeGroup && activeGroup.role;
+  const roleSubString = role && (role === "owner" ? "owner " : "pet ") || "";
+
+  console.log(roleSubString)
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg, }} >
@@ -67,7 +70,7 @@ export default function Home() {
 
         <View>
           <Text style={styles.h2}>
-            {role === "owner" ? "owner dashboard" : "pet dashboard"}
+            {`${roleSubString}dashboard`}
           </Text>
           <GroupSwitcher
             memberships={memberships ?? []}
@@ -78,7 +81,10 @@ export default function Home() {
 
 
 
-        <Hell role={role} />
+        {!!role && !!activeGroup ?
+          <Hell role={role} /> :
+          <Text>Select a dynamic with the selector above! :3</Text>
+        }
 
       </View>
     </SafeAreaView>
