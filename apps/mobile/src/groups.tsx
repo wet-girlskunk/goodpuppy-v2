@@ -57,7 +57,6 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
     }
 
     useEffect(() => {
-        console.log('try something');
         loadActiveGroup();
     }, [memberships, loadActiveGroup])
     // -------------------
