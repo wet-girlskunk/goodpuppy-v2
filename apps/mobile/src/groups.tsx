@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, useCallback, useEffect } from "react";
 import { useSession } from "./session";
 import { Group, GroupMembership, GroupMembershipSummary, Role, PetLabel } from "@goodpuppy/shared";
-import { getToken } from "./session";
+import { loadToken } from "./session";
 
 const API_URL = "http://172.27.17.147:3000";
 
@@ -28,7 +28,7 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
         if (status !== "signed_in") return;
         setLoading(true);
         try {
-            const token = await getToken();
+            const token = await loadToken();
             const res = await fetch(`${API_URL}/api/groups`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
@@ -46,7 +46,7 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
     }, [status, refetch]);
 
     const createGroup = useCallback(async (name: string, displayName: string, role: Role, petLabel: PetLabel) => {
-        const token = await getToken();
+        const token = await loadToken();
         const res = await fetch(`${API_URL}/api/groups`, {
             method: "POST",
             headers: {
@@ -72,8 +72,8 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
         return data.group;
     }, []);
 
-    const joinGroup = useCallback(async(inviteCode: string, displayName: string, role: Role, petLabel: PetLabel) =>{
-        const token = await getToken();
+    const joinGroup = useCallback(async (inviteCode: string, displayName: string, role: Role, petLabel: PetLabel) => {
+        const token = await loadToken();
         const res = await fetch(`${API_URL}/api/groups/join`, {
             method: "POST",
             headers: {

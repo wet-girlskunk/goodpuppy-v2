@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo, useState, useEffect } from "react";
-import {Platform} from "react-native";
+import { Platform } from "react-native";
 import * as SecureStore from "expo-secure-store";
 
 type Status = "loading" | "signed_out" | "signed_in";
@@ -10,7 +10,7 @@ type SessionCtx = {
   login: (identity: string, password: string) => Promise<void>;
   signup: (email: string, password: string, name: string) => Promise<void>;
   signOut: () => void;
-  devLogin:() => Promise<void>;
+  devLogin: () => Promise<void>;
 };
 
 const TOKEN_KEY = "gp_token";
@@ -28,7 +28,7 @@ export async function saveToken(token: string) {
     //instead of when everyone goes 'where mobile app ??'
   }
 }
-export async function getToken() {
+export async function loadToken() {
   if (Platform.OS == "web") return localStorage.getItem(TOKEN_KEY);
   return SecureStore.getItemAsync(TOKEN_KEY);
 }
@@ -52,14 +52,14 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
 
   //if gp_token present go home
   useEffect(() => {
-    (async()=> {
-      const token = await getToken();
-      if (!token) {setStatus("signed_out"); return;}
+    (async () => {
+      const token = await loadToken();
+      if (!token) { setStatus("signed_out"); return; }
 
       //get up-to-date token, since we already have one
-      const res=await fetch(`${API_URL}/api/account/refresh`, {
+      const res = await fetch(`${API_URL}/api/account/refresh`, {
         method: "POST",
-        headers: {Authorization:`Bearer ${token}`},
+        headers: { Authorization: `Bearer ${token}` },
       });
       if (!res.ok) { //token not valid, do not progress do not pass go
         await clearToken();
@@ -67,7 +67,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
         setStatus("signed_out");
         return;
       }
-      const data=await res.json();
+      const data = await res.json();
       await saveToken(data.token);
       setStatus("signed_in"); //pass go and collect £200 
     })();
@@ -81,8 +81,8 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
         // make api call
         const res = await fetch(`${API_URL}/api/account/login`, {
           method: "POST",
-          headers: {"Content-Type":"application/json"},
-          body: JSON.stringify({identity, password}),
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ identity, password }),
         });
         if (!res.ok) {
           const error = await res.json();
@@ -96,8 +96,8 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
         // make api call
         const res = await fetch(`${API_URL}/api/account/signup`, {
           method: "POST",
-          headers: {"Content-Type":"application/json"},
-          body: JSON.stringify({email: email, password, passwordConfirm: password, name, avatar_key:"", lang:"en"})
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email, password, passwordConfirm: password, name, avatar_key: "", lang: "en" })
         });
         if (!res.ok) {
           const error = await res.json();
@@ -108,11 +108,11 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
         await saveToken(data.token);
         setStatus("signed_in");
       },
-      signOut: async () =>{
+      signOut: async () => {
         await clearToken();
         setStatus("signed_out");
       },
-      devLogin: async() => {
+      devLogin: async () => {
         setStatus("signed_in");
       }
     }),

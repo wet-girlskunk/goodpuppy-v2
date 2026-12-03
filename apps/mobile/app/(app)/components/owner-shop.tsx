@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useGroups } from "../../../src/groups";
 import { useQuery } from "@tanstack/react-query";
 
-import { getToken } from "../../../src/session";
+import { loadToken } from "../../../src/session";
 import { ShopItemPropsWithoutButton } from './shop-item';
 import OwnerShopItem from "./owner-shop-item";
 import { useTheme } from "../../../src/theme";
@@ -26,7 +26,7 @@ export default function OwnerShop() {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${await getToken()}`,
+        'Authorization': `Bearer ${await loadToken()}`,
       }
     };
 

@@ -2,7 +2,7 @@ import { ScrollView, Text, View } from "react-native";
 import { useGroups } from "../../../src/groups";
 import { useQuery } from "@tanstack/react-query";
 
-import { getToken } from "../../../src/session";
+import { loadToken } from "../../../src/session";
 import { ShopItemPropsWithoutButton } from './shop-item';
 import PetShopItem from "./pet-shop-item";
 
@@ -17,7 +17,7 @@ export default function PetShop() {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${await getToken()}`,
+        'Authorization': `Bearer ${await loadToken()}`,
       }
     };
 
