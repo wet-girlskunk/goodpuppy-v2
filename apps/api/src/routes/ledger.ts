@@ -60,15 +60,16 @@ router.get("/api/ledger/totals", requireAuth, async (req, res) => {
 
     const membership = await getMembership(groupId, req.userId!);
     if (!membership) return res.status(403).json({error: "not_a_member"});
-    if (membership.role === "pet") return res.status(403).json({error:"insufficient_privileges"});
 
-    const totals = await db.select({membershipId: groupMemberships.membershipId,name: groupMemberships.name,total: sql<string>`COALESCE(SUM(CASE WHEN ${ledger.type}='given' THEN ${ledger.quant}::numeric ELSE -${ledger.quant}::numeric END), 0)`,})
-        .from(groupMemberships).leftJoin(ledger, eq(ledger.givenTo, groupMemberships.membershipId)).where(and(eq(groupMemberships.groupId, groupId), eq(groupMemberships.role, "pet"))).groupBy(groupMemberships.membershipId, groupMemberships.name);
+    const where = membership.role === "pet" ? and(eq(groupMemberships.groupId, groupId), eq(groupMemberships.role, "pet"), eq(groupMemberships.membershipId, membership.membershipId)): and(eq(groupMemberships.groupId, groupId), eq(groupMemberships.role, "pet"));
 
+
+    const totals = await db.select({membershipId: groupMemberships.membershipId,name: groupMemberships.name,total: sql<string>`COALESCE(SUM(CASE WHEN ${ledger.type}='given' THEN ${ledger.quant}::numeric ELSE -${ledger.quant}::numeric END), 0)`,}).from(groupMemberships).leftJoin(ledger, eq(ledger.givenTo, groupMemberships.membershipId)).where(where).groupBy(groupMemberships.membershipId, groupMemberships.name);    
+    
     res.json({totals});
 });
 
-router.get("/api/ledger/total", requireAuth, async (req, res) => {
+router.get("/api/ledger/totalold", requireAuth, async (req, res) => {
     const groupId = req.query.group as string | undefined;
     if (!groupId) return res.status(400).json({error: "missing_group"});
 
