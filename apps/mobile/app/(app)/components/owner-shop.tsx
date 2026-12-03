@@ -1,4 +1,5 @@
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View, Modal, TextInput } from "react-native";
+import { useState } from "react";
 import { useGroups } from "../../../src/groups";
 import { useQuery } from "@tanstack/react-query";
 
@@ -15,6 +16,7 @@ export default function OwnerShop() {
   const { themeName } = useTheme();
   const theme = themes[themeName];
   const styles = createLoginStyles(theme);
+  const [open, setOpen] = useState(false);
 
   const { activeGroupId } = useGroups();
 
@@ -58,7 +60,7 @@ export default function OwnerShop() {
 
   return (
     <View style={styles.container}>
-      <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed,]} accessibilityRole="button" >
+      <Pressable onPress={() => setOpen(true)} style={({ pressed }) => [styles.button, pressed && styles.buttonPressed,]} accessibilityRole="button" >
         <Text style={styles.buttonText}>
           new reward
         </Text>
@@ -66,16 +68,27 @@ export default function OwnerShop() {
       <ScrollView>
         {data.rewards.length > 0 ?
           data.rewards.map((reward: ShopItemPropsWithoutButton) => (
-            <OwnerShopItem
-              key={reward.id}
-              id={reward.id}
-              title={reward.title}
-              description={reward.description}
-              price={reward.price}
-              offeredByName={reward.offeredByName} />
+            <OwnerShopItem key={reward.id} id={reward.id} title={reward.title} description={reward.description} price={reward.price} offeredByName={reward.offeredByName} />
           )) :
           <Text style={styles.subh}>you don't have any rewards to sell yet!!!!</Text>}
       </ScrollView>
+      <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
+        <Pressable style={styles.backdrop} onPress={() => setOpen(false)}>
+          <Pressable style={styles.sheet} onPress={(event) => event.stopPropagation()}>
+            <Text style={styles.sheetText}>create reward</Text>
+            <TextInput placeholder="reward name" />
+            <TextInput placeholder="deward description" multiline />
+            <TextInput placeholder="price" keyboardType="numeric" />
+            <Pressable style={styles.sheetRow} onPress={() => setOpen(false)}>
+              <Text style={styles.sheetText}>create reward</Text>
+            </Pressable>
+            <Pressable style={styles.sheetLastRow} onPress={() => setOpen(false)}>
+              <Text style={styles.sheetText}>cancel</Text>
+            </Pressable>
+          </Pressable>
+        </Pressable>
+      </Modal>
     </View>
   );
 };
+
