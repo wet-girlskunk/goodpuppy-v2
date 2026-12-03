@@ -19,7 +19,7 @@ export default function Home() {
   const theme = themes[themeName];
   const styles = createLoginStyles(theme);
 
-  const { memberships, activeGroupId, setActiveGroupId, activeGroup } = useGroups(); // use this to query api for /ledger?groupid=${activeGroupId}
+  const { memberships, activeGroupId, saveActiveGroup, activeGroup } = useGroups(); // use this to query api for /ledger?groupid=${activeGroupId}
 
   // temp
   const role: Role | null = activeGroup && activeGroup.role;
@@ -36,7 +36,7 @@ export default function Home() {
           <GroupSwitcher
             memberships={memberships ?? []}
             activeGroupId={activeGroupId}
-            onSelect={setActiveGroupId}
+            onSelect={saveActiveGroup}
           />
         </View>
 
