@@ -6,17 +6,27 @@ import { useState } from "react";
 import { themes } from "../../styles/themes";
 import createLoginStyles from "../../styles/style";
 import { useTheme } from "../../src/theme";
+import { useGroups } from "../../src/groups";
+import { PetLabel, Role } from "@goodpuppy/shared";
 
 export default function NoGroup() {
   const { themeName } = useTheme();
   const theme = themes[themeName];
   const styles = createLoginStyles(theme);
-  const [role, setRole] = useState<"owner"|"pet"|"">("");
+  const [role, setRole] = useState<Role|"">("");
+  const [petLabel, setPetLabel] = useState<PetLabel|"">("");
+  const [displayName, setDisplayName] = useState("");
   const router = useRouter();
-  const [text, setText] = useState("");
+  const [inviteCode, setInviteCode] = useState("");
+  const {joinGroup} = useGroups();
 
-  function onJoinPress() {
-    router.navigate("/create");
+  async function onJoinPress() {
+    if (role===""||displayName===""||petLabel===""||inviteCode===""){
+      //error here
+      return;
+    }
+    await joinGroup(inviteCode, displayName, role, petLabel);
+    router.push("/");
   }
 
   return (
@@ -27,7 +37,11 @@ export default function NoGroup() {
 
         <View style={styles.section}>
           <Text style={styles.label}>enter code</Text>
-          <TextInput style={styles.input} placeholder="enter code" value={text} onChangeText={setText} />
+          <TextInput style={styles.input} placeholder="enter code" value={inviteCode} onChangeText={setInviteCode} />
+        </View>
+        <View style={styles.section}>
+          <Text style={styles.label}>display name</Text>
+          <TextInput style={styles.input} placeholder="your name" value={displayName} onChangeText={setDisplayName} />
         </View>
         <View style={styles.section}>
         <Text style={styles.label}>choose ur role</Text>
