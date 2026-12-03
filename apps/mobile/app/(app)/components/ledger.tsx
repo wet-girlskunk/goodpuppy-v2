@@ -14,19 +14,21 @@ import { LedgerItemProps } from './ledger-item';
 import LedgerItem from './ledger-item';
 
 import mockedJson from './mock-ledger-data.json'
+import { useLedgers } from "../../../src/ledgers";
 
 function renderLedgerItem({ item }: { item: LedgerItemProps }) {
   return (<LedgerItem id={item.id} quant={item.quant} reason={item.reason} created={item.created} />)
 }
 
 export default function Ledger() {
+  /*
   // tmp jumk // TODO: make this actual not mock data
   const groupId = '39373df4-ee75-483c-967b-ddf78c1eccb9';
   const ledgerId = 'a-very-beautiful-uuid';
   const authToken = 'this-token-deserves-headpats'
   // eof jmk
 
-  async function fetchLedger() {
+  /*async function fetchLedger() {
     const requestOptions = {
       method: 'GET',
       headers: {
@@ -65,11 +67,16 @@ export default function Ledger() {
         <Text>Error: {error.message}</Text>
       </View>
     );
+  }*/
+
+  const {entries, loading}= useLedgers();
+  if (loading && entries === null) {
+    return <Text>loading ledger...</Text>;
   }
 
   return (
     <FlatList
-      data={data}
+      data={entries ?? []}
       renderItem={renderLedgerItem}
       keyExtractor={item => item.id}
     />
