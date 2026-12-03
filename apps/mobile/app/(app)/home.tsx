@@ -1,5 +1,5 @@
 
-import { View, Text, ScrollView } from "react-native";
+import { View, Text } from "react-native";
 
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -12,44 +12,7 @@ import { Role } from "@goodpuppy/shared";
 import { GroupSwitcher } from "./components/group-switcher";
 import { useGroups } from "../../src/groups";
 
-import { useState } from "react";
-
-const sections = {
-  owner: [
-    { id: "1", title: "test 1" },
-    { id: "2", title: "test 2" },
-  ],
-  pet: [
-    { id: "1", title: "test 1" },
-    { id: "2", title: "test 2" },
-  ],
-};
-
-function Ouuu({
-  title,
-}: {
-  title: string;
-}) {
-  const { themeName } = useTheme();
-  const theme = themes[themeName];
-  const styles = createLoginStyles(theme);
-
-  return (
-    <View style={styles.contain2}>
-      <Text style={styles.tits}>{title}</Text>
-    </View>
-  );
-}
-
-function Hell({ role }: { role: Role }) {
-  return (
-    <ScrollView style={{ width: "100%" }} contentContainerStyle={{ alignItems: "center", paddingVertical: 20, paddingBottom: 100, }}
-      showsVerticalScrollIndicator={false} >
-      {sections[role].map((section) => (
-        <Ouuu key={section.id} title={section.title} />))}
-    </ScrollView>
-  );
-}
+import Dashboard from "./components/dashboard";
 
 export default function Home() {
   const { themeName } = useTheme();
@@ -82,7 +45,7 @@ export default function Home() {
 
 
         {!!role && !!activeGroup ?
-          <Hell role={role} /> :
+          <Dashboard role={role} /> :
           <Text>Select a dynamic with the selector above! :3</Text>
         }
 
