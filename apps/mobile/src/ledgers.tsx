@@ -1,15 +1,16 @@
 import {createContext, useContext, useState, useCallback, useEffect} from "react";
 import {useSession} from "./session";
-import {LedgerEntry, LedgerType} from "@goodpuppy/shared";
+import {LedgerEntry, LedgerType, LedgerTotal} from "@goodpuppy/shared";
 import {getToken} from "./session";
 import {useGroups} from "./groups";
-
+//172.27.17.147
 const API_URL = "http://172.27.17.147:3000"; //we still need to move this to a .env or smth
 
 type LedgersCtx = {
     entries: LedgerEntry[]|null;
     loading: boolean;
     refetch: (latest?:number) =>Promise<void>;
+    refetchTotals: () => Promise<void>;
     givePoints: (givenTo:string, amount:number, reason:string) => Promise<LedgerEntry>;
 }
 
@@ -20,6 +21,7 @@ export function LedgersProvider({children}: {children:React.ReactNode}) {
     const {memberships, activeGroupId} = useGroups();
     const [entries, setEntries] = useState<LedgerEntry[]|null>(null);
     const [loading, setLoading] = useState(false);
+    const [totals, setTotals] = useState<LedgerTotal[]|null>(null); 
 
     const refetch = useCallback(async(latest?:number)=>{
         if (status !== "signed_in" || !activeGroupId) {
@@ -59,10 +61,30 @@ export function LedgersProvider({children}: {children:React.ReactNode}) {
         return data.entry;
     }, [activeGroupId]);
 
+    /*const getIndividualTotal = useCallback() =>{
+        const token = await getToken();
+        const res = await fetch(`${API_URL}/api/ledger/total`,{headers:{Authorization:`Bearer ${token}`}, body:JSON.stringify({groudId:activeGroupId})});
+        if (!res.ok) {
+            return
+        }
+    }*/
+
+    const refetchTotals = useCallback(async()=>{
+        if (status !== "signed_in" || !activeGroupId) {
+            setTotals(null);
+            return;
+        }
+        const token = await getToken();
+        const res = await fetch(`${API_URL}/api/ledger/totals?group=${activeGroupId}`,{headers:{Authorization:`Bearer ${token}`}})
+        if (!res.ok) throw new Error("fetch_totals_failed");
+        const data = await res.json();
+        setTotals(data.totals);
+    }, [status, activeGroupId]);
+
     /*const redeemReward = useCallback(async(rewardId: string)=>{*/
     useEffect(()=>{refetch()},[refetch]);
 
-    return(<Ctx.Provider value={{entries, refetch, givePoints, loading}}>{children}</Ctx.Provider>)
+    return(<Ctx.Provider value={{entries, refetch, givePoints, loading, refetchTotals}}>{children}</Ctx.Provider>)
 }
 export function useLedgers() {
     const ctx = useContext(Ctx);
