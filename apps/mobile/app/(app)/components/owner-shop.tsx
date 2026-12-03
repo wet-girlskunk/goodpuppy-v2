@@ -44,14 +44,14 @@ export default function OwnerShop() {
   })
 
   if (isPending) {
-    return <Text>Loading shop...</Text>
+    return <Text style={styles.title}>loading shop...</Text>
   }
 
   if (isError) {
     return (
       <View>
-        <Text>Something went wrong loading the shop.</Text>
-        <Text>Error: {error.message}</Text>
+        <Text style={styles.title}>something went wrong loading the shop.</Text>
+        <Text style={styles.subh}>error: {error.message}</Text>
       </View>
     );
   }
@@ -60,20 +60,21 @@ export default function OwnerShop() {
     <View style={styles.container}>
       <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed,]} accessibilityRole="button" >
         <Text style={styles.buttonText}>
-          New reward
+          new reward
         </Text>
       </Pressable>
       <ScrollView>
         {data.rewards.length > 0 ?
           data.rewards.map((reward: ShopItemPropsWithoutButton) => (
             <OwnerShopItem
+              key={reward.id}
               id={reward.id}
               title={reward.title}
               description={reward.description}
               price={reward.price}
               offeredByName={reward.offeredByName} />
           )) :
-          <Text>You don't have any rewards to sell yet.</Text>}
+          <Text style={styles.subh}>you don't have any rewards to sell yet!!!!</Text>}
       </ScrollView>
     </View>
   );

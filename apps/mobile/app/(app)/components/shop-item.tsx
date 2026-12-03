@@ -34,46 +34,22 @@ export default function ShopItem({
   const theme = themes[themeName];
   const styles = createLoginStyles(theme);
 
-  const tmpStyles = {
-    shopItemContainer: {
-      borderBottomWidth: 1,
-      borderBottomColor: theme.t,
-      padding: 12,
-    },
-    shopItemTitle: {
-      fontSize: 16,
-      fontWeight: "bold",
-      color: theme.t,
-      fontFamily: "ComicRelief_400Regular",
-    },
-    shopItemDescription: {
-      fontSize: 12,
-      color: theme.t,
-      fontFamily: "ComicRelief_400Regular",
-    },
-    shopItemPrice: {
-      color: theme.pos,
-    },
-    shopItemOfferedByText: {
-
-    }
-  };
 
   return (
-    <View style={tmpStyles.shopItemContainer}>
-      <Text style={tmpStyles.shopItemTitle}>
+    <View style={styles.shopItemContainer}>
+      <Text style={styles.shopItemTitle}>
         {title}
       </Text>
 
-      <Text style={tmpStyles.shopItemDescription}>
+      <Text style={styles.shopItemDescription}>
         {description}
       </Text>
 
-      <Text style={tmpStyles.shopItemPrice}>
+      <Text style={styles.shopItemPrice}>
         {price}
       </Text>
 
-      <Text style={tmpStyles.shopItemOfferedByText}>
+      <Text style={styles.shopItemOfferedByText}>
         {offeredByName}
       </Text>
 

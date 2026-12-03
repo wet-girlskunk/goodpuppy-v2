@@ -7,8 +7,6 @@ import { themes } from "../../styles/themes";
 import createLoginStyles from "../../styles/style";
 import { useTheme } from "../../src/theme";
 
-import DynamicDropdown from './components/dynamic-dropdown'; // WIP to show off the component pls remove
-
 import { Role } from "@goodpuppy/shared";
 
 import { GroupSwitcher } from "./components/group-switcher";
@@ -71,7 +69,6 @@ export default function Home() {
           <Text style={styles.h2}>
             {role === "owner" ? "owner dashboard" : "pet dashboard"}
           </Text>
-          <DynamicDropdown />
           <GroupSwitcher
             memberships={memberships ?? []}
             activeGroupId={activeGroupId}

@@ -390,6 +390,35 @@ export default function createLoginStyles(theme: any) {
       opacity: 1,
     },
 
+    shopItemContainer: {
+      borderBottomWidth: 1,
+      borderBottomColor: theme.t,
+      padding: 12,
+      width: "100%",
+      maxWidth: 450,
+      minWidth: 450,
+      alignSelf: "center",
+    },
+
+    shopItemTitle: {
+      fontSize: 16,
+      fontWeight: "bold",
+      color: theme.t,
+      fontFamily: "ComicRelief_400Regular",
+    },
+    shopItemDescription: {
+      fontSize: 12,
+      color: theme.t,
+      fontFamily: "ComicRelief_400Regular",
+    },
+    shopItemPrice: {
+      color: theme.pos,
+      fontFamily: "ComicRelief_400Regular",
+    },
+    shopItemOfferedByText: {
+      fontFamily: "ComicRelief_400Regular",
+    },
+
     
   });
 }

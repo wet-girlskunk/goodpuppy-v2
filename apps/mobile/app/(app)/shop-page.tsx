@@ -25,11 +25,11 @@ export default function ShopPage() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg }}>
       <View style={styles.container}>
-        <Text style={styles.title}>Shop</Text>
+        <Text style={styles.title}>shop</Text>
         <View style={styles.container}>
           {!!activeGroup ?
             (isPet ? <PetShop /> : <OwnerShop />) :
-            <Text>Select a dynamic in the Home page to access its shop :3</Text>}
+            <Text style={styles.subh}>Select a dynamic in the Home page to access its shop :3</Text>}
         </View>
       </View>
     </SafeAreaView>

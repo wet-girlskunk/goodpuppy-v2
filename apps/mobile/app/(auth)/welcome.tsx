@@ -21,11 +21,6 @@ const theme = themes[themeName];
 const styles = createLoginStyles(theme);
   const router = useRouter();
 
-
-  function onInviteCodePress() {
-/*still gotta make this work */
-  }
-
   function onLoginPress() {
     router.navigate("/login");
   }
