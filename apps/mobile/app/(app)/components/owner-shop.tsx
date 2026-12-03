@@ -1,0 +1,80 @@
+import { Pressable, ScrollView, Text, View } from "react-native";
+import { useGroups } from "../../../src/groups";
+import { useQuery } from "@tanstack/react-query";
+
+import { getToken } from "../../../src/session";
+import { ShopItemPropsWithoutButton } from './shop-item';
+import OwnerShopItem from "./owner-shop-item";
+import { useTheme } from "../../../src/theme";
+import { themes } from "../../../styles/themes";
+import createLoginStyles from "../../../styles/style";
+
+const API_URL = "http://172.27.17.147:3000" // eventually pull from a file
+
+export default function OwnerShop() {
+  const { themeName } = useTheme();
+  const theme = themes[themeName];
+  const styles = createLoginStyles(theme);
+
+  const { activeGroupId } = useGroups();
+
+  // TODO: extract this into a useShop() or something
+  async function fetchShop() {
+    const requestOptions = {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${await getToken()}`,
+      }
+    };
+
+    const url = `${API_URL}/api/rewards?group=${activeGroupId}`;
+    const response = await fetch(url, requestOptions);
+
+    if (!response.ok) {
+      throw new Error(`Network response was not ok. Response: ${response.status}`);
+    }
+
+    return response.json();
+  };
+
+  const { isPending, isError, data, error } = useQuery({
+    queryKey: [`owner-shop-${activeGroupId}`],
+    queryFn: fetchShop,
+  })
+
+  if (isPending) {
+    return <Text>Loading shop...</Text>
+  }
+
+  if (isError) {
+    return (
+      <View>
+        <Text>Something went wrong loading the shop.</Text>
+        <Text>Error: {error.message}</Text>
+      </View>
+    );
+  }
+
+  return (
+    <View style={styles.container}>
+      <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed,]} accessibilityRole="button" >
+        <Text style={styles.buttonText}>
+          New reward
+        </Text>
+      </Pressable>
+      <ScrollView>
+        {data.rewards.length > 0 ?
+          data.rewards.map((reward: ShopItemPropsWithoutButton) => (
+            <OwnerShopItem
+              id={reward.id}
+              title={reward.title}
+              description={reward.description}
+              price={reward.price}
+              offeredByName={reward.offeredByName} />
+          )) :
+          <Text>You don't have any rewards to sell yet.</Text>}
+      </ScrollView>
+    </View>
+  );
+};

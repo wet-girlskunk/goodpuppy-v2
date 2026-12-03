@@ -13,6 +13,7 @@ function AppLayoutContent() {
   const links = [
     { name: "home", href: "/" },
     { name: "settings", href: "/settings" },
+    { name: "shop", href: "/shop-page" },
     { name: "transactions", href: "/ledger-page" },
   ] as const;
 
