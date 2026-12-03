@@ -15,13 +15,14 @@ export default function NoGroup() {
   const [name, setName] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [role, setRole] = useState<"owner"|"pet"|"">("");
+  const [petLabel, setPetLabel] = useState<"puppy" | "kitty" | "bunny">("puppy");
   const {createGroup} = useGroups();
   const router = useRouter();
 
 
   async function onCreatePress() {
     if(role === "") return;
-    await createGroup(name, displayName, role);
+    await createGroup(name, displayName, role, petLabel);
     router.push("/");
   }
 
@@ -53,11 +54,17 @@ export default function NoGroup() {
             </Pressable>
           </View>
           </View>
-
-          <View style={styles.section}>
-          <Text style={styles.label}>pet label</Text>
-          <TextInput style={styles.input} placeholder="kitty, puppy, etc"/>
-          </View>
+                 <View style={styles.section}>
+         <Text style={styles.label}>pet label</Text>
+         <View style={styles.roleContainer}>
+           {(["kitty", "puppy", "bunny"] as const).map((item) => (
+             <Pressable key={item} onPress={() => setPetLabel(item)} style={({ pressed }) => [ styles.roleOption, petLabel === item && styles.selectedRole, pressed && styles.buttonPressed, ]} >
+               <Text style={[ styles.roleText, petLabel === item && styles.selectedRoleText, ]}>
+                 {item}
+               </Text>
+             </Pressable> ))}
+         </View>
+       </View>
 
           <Pressable style={({ pressed }) => [ styles.button, pressed && styles.buttonPressed, ]} onPress={onCreatePress} accessibilityRole="button" >
             <Text style={styles.buttonText}>

@@ -59,10 +59,17 @@ export default function NoGroup() {
           </View>
           </View>
 
-          <View style={styles.section}>
-          <Text style={styles.label}>pet label</Text>
-          <TextInput style={styles.input} placeholder="kitty, puppy, etc" />
-          </View>
+        <View style={styles.section}>
+         <Text style={styles.label}>pet label</Text>
+         <View style={styles.roleContainer}>
+           {(["kitty", "puppy", "bunny"] as const).map((item) => (
+             <Pressable key={item} onPress={() => setPetLabel(item)} style={({ pressed }) => [ styles.roleOption, petLabel === item && styles.selectedRole, pressed && styles.buttonPressed, ]} >
+               <Text style={[ styles.roleText, petLabel === item && styles.selectedRoleText, ]}>
+                 {item}
+               </Text>
+             </Pressable> ))}
+         </View>
+       </View>
 
           <Pressable style={({ pressed }) => [ styles.button, pressed && styles.buttonPressed, ]} onPress={onJoinPress} accessibilityRole="button" >
             <Text style={styles.buttonText}>
