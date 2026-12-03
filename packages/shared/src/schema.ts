@@ -146,3 +146,10 @@ export const CreateRewardSchema = z.object({
   description: z.string().max(500).default(""),
   price: z.number().positive(),
 });
+
+export const LedgerTotalSchema = z.object({
+  membershipId: z.string().uuid(),
+  name: z.string(),
+  total: z.string(),
+});
+export type LedgerTotal = z.infer<typeof LedgerTotalSchema>;
