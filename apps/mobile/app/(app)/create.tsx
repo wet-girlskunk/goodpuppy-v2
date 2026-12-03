@@ -54,7 +54,8 @@ export default function NoGroup() {
             </Pressable>
           </View>
           </View>
-                 <View style={styles.section}>
+          
+        <View style={styles.section}>
          <Text style={styles.label}>pet label</Text>
          <View style={styles.roleContainer}>
            {(["kitty", "puppy", "bunny"] as const).map((item) => (
