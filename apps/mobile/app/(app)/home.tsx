@@ -25,8 +25,6 @@ export default function Home() {
   const role: Role | null = activeGroup && activeGroup.role;
   const roleSubString = role && (role === "owner" ? "owner " : "pet ") || "";
 
-  console.log(roleSubString)
-
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg, }} >
       <View style={styles.signupContainer}>
