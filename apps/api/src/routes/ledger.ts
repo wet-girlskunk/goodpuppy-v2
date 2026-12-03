@@ -9,16 +9,16 @@ const router = Router();
 
 router.get("/api/ledger", requireAuth, async(req, res) =>{
     const groupId = req.query.group as string | undefined;
+    if (!groupId) return res.status(400).json({error:"missing_group"});
+    const [membership] = await db.select({membershipId: groupMemberships.membershipId, groupId: groupMemberships.groupId, role: groupMemberships.role}).from(groupMemberships).where(and(eq(groupMemberships.userId, req.userId!), eq(groupMemberships.groupId, groupId))).limit(1);
+    if (!membership) return res.status(403).json({error:"not_a_member"});
 
-    const where = groupId ? and(eq(groupMemberships.userId, req.userId!), eq(groupMemberships.groupId, groupId)) : eq(groupMemberships.userId, req.userId!);
+    const latest = req.query.latest ? Number(req.query.latest) : undefined; // amount not required, but sensible limit applied at query level
+    const where = membership.role === "pet" ? and(eq(ledger.groupId, membership.groupId), eq(ledger.givenTo, membership.membershipId)) : eq(ledger.groupId, membership.groupId); // display all members for owners, only pet for pet 
 
-    const [membership] = await db.select({membershipId: groupMemberships.membershipId, groupId: groupMemberships.groupId}).from(groupMemberships).where(where).limit(1);
-    if (groupId && !membership) return res.status(403).json({error:"not_a_member"});
-    if (!membership) return res.json({items:[]}); // no group, therefore no ledgers
+    const items = await db.select().from(ledger).where(where).orderBy(desc(ledger.created)).limit(latest ?? 1000); // ill be surprised if we ever need > 1000
 
-    const items = await db.select().from(ledger).where(eq(ledger.groupId, membership.groupId)).orderBy(desc(ledger.created));
-
-    res.json({items})
+    res.json({ledgerEntries: items})
 })
 
 router.post("/api/ledger", requireAuth, async(req, res) =>{
