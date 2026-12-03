@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useCallback, useEffect } from "react";
 import { useSession } from "./session";
-import { Group, GroupMembership, GroupMembershipSummary, Role } from "@goodpuppy/shared";
+import { Group, GroupMembership, GroupMembershipSummary, Role, PetLabel } from "@goodpuppy/shared";
 import { getToken } from "./session";
 
 const API_URL = "http://172.27.17.147:3000";
@@ -9,10 +9,11 @@ type GroupsCtx = {
     memberships: GroupMembershipSummary[] | null;
     loading: boolean;
     refetch: () => Promise<void>;
-    createGroup: (name: string, displayName: string, role: Role) => Promise<Group>;
+    createGroup: (name: string, displayName: string, role: Role, petLabel: PetLabel) => Promise<Group>;
     activeGroupId: string;
     setActiveGroupId: (groupId: string) => void;
     activeGroup: GroupMembershipSummary | null;
+    joinGroup: (nviteCode: string, displayName: string, role: Role, petLabel: PetLabel) => Promise<Group>;
 }
 
 const Ctx = createContext<GroupsCtx | null>(null);
@@ -44,7 +45,7 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
         if (status === "signed_out") setMemberships(null);
     }, [status, refetch]);
 
-    const createGroup = useCallback(async (name: string, displayName: string, role: Role) => {
+    const createGroup = useCallback(async (name: string, displayName: string, role: Role, petLabel: PetLabel) => {
         const token = await getToken();
         const res = await fetch(`${API_URL}/api/groups`, {
             method: "POST",
@@ -52,7 +53,7 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
                 "Content-Type": "application/json",
                 Authorization: `Bearer ${token}`,
             },
-            body: JSON.stringify({ name, currency: "puppypoints", displayName, role }),
+            body: JSON.stringify({ name, currency: "puppypoints", displayName, role, petLabel }),
         });
         if (!res.ok) {
             const err = await res.json();
@@ -60,13 +61,46 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
         }
         const data = await res.json();
         //setGroups((prev) => (prev ? [...prev, data.group]:[data.group]));
+        setMemberships((prev)=>prev ? [...prev, {
+            membershipId: data.newMembership.membershipId,
+            groupId: data.groupRecord.groupId,
+            role: data.newMembership.role,
+            petLabel: data.newMembership.petLabel,
+            name: data.groupRecord.name
+        }]:[]);
+
         return data.group;
+    }, []);
+
+    const joinGroup = useCallback(async(inviteCode: string, displayName: string, role: Role, petLabel: PetLabel) =>{
+        const token = await getToken();
+        const res = await fetch(`${API_URL}/api/groups/join`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+            },
+            body:JSON.stringify({inviteCode, displayName, role, petLabel})
+        });
+        if (!res.ok) {
+            const err = await res.json();
+            throw new Error(err.error ?? "join_group_failed");
+        }
+        const data = await res.json();
+        setMemberships((prev)=>prev ? [...prev, {
+            membershipId: data.newMembership.membershipId,
+            groupId: data.groupToJoin.groupId,
+            role: data.newMembership.role,
+            petLabel: data.newMembership.petLabel,
+            name: data.groupToJoin.name
+        }]: []);
+        return data.groupToJoin;
     }, []);
 
     const activeGroup = memberships?.find((m) => m.groupId == activeGroupId) || null;
 
     return (
-        <Ctx.Provider value={{ memberships, loading, refetch, createGroup, activeGroupId, setActiveGroupId, activeGroup }}>{children}</Ctx.Provider>
+        <Ctx.Provider value={{ memberships, loading, refetch, createGroup, activeGroupId, setActiveGroupId, activeGroup, joinGroup }}>{children}</Ctx.Provider>
     )
 }
 
