@@ -29,11 +29,19 @@ export function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
           <View style={styles.sheet}>
             {/* container for options */}
             {memberships.map((m) => (
-              <Pressable key={m.groupId} onPress={() => { onSelect(m.groupId); setOpen(false); }} accessibilityRole="button" accessibilityState={{ selected: m.groupId === activeGroupId }} style={styles.sheetRow} >
+              <View key={m.groupId}>
+              <Pressable onPress={() => { onSelect(m.groupId); setOpen(false); }} accessibilityRole="button" accessibilityState={{ selected: m.groupId === activeGroupId }} style={[styles.sheetRow, {flexDirection:"row", justifyContent:"space-between", alignItems:"center"}]} >
                 <Text style={styles.sheetText}>{m.groupName}</Text>
-                {m.groupId === activeGroupId ? <Text style={styles.sheetText}>✓</Text> : null}
+                <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                  {m.role === "owner" && (
+                    <Text style={styles.inviteCode}>invite code: {m.inviteCode.toUpperCase()}</Text> // this *technically* exists but adding it to schema seems to break things
+                  )}
+                  {m.groupId === activeGroupId && <Text style={styles.sheetText}>✓</Text>}
+                </View>
                 {/* actual selectable group */}
               </Pressable>
+              
+              </View>
             ))}
             <Pressable style={styles.sheetRow} onPress={() => { setOpen(false); router.push("/create"); }}>
               <Text style={styles.sheetText}>+ create a group</Text>
