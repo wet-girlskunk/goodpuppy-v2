@@ -14,7 +14,7 @@ import ShopItem from "./shop-item";
 import { ShopItemPropsWithoutButton } from "./shop-item";
 
 export default function OwnerShopItem({
-  id,
+  rewardId,
   title,
   description,
   price,
@@ -48,7 +48,7 @@ export default function OwnerShopItem({
 
   return (
     <>
-      <ShopItem id={id} title={title} description={description} price={price} offeredByName={offeredByName} actionButtonComponent={<ShopItemButton />} />
+      <ShopItem rewardId={rewardId} title={title} description={description} price={price} offeredByName={offeredByName} actionButtonComponent={<ShopItemButton />} />
 
       <Modal visible={open} transparent animationType="fade" onRequestClose={closeModal} >
         <Pressable style={styles.backdrop} onPress={closeModal} >

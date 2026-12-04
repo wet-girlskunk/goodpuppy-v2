@@ -9,7 +9,7 @@ import { JSX } from "react/jsx-runtime";
 
 // yes this is totally how you should do props if you want exactly the same props except one uhhuh.... im bad at typescript
 export type ShopItemPropsWithoutButton = {
-  id: string;
+  rewardId: string;
   title: string;
   description: string;
   price: string;
@@ -17,7 +17,7 @@ export type ShopItemPropsWithoutButton = {
 };
 
 export type ShopItemProps = {
-  id: string;
+  rewardId: string;
   title: string;
   description: string;
   price: string;
@@ -26,7 +26,7 @@ export type ShopItemProps = {
 };
 
 export default function ShopItem({
-  id, title, description, price, offeredByName, actionButtonComponent
+  rewardId, title, description, price, offeredByName, actionButtonComponent
 }: ShopItemProps) {
   const { styles } = useTheme();
 
