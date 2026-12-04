@@ -1,9 +1,11 @@
 import PointsTotal from "./points-total";
 
 import { useGroups } from "../../../src/groups";
+import { useLedgers } from "../../../src/ledgers";
 
 export default function PointsTotals() {
   const { activeGroup } = useGroups();
+  const {totals} = useLedgers()
 
   const isPet = activeGroup?.role == "pet";
 
@@ -20,10 +22,12 @@ export default function PointsTotals() {
       total: "1121"
     }
   ];
-
+  if (!totals) {
+    return null; // or a loading placeholder — totals hasn't loaded yet
+  }
   return (
-    (isPet ? <PointsTotal title="Your points" points={69} /> :
-      allYourPetsPoints.map((pet) => <PointsTotal title={pet.name} points={Number.parseInt(pet.total)} />)
+    (isPet ? <PointsTotal title="Your points" points={Number.parseInt(totals![0].total)} /> :
+      totals!.map((pet) => <PointsTotal title={pet.name} points={Number.parseInt(pet.total)} />)
     )
   );
 }

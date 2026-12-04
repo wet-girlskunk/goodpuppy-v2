@@ -12,6 +12,7 @@ type LedgersCtx = {
     refetch: (latest?: number) => Promise<void>;
     refetchTotals: () => Promise<void>;
     givePoints: (givenTo: string, amount: number, reason: string) => Promise<LedgerEntry>;
+    totals: LedgerTotal[]|null;
 }
 
 const Ctx = createContext<LedgersCtx | null>(null);
@@ -70,6 +71,7 @@ export function LedgersProvider({ children }: { children: React.ReactNode }) {
     }*/
 
     const refetchTotals = useCallback(async () => {
+        console.log("refetchTotals called, activeGroupId:", activeGroupId)
         if (status !== "signed_in" || !activeGroupId) {
             setTotals(null);
             return;
@@ -82,9 +84,12 @@ export function LedgersProvider({ children }: { children: React.ReactNode }) {
     }, [status, activeGroupId]);
 
     /*const redeemReward = useCallback(async(rewardId: string)=>{*/
-    useEffect(() => { refetch() }, [refetch]);
+    useEffect(() => { 
+        refetch();
+        refetchTotals();
+    }, [refetch, refetchTotals]);
 
-    return (<Ctx.Provider value={{ entries, refetch, givePoints, loading, refetchTotals }}>{children}</Ctx.Provider>)
+    return (<Ctx.Provider value={{ entries, refetch, givePoints, loading, refetchTotals, totals }}>{children}</Ctx.Provider>)
 }
 export function useLedgers() {
     const ctx = useContext(Ctx);
