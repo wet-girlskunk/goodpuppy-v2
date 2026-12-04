@@ -11,12 +11,16 @@ export type LedgerItemProps = {
   reason: string;
   quant: string;
   created: string;
+  givenToName: string;
+  givenByName: string;
 };
 
 export default function LedgerItem({
   quant,
   reason,
   created,
+  givenToName,
+  givenByName,
 }: LedgerItemProps) {
   const { styles } = useTheme();
 
@@ -28,7 +32,7 @@ export default function LedgerItem({
   return (
     <View style={styles.ledgerItemContainer}>
       <Text style={styles.ledgerItemTitle}>
-        {reason}
+        From {givenByName} for {reason}
       </Text>
 
       <Text style={styles.ledgerItemDescription}>
@@ -36,7 +40,7 @@ export default function LedgerItem({
       </Text>
 
       <Text style={Number.parseInt(quant, 10) >= 0 ? styles.goodPoints : styles.badPoints} >
-        {quant}
+        {quant} to {givenToName}
       </Text>
     </View>
   );
