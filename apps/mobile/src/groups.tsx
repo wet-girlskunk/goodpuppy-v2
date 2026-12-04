@@ -113,10 +113,10 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
             groupId: data.groupRecord.groupId,
             role: data.newMembership.role,
             petLabel: data.newMembership.petLabel,
-            groupName: data.groupRecord.groupName,
+            groupName: data.groupRecord.name,
             displayName: data.newMembership.name
         }] : []);
-
+        
         return data.groupRecord;
     }, []);
 
