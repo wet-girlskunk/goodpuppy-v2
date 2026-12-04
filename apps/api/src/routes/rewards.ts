@@ -48,7 +48,7 @@ router.post("/api/rewards/:rewardId/redeem", requireAuth, async(req,res)=>{
     if (!membership) return res.status(403).json({error:"not_a_member"});
     if (membership.role !=="pet") return res.status(403).json({error:"insufficient_privileges"});
 
-    const [balanceRecord] =await db.select({total: sql<string>`COALESCE(SUM(CASE WHEN ${ledger.type}='given' THEN ${ledger.quant}::numeric ELSE -${ledger.quant}::numeric END), 0)`}).from(ledger).where(and(eq(ledger.groupId, reward.groupId), eq(ledger.givenTo, membership.membershipId)));
+    const [balanceRecord] =await db.select({total: sql<string>`COALESCE(SUM(${ledger.quant}::numeric), 0)`}).from(ledger).where(and(eq(ledger.groupId, reward.groupId), eq(ledger.givenTo, membership.membershipId)));
     const balance = Number(balanceRecord?.total ?? "0");
     const price = Number(reward.price);
     if (balance < price) return res.status(422).json({error:"insufficient_points"});
