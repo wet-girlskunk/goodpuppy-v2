@@ -154,4 +154,3 @@ export const LedgerTotalSchema = z.object({
   total: z.string(),
 });
 export type LedgerTotal = z.infer<typeof LedgerTotalSchema>;
-
