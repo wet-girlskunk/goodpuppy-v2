@@ -4,7 +4,7 @@ import {db} from "../db/client";
 import {rewards, redemptions, groupMemberships} from "../db/schema";
 import {requireAuth} from "../middleware/auth";
 import {getMembership} from "../plugins/getMembership";
-import {CreateRewardSchema, GivePointsSchema, LedgerEntrySchema} from "@goodpuppy/shared";
+import {CreateRewardSchema, GivePointsSchema, LedgerEntrySchema, UpdateRewardSchema} from "@goodpuppy/shared";
 
 const router = Router();
 
@@ -38,6 +38,33 @@ router.post("/api/rewards", requireAuth, async(req,res) =>{
 
     const [reward] = await db.insert(rewards).values({groupId, title, description, price: price.toString(), offeredBy: membership.membershipId,}).returning();
     res.status(200).json({reward});
+})
+
+router.patch("/api/rewards/:rewardId", requireAuth, async(req, res) =>{
+    const {rewardId} = req.params;
+    const parsed = UpdateRewardSchema.safeParse(req.body);
+    if(!parsed.success) {
+        const fields: Record<string, string> = {};
+        for (const issue of parsed.error.issues) fields[issue.path[0]?.toString() ?? "form"] = issue.message;
+        return res.status(400).json({error: "validation_error", fields});
+    }
+
+    const [existingReward] = await db.select({groupId: rewards.groupId}).from(rewards).where(eq(rewards.rewardId, rewardId)).limit(1);
+    if (!existingReward) return res.status(404).json({error:"reward_not_found"});
+    //need2 get existing reward first to infer groupId for below
+
+    const membership = await getMembership(existingReward.groupId, req.userId!);
+    if (!membership) return res.status(403).json({error:"not_a_member"});
+    if(membership.role ==="pet") return res.status(403).json({error:"insufficient_privileges"});
+
+    const updates: Record<string, unknown> = {}; //we might not need to update everything, but frontend already has all data so can autopop the update modal and just send all, but shld allow for empty fields here
+    if (parsed.data.title !== undefined) updates.title = parsed.data.title;
+    if (parsed.data.description !== undefined) updates.description = parsed.data.description;
+    if (parsed.data.price !== undefined) updates.price = parsed.data.price.toString();
+    if (Object.keys(updates).length === 0) return res.status(400).json({error: "no_fields_to_update"});
+    const [updatedReward] = await db.update(rewards).set(updates).where(eq(rewards.rewardId, rewardId)).returning();
+
+    res.status(200).json({groupRecord: updatedReward})
 })
 
 export default router;
