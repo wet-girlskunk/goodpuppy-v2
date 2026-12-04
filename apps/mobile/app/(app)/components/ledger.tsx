@@ -17,7 +17,7 @@ import mockedJson from './mock-ledger-data.json'
 import { useLedgers } from "../../../src/ledgers";
 
 function renderLedgerItem({ item }: { item: LedgerItemProps }) {
-  return (<LedgerItem id={item.id} quant={item.quant} reason={item.reason} created={item.created} />)
+  return (<LedgerItem id={item.id} quant={item.quant} reason={item.reason} created={item.created} givenToName={item.givenToName} givenByName={item.givenByName}/>)
 }
 
 export default function Ledger() {
