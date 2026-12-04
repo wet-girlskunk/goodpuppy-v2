@@ -19,8 +19,8 @@ export function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
 
   return (
     <>
-      <Pressable onPress={() => setOpen(true)} accessibilityRole="button" accessibilityLabel={`current group ${active?.name ?? ""}, tap to change`} style={[styles.button, { backgroundColor: theme.p5 }]}>
-        <Text style={styles.link}>{active?.name ?? "no group yet"}</Text>
+      <Pressable onPress={() => setOpen(true)} accessibilityRole="button" accessibilityLabel={`current group ${active?.groupName ?? ""}, tap to change`} style={[styles.button, { backgroundColor: theme.p5 }]}>
+        <Text style={styles.link}>{active?.groupName ?? "no group yet"}</Text>
         {/* arrow removed for now */}
       </Pressable>
       {/* the always visible 'select a group' or ${groupname} */}
@@ -30,7 +30,7 @@ export function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
             {/* container for options */}
             {memberships.map((m) => (
               <Pressable key={m.groupId} onPress={() => { onSelect(m.groupId); setOpen(false); }} accessibilityRole="button" accessibilityState={{ selected: m.groupId === activeGroupId }} style={styles.sheetRow} >
-                <Text style={styles.sheetText}>{m.name}</Text>
+                <Text style={styles.sheetText}>{m.groupName}</Text>
                 {m.groupId === activeGroupId ? <Text style={styles.sheetText}>✓</Text> : null}
                 {/* actual selectable group */}
               </Pressable>

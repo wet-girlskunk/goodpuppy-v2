@@ -128,7 +128,8 @@ export const GroupMembershipSummarySchema = z.object({
   membershipId: z.string().uuid(),
   role: RoleSchema,
   petLabel: z.string(),
-  name: z.string(),
+  groupName: z.string(),
+  displayName: z.string(),
 });
 export type GroupMembershipSummary = z.infer<typeof GroupMembershipSummarySchema>;
 
@@ -153,3 +154,4 @@ export const LedgerTotalSchema = z.object({
   total: z.string(),
 });
 export type LedgerTotal = z.infer<typeof LedgerTotalSchema>;
+

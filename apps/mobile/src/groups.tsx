@@ -1,11 +1,11 @@
-import { createContext, useContext, useState, useCallback, useEffect } from "react";
+import { createContext, useContext, useState, useCallback, useEffect, useMemo } from "react";
 import { useSession } from "./session";
 import { Group, GroupMembership, GroupMembershipSummary, Role, PetLabel } from "@goodpuppy/shared";
 import { loadToken } from "./session";
 import { Platform } from "react-native";
 import * as SecureStore from "expo-secure-store";
 
-const API_URL = "http://172.27.17.147:3000";
+const API_URL = "http://localhost:3000";
 
 const ACTIVE_GROUP_KEY = "gp_selected_dynamic";
 
@@ -18,6 +18,7 @@ type GroupsCtx = {
     saveActiveGroup: (groupId: string) => void;
     activeGroup: GroupMembershipSummary | null;
     joinGroup: (inviteCode: string, displayName: string, role: Role, petLabel: PetLabel) => Promise<Group>;
+    activeMembership: GroupMembershipSummary|null;
 }
 
 const Ctx = createContext<GroupsCtx | null>(null);
@@ -86,6 +87,11 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
     }, [status, refetch]);
     // -----------------------
 
+    const activeMembership = useMemo(
+        () => memberships?.find(m => m.groupId === activeGroupId) ?? null,
+        [memberships, activeGroupId]
+    );
+
     const createGroup = useCallback(async (name: string, displayName: string, role: Role, petLabel: PetLabel) => {
         const token = await loadToken();
         const res = await fetch(`${API_URL}/api/groups`, {
@@ -107,7 +113,8 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
             groupId: data.groupRecord.groupId,
             role: data.newMembership.role,
             petLabel: data.newMembership.petLabel,
-            name: data.groupRecord.name
+            groupName: data.groupRecord.groupName,
+            displayName: data.newMembership.name
         }] : []);
 
         return data.groupRecord;
@@ -133,7 +140,8 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
             groupId: data.groupToJoin.groupId,
             role: data.newMembership.role,
             petLabel: data.newMembership.petLabel,
-            name: data.groupToJoin.name
+            groupName: data.groupToJoin.groupName,
+            displayName: data.newMembership.name
         }] : []);
         return data.groupToJoin;
     }, []);
@@ -141,7 +149,7 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
     const activeGroup = memberships?.find((m) => m.groupId == activeGroupId) || null;
 
     return (
-        <Ctx.Provider value={{ memberships, loading, refetch, createGroup, activeGroupId, saveActiveGroup, activeGroup, joinGroup }}>{children}</Ctx.Provider>
+        <Ctx.Provider value={{ memberships, loading, refetch, createGroup, activeGroupId, saveActiveGroup, activeGroup, joinGroup, activeMembership }}>{children}</Ctx.Provider>
     )
 }
 

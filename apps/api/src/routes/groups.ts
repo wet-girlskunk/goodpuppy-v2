@@ -15,7 +15,8 @@ router.get("/api/groups", requireAuth, async (req,res) => {
         membershipId: groupMemberships.membershipId,
         role: groupMemberships.role,
         petLabel: groupMemberships.petLabel,
-        name: groups.name,
+        groupName: groups.name,
+        displayName: groupMemberships.name,
         inviteCode: groups.inviteCode,
     })
     .from(groupMemberships)
@@ -41,6 +42,10 @@ router.post("/api/groups", requireAuth, async (req,res) => {
     const [newMembership] = await db.insert(groupMemberships).values({userId: req.userId!, groupId: groupRecord.groupId, role: parsed.data.role,  name: parsed.data.displayName, petLabel: parsed.data.petLabel,}).returning();
     if (!newMembership) return res.status(422).json({error:"failed_to_join"});
     return res.json({groupRecord, newMembership});
+})
+
+router.get("/api/groups/members", requireAuth, async(req,res)=> {
+    
 })
 
 router.post("/api/groups/join", requireAuth, async (req,res)=>{
