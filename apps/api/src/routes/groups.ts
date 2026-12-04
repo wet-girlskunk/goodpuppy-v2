@@ -46,7 +46,14 @@ router.post("/api/groups", requireAuth, async (req,res) => {
 })
 
 router.get("/api/groups/members", requireAuth, async(req,res)=> {
-    
+    const groupId = req.query.group as string | undefined;
+    if (!groupId) return res.status(400).json({error:"missing_group"});
+
+    const membership = await getMembership(groupId, req.userId!);
+    if (!membership) return res.status(403).json({error:"not_a_member"});
+
+    const members = await db.select({membershipId: groupMemberships.membershipId, name: groupMemberships.name, role:groupMemberships.role, petLabel:groupMemberships.petLabel}).from(groupMemberships).where(and(eq(groupMemberships.groupId, groupId), isNull(groupMemberships.leftAt)));
+    res.json({members});
 })
 
 router.post("/api/groups/join", requireAuth, async (req,res)=>{
