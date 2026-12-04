@@ -36,6 +36,15 @@ export async function saveActiveGroupToStorage(groupId: string) {
     }
 }
 
+export async function clearActiveGroupFromStorage() {
+  if (Platform.OS === "web") {
+    localStorage.removeItem(ACTIVE_GROUP_KEY);
+  } else {
+    await SecureStore.deleteItemAsync(ACTIVE_GROUP_KEY)
+  }
+}
+
+
 export function GroupsProvider({ children }: { children: React.ReactNode }) {
     const { status } = useSession();
     const [memberships, setMemberships] = useState<GroupMembershipSummary[] | null>(null);
@@ -51,6 +60,8 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
             setActiveGroupId(storedActiveGroup || "");
         } else if (memberships && memberships.length >0){
             saveActiveGroup(memberships[0].groupId); //fallback to first if group never selected
+        } else {
+            setActiveGroupId("");
         }
     }, [memberships]);
 
@@ -83,7 +94,11 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
 
     useEffect(() => {
         if (status === "signed_in") refetch();
-        if (status === "signed_out") setMemberships(null);
+        if (status === "signed_out") {
+            setMemberships(null);
+            setActiveGroupId("");
+            clearActiveGroupFromStorage();
+        }
     }, [status, refetch]);
     // -----------------------
 
@@ -114,7 +129,8 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
             role: data.newMembership.role,
             petLabel: data.newMembership.petLabel,
             groupName: data.groupRecord.name,
-            displayName: data.newMembership.name
+            displayName: data.newMembership.name,
+            inviteCode: data.groupRecord.inviteCode
         }] : []);
         
         return data.groupRecord;
@@ -141,7 +157,8 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
             role: data.newMembership.role,
             petLabel: data.newMembership.petLabel,
             groupName: data.groupToJoin.groupName,
-            displayName: data.newMembership.name
+            displayName: data.newMembership.name,
+            inviteCode: data.groupToJoin.inviteCode
         }] : []);
         return data.groupToJoin;
     }, []);

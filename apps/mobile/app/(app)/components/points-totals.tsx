@@ -24,9 +24,13 @@ export default function PointsTotals() {
   if (!totals) {
     return null; // or a loading placeholder — totals hasn't loaded yet
   }
+  if (isPet) {
+    const mine = totals[0];
+    return <PointsTotal title="Your points" points={mine ? Number.parseInt(mine.total) : 0} />;
+  }
   return (
-    (isPet ? <PointsTotal title="Your points" points={Number.parseInt(totals![0].total)} /> :
-      totals!.map((pet) => <PointsTotal title={pet.name} points={Number.parseInt(pet.total)} />)
-    )
+    totals.map((pet) => (
+        <PointsTotal key={pet.membershipId} title={pet.name} points={Number.parseInt(pet.total)} />
+      ))
   );
 }
