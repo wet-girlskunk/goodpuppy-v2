@@ -1,7 +1,7 @@
 
 import { Slot, Link } from "expo-router";
 import { View, Text, Pressable } from "react-native";
-import { ThemeProvider, useTheme } from "../../src/theme";
+import { useTheme } from "../../src/theme";
 
 function AppLayoutContent() {
   const { theme, styles } = useTheme();
@@ -33,8 +33,6 @@ function AppLayoutContent() {
 
 export default function AppLayout() {
   return (
-    <ThemeProvider>
-      <AppLayoutContent />
-    </ThemeProvider>
+    <AppLayoutContent />
   );
 }

@@ -7,6 +7,7 @@ import { ComicRelief_700Bold } from "@expo-google-fonts/comic-relief";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { GroupsProvider } from "../src/groups";
 import { LedgersProvider } from "../src/ledgers";
+import { ThemeProvider } from "../src/theme";
 
 const queryClient = new QueryClient();
 
@@ -41,13 +42,15 @@ export default function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
       <SessionProvider>
-        <GroupsProvider>
-        <LedgersProvider>
-        <SafeAreaProvider>
-          <RootNavigator />
-        </SafeAreaProvider>
-        </LedgersProvider>
-        </GroupsProvider>
+        <ThemeProvider>
+          <GroupsProvider>
+            <LedgersProvider>
+              <SafeAreaProvider>
+                <RootNavigator />
+              </SafeAreaProvider>
+            </LedgersProvider>
+          </GroupsProvider>
+        </ThemeProvider>
       </SessionProvider>
     </QueryClientProvider>
   );
