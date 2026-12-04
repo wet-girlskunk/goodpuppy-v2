@@ -70,6 +70,8 @@ export const LedgerEntrySchema = z.object({
   reason: z.string().min(1),
   created: z.string(),
   updated: z.string(),
+  givenByName: z.string(),
+  givenToName: z.string()
 });
 export type LedgerEntry = z.infer<typeof LedgerEntrySchema>;
 export type LedgerType = z.infer<typeof LedgerTypeSchema>;
