@@ -7,7 +7,8 @@ export default function PointsTotal({ title, points }: { title: string; points: 
 
   return (
     <View style={styles.contain2}>
-      <Text style={styles.tits}>{title}: {points}</Text>
+      <Text style={styles.tits}>{title}</Text>
+      <Text style={styles.pointTotal}>{points} points</Text>
     </View>
   );
 }
