@@ -21,7 +21,7 @@ export default function createLoginStyles(theme: any) {
     button: {
       borderWidth: 2,
       borderColor:  "#fcfcfc69",
-      borderRadius: 4,
+      borderRadius: 6,
       backgroundColor: theme.p,
       padding: 12,
       shadowOpacity: 1,
@@ -58,7 +58,7 @@ export default function createLoginStyles(theme: any) {
       paddingHorizontal: 12,
       borderWidth: 2,
       borderColor: theme.p,
-      borderRadius: 4,
+      borderRadius: 6,
     },
 
     input2: {
@@ -69,7 +69,7 @@ export default function createLoginStyles(theme: any) {
       fontFamily: "ComicRelief_400Regular",
       borderWidth: 2,
       borderColor: theme.p,
-      borderRadius: 4,
+      borderRadius: 6,
     },
 
     contain: {
@@ -93,7 +93,7 @@ export default function createLoginStyles(theme: any) {
       marginBottom: 16,
       borderWidth: 1.5,
       borderColor: theme.p,
-      borderRadius: 4,
+      borderRadius: 6,
       backgroundColor: theme.p,
     },
 
@@ -108,7 +108,7 @@ export default function createLoginStyles(theme: any) {
       marginBottom: 16,
       borderWidth: 2,
       borderColor: theme.p,
-      borderRadius: 4,
+      borderRadius: 6,
       backgroundColor: theme.bg,
     },
 
@@ -185,7 +185,7 @@ export default function createLoginStyles(theme: any) {
     roleOption: {
       flex: 1,
       padding: 16,
-      borderRadius: 4,
+      borderRadius: 6,
       borderColor: theme.p,
       backgroundColor: theme.p,
       alignItems: "center",
@@ -225,7 +225,7 @@ export default function createLoginStyles(theme: any) {
     continueButton: {
       height: 54,
       backgroundColor: theme.p,
-      borderRadius: 4,
+      borderRadius: 6,
       justifyContent: "center",
       alignItems: "center",
       marginTop: "auto",
@@ -319,7 +319,7 @@ export default function createLoginStyles(theme: any) {
       width: "100%",
       maxWidth: 450,
       backgroundColor: theme.bg,
-      borderRadius: 4,
+      borderRadius: 6,
       borderWidth: 2,
       borderColor: theme.p,
     },
@@ -372,7 +372,7 @@ export default function createLoginStyles(theme: any) {
     },
 
     theme3: {
-      borderRadius: 4,
+      borderRadius: 6,
       paddingVertical: 10,
       paddingHorizontal: 12,
       alignItems: "center",
@@ -455,8 +455,6 @@ export default function createLoginStyles(theme: any) {
     navhActive: {
       color: theme.t,
     }
-
-
     
   });
 }
