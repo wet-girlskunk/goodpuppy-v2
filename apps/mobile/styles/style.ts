@@ -159,6 +159,14 @@ export default function createLoginStyles(theme: any) {
       marginBottom: 40,
     },
 
+    h3: {
+      fontFamily: "ComicRelief_400Regular",
+      fontSize: 15,
+      fontWeight: "bold",
+      color: theme.t,
+      marginBottom: 20,
+    },
+
     section: {
       marginBottom: 10,
     },
