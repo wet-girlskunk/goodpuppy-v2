@@ -1,5 +1,6 @@
 import {Router} from "express";
 import {eq, and, asc, desc, sql} from "drizzle-orm";
+import {alias} from "drizzle-orm/pg-core";
 import {db} from "../db/client";
 import {ledger, groupMemberships} from "../db/schema";
 import {requireAuth} from "../middleware/auth";
@@ -7,6 +8,9 @@ import {GivePointsSchema, LedgerEntrySchema} from "@goodpuppy/shared";
 import {getMembership} from "../plugins/getMembership"
 
 const router = Router();
+
+const givenByMember = alias(groupMemberships, "givenByMember");
+const givenToMember = alias(groupMemberships, "givenToMember");
 
 router.get("/api/ledger", requireAuth, async(req, res) =>{
     const groupId = req.query.group as string | undefined;
@@ -17,7 +21,9 @@ router.get("/api/ledger", requireAuth, async(req, res) =>{
     const latest = req.query.latest ? Number(req.query.latest) : undefined; // amount not required, but sensible limit applied at query level
     const where = membership.role === "pet" ? and(eq(ledger.groupId, membership.groupId), eq(ledger.givenTo, membership.membershipId)) : eq(ledger.groupId, membership.groupId); // display all members for owners, only pet for pet 
 
-    const items = await db.select().from(ledger).where(where).orderBy(desc(ledger.created)).limit(latest ?? 1000); // ill be surprised if we ever need > 1000
+    const items = await db.select({id: ledger.id,groupId: ledger.groupId,givenBy: ledger.givenBy,givenByName: givenByMember.name,givenTo: ledger.givenTo,givenToName: givenToMember.name,quant: ledger.quant,type: ledger.type,reason: ledger.reason,created: ledger.created,updated: ledger.updated,}).from(ledger)
+        .innerJoin(givenByMember, eq(ledger.givenBy, givenByMember.membershipId))
+        .innerJoin(givenToMember, eq(ledger.givenTo, givenToMember.membershipId)).where(where).orderBy(desc(ledger.created)).limit(latest ?? 1000); // ill be surprised if we ever need > 1000
 
     res.json({ledgerEntries: items})
 })
@@ -68,7 +74,7 @@ router.get("/api/ledger/totals", requireAuth, async (req, res) => {
     res.json({totals});
 });
 
-router.get("/api/ledger/totalold", requireAuth, async (req, res) => {
+router.get("/api/ledger/totalold", requireAuth, async (req, res) => { 
     const groupId = req.query.group as string | undefined;
     if (!groupId) return res.status(400).json({error: "missing_group"});
 
