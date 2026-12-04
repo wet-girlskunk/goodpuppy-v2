@@ -15,7 +15,7 @@ import Dashboard from "./components/dashboard";
 export default function Home() {
   const { theme, styles } = useTheme();
 
-  const { memberships, activeGroupId, saveActiveGroup, activeGroup } = useGroups(); // use this to query api for /ledger?groupid=${activeGroupId}
+  const { memberships, activeGroupId, saveActiveGroup, activeGroup, activeMembership } = useGroups(); // use this to query api for /ledger?groupid=${activeGroupId}
 
   // temp
   const role: Role | null = activeGroup && activeGroup.role;
@@ -26,6 +26,10 @@ export default function Home() {
       <View style={styles.signupContainer}>
 
         <View>
+          
+          <Text style={styles.h2}>
+            Hi, {`${activeMembership?.displayName}`}!
+          </Text>
           <Text style={styles.h2}>
             {`${roleSubString}dashboard`}
           </Text>
