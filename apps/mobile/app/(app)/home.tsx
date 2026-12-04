@@ -30,8 +30,8 @@ export default function Home() {
           <Text style={styles.h2}>
             Hi, {`${activeMembership?.displayName}`}!
           </Text>
-          <Text style={styles.h2}>
-            {`${roleSubString}dashboard`}
+          <Text style={styles.h3}>
+            Welcome back to {`${activeGroup?.groupName}`}! Select, create or join a dynamic below!
           </Text>
           <GroupSwitcher memberships={memberships ?? []} activeGroupId={activeGroupId} onSelect={saveActiveGroup} />
         </View>
