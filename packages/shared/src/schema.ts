@@ -161,3 +161,13 @@ export const UpdateGroupSchema = z.object({
   name:z.string().min(1).max(60)
 })
 export const UpdateRewardSchema = CreateRewardSchema.omit({ groupId: true }).partial();
+
+export const RewardSummarySchema = z.object({
+  rewardId: z.string().uuid(),
+  title: z.string(),
+  description: z.string(),
+  price: z.string(),
+  offeredBy: z.string().uuid(),
+  offeredByName: z.string(),
+});
+export type RewardSummary = z.infer<typeof RewardSummarySchema>;
