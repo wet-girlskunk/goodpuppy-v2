@@ -34,7 +34,7 @@ export const GroupSchema = z.object({
 export type Group = z.infer<typeof GroupSchema>;
 
 export const CreateGroupSchema = z.object({
-  name: z.string(),
+  name: z.string().min(1).max(60),
   currency: z.string(),
   role: RoleSchema,
   displayName: z.string().min(1).max(64),
@@ -154,3 +154,7 @@ export const LedgerTotalSchema = z.object({
   total: z.string(),
 });
 export type LedgerTotal = z.infer<typeof LedgerTotalSchema>;
+
+export const UpdateGroupSchema = z.object({
+  name:z.string().min(1).max(60)
+})

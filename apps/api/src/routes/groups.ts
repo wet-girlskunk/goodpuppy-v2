@@ -3,9 +3,10 @@ import {eq, and, asc, desc, sql, isNull} from "drizzle-orm";
 import {db} from "../db/client";
 import {groups, groupMemberships} from "../db/schema";
 import {requireAuth} from "../middleware/auth";
-import {CreateGroupSchema, GroupSchema, JoinGroupSchema} from "@goodpuppy/shared";
+import {CreateGroupSchema, GroupSchema, JoinGroupSchema, UpdateGroupSchema} from "@goodpuppy/shared";
 import {randomUUID} from "node:crypto";
 import { generateInvite } from "../plugins/inviteCode";
+import {getMembership} from "../plugins/getMembership";
 
 const router = Router();
 
@@ -53,7 +54,6 @@ router.post("/api/groups/join", requireAuth, async (req,res)=>{
     if(!parsed.success) {
         const fields: Record<string, string> = {};
         for (const issue of parsed.error.issues) fields[issue.path[0]?.toString() ?? "form"] = issue.message;
-
         return res.status(400).json({error: "validation_error", fields});
     }
 
@@ -67,7 +67,21 @@ router.post("/api/groups/join", requireAuth, async (req,res)=>{
 })
 
 router.patch("/api/groups/:groudId", requireAuth, async (req, res) => {
+    const {groupId} = req.params;
+    const parsed = UpdateGroupSchema.safeParse(req.body);
+    if(!parsed.success) {
+        const fields: Record<string, string> = {};
+        for (const issue of parsed.error.issues) fields[issue.path[0]?.toString() ?? "form"] = issue.message;
+        return res.status(400).json({error: "validation_error", fields});
+    }
+    const membership = await getMembership(groupId, req.userId!);
+    if (!membership) return res.status(403).json({error:"not_a_member"});
+    if(membership.role ==="pet") return res.status(403).json({error:"unsufficient_privileges"});
 
+    const [updatedGroup] = await db.update(groups).set({name:parsed.data.name, updatedAt:new Date()}).where(eq(groups.groupId, groupId)).returning();
+    if(!updatedGroup) return res.status(404).json({error:"grtoup_not_found"});
+
+    res.status(200).json({groupRecord: updatedGroup})
 })
 
 export default router
