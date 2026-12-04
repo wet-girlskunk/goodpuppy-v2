@@ -1,7 +1,8 @@
 import { createContext, useContext, useState, useCallback, useEffect } from "react";
 import {loadToken, useSession} from "./session";
-import { RewardSummary } from "@goodpuppy/shared";
+import { LedgerEntry, Redemption, RewardSummary } from "@goodpuppy/shared";
 import { useGroups } from "./groups";
+import { useLedgers } from "./ledgers";
 
 const API_URL = "http://172.27.17.147:3000";
 
@@ -10,6 +11,7 @@ type RewardsCtx = {
     loading: boolean;
     refetch: ()=> Promise<void>;
     createReward: (title:string, description:string, price:number) => Promise<RewardSummary>;
+    redeemReward: (rewardId: string) => Promise<{ledgerEntry: LedgerEntry, redemption: Redemption}>;
 }
 
 const Ctx = createContext<RewardsCtx|null>(null);
@@ -19,6 +21,7 @@ export function RewardsProvider({children}: {children: React.ReactNode}) {
     const {activeGroupId, activeMembership} = useGroups();
     const [rewards, setRewards] = useState<RewardSummary[]|null>(null);
     const [loading, setLoading] = useState(false);
+    const {refetchTotals} = useLedgers();
 
     const refetch = useCallback(async()=>{
         if (status !== "signed_in" || !activeGroupId) {
@@ -61,7 +64,21 @@ export function RewardsProvider({children}: {children: React.ReactNode}) {
         refetch();
     }, [refetch]);
 
-    return (<Ctx.Provider value={{refetch, rewards, loading, createReward}}>{children}</Ctx.Provider>)
+    const redeemReward = useCallback(async(rewardId: string)=>{
+        const token = await loadToken();
+        const res = await fetch(`${API_URL}/api/rewards/${rewardId}/redeem`, {
+            method: "POST",
+            headers:{Authorization: `Bearer ${token}`}
+        });
+        if (!res.ok) {
+            const err = await res.json();
+            throw new Error (err.error ?? "redeem_failed");
+        }
+        await refetchTotals();
+        return res.json();
+    },[refetchTotals]);
+
+    return (<Ctx.Provider value={{refetch, rewards, loading, createReward, redeemReward}}>{children}</Ctx.Provider>)
 }
 
 export function useRewards(){
