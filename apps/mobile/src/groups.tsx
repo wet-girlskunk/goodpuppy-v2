@@ -17,7 +17,7 @@ type GroupsCtx = {
     activeGroupId: string;
     saveActiveGroup: (groupId: string) => void;
     activeGroup: GroupMembershipSummary | null;
-    joinGroup: (nviteCode: string, displayName: string, role: Role, petLabel: PetLabel) => Promise<Group>;
+    joinGroup: (inviteCode: string, displayName: string, role: Role, petLabel: PetLabel) => Promise<Group>;
 }
 
 const Ctx = createContext<GroupsCtx | null>(null);
@@ -48,6 +48,8 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
 
         if (possibleActiveGroups?.find((g) => g == storedActiveGroup)) {
             setActiveGroupId(storedActiveGroup || "");
+        } else if (memberships && memberships.length >0){
+            saveActiveGroup(memberships[0].groupId); //fallback to first if group never selected
         }
     }, [memberships]);
 
@@ -108,7 +110,7 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
             name: data.groupRecord.name
         }] : []);
 
-        return data.group;
+        return data.groupRecord;
     }, []);
 
     const joinGroup = useCallback(async (inviteCode: string, displayName: string, role: Role, petLabel: PetLabel) => {
