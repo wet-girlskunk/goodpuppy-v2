@@ -63,9 +63,8 @@ router.get("/api/ledger/totals", requireAuth, async (req, res) => {
 
     const where = membership.role === "pet" ? and(eq(groupMemberships.groupId, groupId), eq(groupMemberships.role, "pet"), eq(groupMemberships.membershipId, membership.membershipId)): and(eq(groupMemberships.groupId, groupId), eq(groupMemberships.role, "pet"));
 
+    const totals = await db.select({membershipId: groupMemberships.membershipId,name: groupMemberships.name,total: sql<string>`COALESCE(SUM(${ledger.quant}::numeric), 0)`,}).from(groupMemberships).leftJoin(ledger, eq(ledger.givenTo, groupMemberships.membershipId)).where(where).groupBy(groupMemberships.membershipId, groupMemberships.name);
 
-    const totals = await db.select({membershipId: groupMemberships.membershipId,name: groupMemberships.name,total: sql<string>`COALESCE(SUM(CASE WHEN ${ledger.type}='given' THEN ${ledger.quant}::numeric ELSE -${ledger.quant}::numeric END), 0)`,}).from(groupMemberships).leftJoin(ledger, eq(ledger.givenTo, groupMemberships.membershipId)).where(where).groupBy(groupMemberships.membershipId, groupMemberships.name);    
-    
     res.json({totals});
 });
 
