@@ -1,7 +1,7 @@
 import {Router} from "express";
 import {eq, and, asc, desc, sql} from "drizzle-orm";
 import {db} from "../db/client";
-import {rewards, redemptions, groupMemberships} from "../db/schema";
+import {rewards, redemptions, groupMemberships, ledger} from "../db/schema";
 import {requireAuth} from "../middleware/auth";
 import {getMembership} from "../plugins/getMembership";
 import {CreateRewardSchema, GivePointsSchema, LedgerEntrySchema, UpdateRewardSchema} from "@goodpuppy/shared";
@@ -39,6 +39,28 @@ router.post("/api/rewards", requireAuth, async(req,res) =>{
     const [reward] = await db.insert(rewards).values({groupId, title, description, price: price.toString(), offeredBy: membership.membershipId,}).returning();
     res.status(200).json({reward});
 })
+
+router.post("/api/rewards/:rewardId/redeem", requireAuth, async(req,res)=>{
+    const {rewardId} = req.params;
+    const [reward] = await db.select({groupId: rewards.groupId, price:rewards.price, title: rewards.title}).from(rewards).where(eq(rewards.rewardId, rewardId)).limit(1);
+    if (!reward ) return res.status(404).json({error:"reward_not_found"});
+    const membership= await getMembership(reward.groupId, req.userId!);
+    if (!membership) return res.status(403).json({error:"not_a_member"});
+    if (membership.role !=="pet") return res.status(403).json({error:"insufficient_privileges"});
+
+    const [balanceRecord] =await db.select({total: sql<string>`COALESCE(SUM(CASE WHEN ${ledger.type}='given' THEN ${ledger.quant}::numeric ELSE -${ledger.quant}::numeric END), 0)`}).from(ledger).where(and(eq(ledger.groupId, reward.groupId), eq(ledger.givenTo, membership.membershipId)));
+    const balance = Number(balanceRecord?.total ?? "0");
+    const price = Number(reward.price);
+    if (balance < price) return res.status(422).json({error:"insufficient_points"});
+
+    const trans = await db.transaction(async (tx) =>{
+        const [ledgerEntry] = await tx.insert(ledger).values({groupId: reward.groupId,givenBy: membership.membershipId,givenTo: membership.membershipId,quant: (-reward.price).toString(),type: "redemption",reason: `Redeemed ${reward.title}`}).returning();
+        const [redemption] = await tx.insert(redemptions).values({groupId: reward.groupId,rewardId,redeemedBy: membership.membershipId}).returning();
+        return {ledgerEntry, redemption};
+    })
+
+    res.status(201).json(trans);
+}) 
 
 router.patch("/api/rewards/:rewardId", requireAuth, async(req, res) =>{
     const {rewardId} = req.params;
