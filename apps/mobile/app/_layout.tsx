@@ -8,6 +8,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { GroupsProvider } from "../src/groups";
 import { LedgersProvider } from "../src/ledgers";
 import { ThemeProvider } from "../src/theme";
+import { RewardsProvider } from "../src/rewards";
 
 const queryClient = new QueryClient();
 
@@ -45,9 +46,11 @@ export default function RootLayout() {
         <ThemeProvider>
           <GroupsProvider>
             <LedgersProvider>
-              <SafeAreaProvider>
-                <RootNavigator />
-              </SafeAreaProvider>
+              <RewardsProvider>
+                <SafeAreaProvider>
+                  <RootNavigator />
+                </SafeAreaProvider>
+              </RewardsProvider>
             </LedgersProvider>
           </GroupsProvider>
         </ThemeProvider>
