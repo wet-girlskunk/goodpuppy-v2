@@ -132,6 +132,7 @@ export const GroupMembershipSummarySchema = z.object({
   petLabel: z.string(),
   groupName: z.string(),
   displayName: z.string(),
+  inviteCode: z.string(),
 });
 export type GroupMembershipSummary = z.infer<typeof GroupMembershipSummarySchema>;
 
