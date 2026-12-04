@@ -3,7 +3,7 @@ import {
   View,
   FlatList,
 } from "react-native";
-
+import { useTheme } from "../../../src/theme";
 import {
   useQuery,
   useQueryClient
@@ -21,6 +21,7 @@ function renderLedgerItem({ item }: { item: LedgerItemProps }) {
 }
 
 export default function Ledger() {
+  const { styles } = useTheme();
   /*
   // tmp jumk // TODO: make this actual not mock data
   const groupId = '39373df4-ee75-483c-967b-ddf78c1eccb9';
@@ -71,7 +72,7 @@ export default function Ledger() {
 
   const {entries, loading}= useLedgers();
   if (loading && entries === null) {
-    return <Text>loading ledger...</Text>;
+    return <Text style={styles.subh}>loading ledger...</Text>;
   }
 
   return (

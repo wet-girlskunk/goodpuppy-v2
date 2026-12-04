@@ -1,7 +1,7 @@
 import { ScrollView, Text, View } from "react-native";
 import { useGroups } from "../../../src/groups";
 import { useQuery } from "@tanstack/react-query";
-
+import { useTheme } from "../../../src/theme";
 import { loadToken } from "../../../src/session";
 import { ShopItemPropsWithoutButton } from './shop-item';
 import PetShopItem from "./pet-shop-item";
@@ -10,6 +10,7 @@ const API_URL = "http://172.27.17.147:3000" // eventually pull from a file
 
 export default function PetShop() {
   const { activeGroupId } = useGroups();
+  const { styles } = useTheme();
 
   // TODO: extract this into a useShop() or something
   async function fetchShop() {
@@ -43,8 +44,8 @@ export default function PetShop() {
   if (isError) {
     return (
       <View>
-        <Text>Something went wrong loading the shop.</Text>
-        <Text>Error: {error.message}</Text>
+        <Text style={styles.subh}>Something went wrong loading the shop.</Text>
+        <Text style={styles.subh}>Error: {error.message}</Text>
       </View>
     );
   }
@@ -53,14 +54,9 @@ export default function PetShop() {
     <ScrollView>
       {data.rewards.length > 0 ?
         data.rewards.map((reward: ShopItemPropsWithoutButton) => (
-          <PetShopItem
-            id={reward.id}
-            title={reward.title}
-            description={reward.description}
-            price={reward.price}
-            offeredByName={reward.offeredByName} />
+          <PetShopItem id={reward.id} title={reward.title} description={reward.description} price={reward.price} offeredByName={reward.offeredByName} />
         )) :
-        <Text>You don't have any rewards to buy yet.</Text>
+        <Text style={styles.subh}>You don't have any rewards to buy yet.</Text>
       }
     </ScrollView>
   );

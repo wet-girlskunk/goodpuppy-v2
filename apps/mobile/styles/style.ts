@@ -19,6 +19,8 @@ export default function createLoginStyles(theme: any) {
     },
 
     button: {
+      borderWidth: 2,
+      borderColor:  "#fcfcfc69",
       borderRadius: 4,
       backgroundColor: theme.p,
       padding: 12,
@@ -248,25 +250,6 @@ export default function createLoginStyles(theme: any) {
       marginTop: 15,
     },
 
-    nav: {
-      position: "absolute",
-      bottom: 0,
-      left: 0,
-      right: 0,
-      zIndex: 999,
-      flexDirection: "row",
-      justifyContent: "space-around",
-      alignItems: "center",
-      paddingVertical: 18,
-      backgroundColor: theme.p,
-      elevation: 10,
-    },
-
-    navh: {
-      fontFamily: "ComicRelief_400Regular",
-      fontSize: 15,
-      color: theme.t,
-    },
 
     login: {
       flex: 1,
@@ -429,6 +412,50 @@ export default function createLoginStyles(theme: any) {
     shopItemOfferedByText: {
       fontFamily: "ComicRelief_400Regular",
     },
+
+    pointTotal: {
+      fontFamily: "ComicRelief_400Regular",
+      color: theme.t,
+    },
+
+    nav: {
+      position: "absolute",
+      bottom: 0,
+      left: 0,
+      right: 0,
+      zIndex: 999,
+      flexDirection: "row",
+      justifyContent: "space-around",
+      alignItems: "center",
+      padding:10,
+      backgroundColor: theme.p,
+      elevation: 10,
+    },
+
+    navh: {
+      fontFamily: "ComicRelief_400Regular",
+      fontSize: 15,
+      color: theme.t,
+    },
+
+    navItem: {
+      flex: 1,
+      paddingVertical: 12,
+      paddingHorizontal: 20,
+      borderRadius: 6,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+
+    // ik it Looks Grey but its 50% opacity white :)
+    navActive: {
+      backgroundColor: "#f0eeee69",
+    },
+
+    navhActive: {
+      color: theme.t,
+    }
+
 
     
   });

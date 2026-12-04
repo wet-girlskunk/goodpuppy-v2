@@ -33,18 +33,12 @@ export default function Home() {
           <Text style={styles.h2}>
             {`${roleSubString}dashboard`}
           </Text>
-          <GroupSwitcher
-            memberships={memberships ?? []}
-            activeGroupId={activeGroupId}
-            onSelect={saveActiveGroup}
-          />
+          <GroupSwitcher memberships={memberships ?? []} activeGroupId={activeGroupId} onSelect={saveActiveGroup} />
         </View>
-
-
 
         {!!role && !!activeGroup ?
           <Dashboard role={role} /> :
-          <Text>Select a dynamic with the selector above! :3</Text>
+          <Text style={styles.subh}>Select a dynamic with the selector above! :3</Text>
         }
 
       </View>

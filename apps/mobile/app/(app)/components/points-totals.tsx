@@ -1,5 +1,4 @@
 import PointsTotal from "./points-total";
-
 import { useGroups } from "../../../src/groups";
 import { useLedgers } from "../../../src/ledgers";
 
