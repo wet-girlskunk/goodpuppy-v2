@@ -1,0 +1,71 @@
+import { createContext, useContext, useState, useCallback, useEffect } from "react";
+import {loadToken, useSession} from "./session";
+import { RewardSummary } from "@goodpuppy/shared";
+import { useGroups } from "./groups";
+
+const API_URL = "http://172.27.17.147:3000";
+
+type RewardsCtx = {
+    rewards: RewardSummary[]|null;
+    loading: boolean;
+    refetch: ()=> Promise<void>;
+    createReward: (title:string, description:string, price:number) => Promise<RewardSummary>;
+}
+
+const Ctx = createContext<RewardsCtx|null>(null);
+
+export function RewardsProvider({children}: {children: React.ReactNode}) {
+    const {status} = useSession();
+    const {activeGroupId, activeMembership} = useGroups();
+    const [rewards, setRewards] = useState<RewardSummary[]|null>(null);
+    const [loading, setLoading] = useState(false);
+
+    const refetch = useCallback(async()=>{
+        if (status !== "signed_in" || !activeGroupId) {
+            setRewards(null);
+            return
+        }
+
+        setLoading(true);
+        try {
+            const token = await loadToken();
+            const res = await fetch(`${API_URL}/api/rewards?group=${activeGroupId}`, {
+                headers:{Authorization: `Bearer ${token}`}
+            });
+            if (!res.ok) throw new Error("fetch_rewards_failed");
+            const data = await res.json();
+            setRewards(data.rewards);
+        } finally{setLoading(false);}
+    }, [status, activeGroupId]);
+
+    const createReward = useCallback(async(title: string, description: string, price:number)=>{
+        const token = await loadToken();
+        const res = await fetch(`${API_URL}/api/rewards`, {
+            method: "POST",
+            headers:{
+                "Content-Type":"application/json",
+                Authorization: `Bearer ${token}`
+            },
+            body:JSON.stringify({groupId: activeGroupId, title, description, price})
+        });
+        if (!res.ok) {
+            const err = await res.json();
+            throw new Error(err.error ?? "create_reward_failed")
+        }
+        const data = await res.json();
+        setRewards((prev) => prev ? [data.reward, ...prev]:[data.reward]);
+        return data.reward;
+    }, [activeGroupId, activeMembership]);
+
+    useEffect(() => {
+        refetch();
+    }, [refetch]);
+
+    return (<Ctx.Provider value={{refetch, rewards, loading, createReward}}>{children}</Ctx.Provider>)
+}
+
+export function useRewards(){
+    const ctx = useContext(Ctx);
+    if (!ctx) throw new Error("userewards must be used inside rewardsprovider");
+    return ctx;
+}
