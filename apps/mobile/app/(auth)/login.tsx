@@ -3,17 +3,13 @@ import { View, Text, Pressable, TextInput } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Link } from "expo-router";
 import { useSession } from "../../src/session";
-import { themes } from "../../styles/themes";
 import { useState } from "react";
-import createLoginStyles from "../../styles/style";
 import { useTheme } from "../../src/theme";
 import { useRouter } from "expo-router";
 
 export default function Login() {
   const { login } = useSession();
-  const { themeName } = useTheme();
-  const theme = themes[themeName];
-  const styles = createLoginStyles(theme);
+  const { theme, styles } = useTheme();
 
   const [identity, setIdentity] = useState("");
   const [password, setPassword] = useState("");
