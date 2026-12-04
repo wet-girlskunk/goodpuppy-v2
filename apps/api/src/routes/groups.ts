@@ -66,7 +66,7 @@ router.post("/api/groups/join", requireAuth, async (req,res)=>{
     return res.json({groupToJoin, newMembership});
 })
 
-router.patch("/api/groups/:groudId", requireAuth, async (req, res) => {
+router.patch("/api/groups/:groupId", requireAuth, async (req, res) => {
     const {groupId} = req.params;
     const parsed = UpdateGroupSchema.safeParse(req.body);
     if(!parsed.success) {
@@ -76,10 +76,10 @@ router.patch("/api/groups/:groudId", requireAuth, async (req, res) => {
     }
     const membership = await getMembership(groupId, req.userId!);
     if (!membership) return res.status(403).json({error:"not_a_member"});
-    if(membership.role ==="pet") return res.status(403).json({error:"unsufficient_privileges"});
+    if(membership.role ==="pet") return res.status(403).json({error:"insufficient_privileges"});
 
     const [updatedGroup] = await db.update(groups).set({name:parsed.data.name, updatedAt:new Date()}).where(eq(groups.groupId, groupId)).returning();
-    if(!updatedGroup) return res.status(404).json({error:"grtoup_not_found"});
+    if(!updatedGroup) return res.status(404).json({error:"group_not_found"});
 
     res.status(200).json({groupRecord: updatedGroup})
 })
