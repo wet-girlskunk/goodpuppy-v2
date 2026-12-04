@@ -158,3 +158,4 @@ export type LedgerTotal = z.infer<typeof LedgerTotalSchema>;
 export const UpdateGroupSchema = z.object({
   name:z.string().min(1).max(60)
 })
+export const UpdateRewardSchema = CreateRewardSchema.omit({ groupId: true }).partial();
