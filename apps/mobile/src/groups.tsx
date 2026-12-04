@@ -5,7 +5,7 @@ import { loadToken } from "./session";
 import { Platform } from "react-native";
 import * as SecureStore from "expo-secure-store";
 
-const API_URL = "http://localhost:3000";
+const API_URL = "http://172.27.17.147:3000";
 
 const ACTIVE_GROUP_KEY = "gp_selected_dynamic";
 
