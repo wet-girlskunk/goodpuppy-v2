@@ -6,27 +6,39 @@ import {
 
 import { useTheme } from "../../../src/theme";
 import ShopItem from "./shop-item";
-
 import { ShopItemPropsWithoutButton } from "./shop-item";
+import { useRewards } from "../../../src/rewards";
+import { useState } from "react";
 
-export default function OwnerShopItem({
-  id, title, description, price, offeredByName
+export default function PetShopItem({
+  rewardId, title, description, price, offeredByName
 }: ShopItemPropsWithoutButton) {
   const { styles } = useTheme();
+  const { redeemReward } = useRewards();
+  const [error, setError] = useState<string|null>(null);
+
+  async function onRedeemPress() {
+    try {
+      await redeemReward(rewardId);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "redeem_failed");
+    }
+  }
 
   function ShopItemButton() {
-    // TODO: Put some extra logic in here that sends redeem request to the backend when the button is pushed and all that :3
-
     return (
-      <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed,]} accessibilityRole="button" >
+      <>
+      <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]} accessibilityRole="button" onPress={onRedeemPress}>
         <Text style={styles.buttonText}>
           Redeem
         </Text>
       </Pressable>
-    )
+      {error && <Text style={styles.subh}>{error}</Text>}
+      </>
+    );
   }
 
   return (
-    <ShopItem id={id} title={title} description={description} price={price} offeredByName={offeredByName} actionButtonComponent={<ShopItemButton />} />
+    <ShopItem rewardId={rewardId} title={title} description={description} price={price} offeredByName={offeredByName} actionButtonComponent={<ShopItemButton />} />
   );
 }
