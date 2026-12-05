@@ -22,21 +22,19 @@ im surprised we dont have this already btw
 
 
 ## shared/complicated
-[] invite code on the modal
+[-] invite code on the modal (its there but we need to style better -riley)
 
 [] fix the strange bug regarding inputs for rewards/shop modals
 
 [] test edit + new rewards
 
-[] test redemption rewards
-
-[] get feedback on loading screen (i like it tho) - marcy
+[] get feedback on loading screen (i like it tho) - marcy (it is literally an \<activindic\> rn -riley)
 
 [] UI/UX design passover (though we're getting there)
 
 [] discuss avatars overall
 
-[] admin accounts..
+[] admin accounts.. (probably going to be a separate site behind authentik on parallelsky -riley)
 
 [] admin user password reset
 
@@ -76,3 +74,5 @@ im surprised we dont have this already btw
 [x] placeholder avatar thing on signup/first signup thingy. 
 
 [x] Delete account modal/backend - leaves ledgers intact and changes applicable groupMemberships to have name=Former member so ledgers are still visible but not identifiable to the user
+
+[X] test redemption rewards (i think they work fine -r)
