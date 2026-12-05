@@ -24,7 +24,7 @@ export default function OwnerShopItem({
   const [editedTitle, setEditedTitle] = useState(title);
   const [editedDescription, setEditedDescription] = useState(description);
   const [editedPrice, setEditedPrice] = useState(String(price));
-  const {updateReward} = useRewards();
+  const {updateReward, deleteReward} = useRewards();
 
   // i gotchu twin (i think)
   function ShopItemButton() {
@@ -38,6 +38,10 @@ export default function OwnerShopItem({
   }
 
   function closeModal() {
+    setOpen(false);
+  }
+  async function doDeleteReward() {
+    await deleteReward(rewardId);
     setOpen(false);
   }
 
@@ -67,6 +71,11 @@ export default function OwnerShopItem({
             <Pressable style={styles.sheetRow} onPress={saveChanges} >
               <Text style={styles.sheetText}>
                 save
+              </Text>
+            </Pressable>
+            <Pressable style={styles.HORRIFICDANGER} onPress={doDeleteReward} >
+              <Text style={styles.sheetText}>
+                delete reward
               </Text>
             </Pressable>
 
