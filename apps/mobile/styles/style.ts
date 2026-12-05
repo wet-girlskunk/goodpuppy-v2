@@ -114,7 +114,6 @@ export default function createLoginStyles(theme: any) {
 
     contain4: {
       width:"100%",
-      maxWidth: 450,
       minHeight: 100,
       alignSelf: "center",
       justifyContent: "center",
@@ -128,14 +127,15 @@ export default function createLoginStyles(theme: any) {
     },
 
     totalsGrid: {
+      width: "100%",
       flexDirection: "row",
-      flexWrap: "wrap",
-      justifyContent:"space-between",
+      alignItems: "stretch",
       gap: 12,
-      width:"100%"
     },
-    totalCardWrapper:{
-      width:"48%"
+
+    totalsCardWrapper: {
+      flex: 1,
+      minWidth: 0,
     },
 
     tits: {
@@ -160,7 +160,6 @@ export default function createLoginStyles(theme: any) {
     },
 
     signupContainer: {
-      flex: 1,
       width: "100%",
       maxWidth: 450,
       alignSelf: "center",
@@ -451,6 +450,7 @@ export default function createLoginStyles(theme: any) {
     pointTotal: {
       fontFamily: "ComicRelief_400Regular",
       color: theme.t,
+      width: "100%"
     },
 
     nav: {

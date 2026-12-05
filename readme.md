@@ -18,7 +18,7 @@ Clients currently point towards a staging server so you don't need to run your o
 
 From `/apps/api`:
 ```
-> pnpm run dev
+pnpm run dev
 ```
 
 You will have to modify some code somewhere to point the client to your own server though.
@@ -31,7 +31,7 @@ sudo wg-quick up wg0
 
 Then:
 ```
-> pnpm --filter mobile start
+pnpm --filter mobile start
 ```
 
 <!--
