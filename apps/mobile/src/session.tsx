@@ -10,7 +10,7 @@ type SessionCtx = {
   login: (identity: string, password: string) => Promise<void>;
   signup: (email: string, password: string, name: string) => Promise<void>;
   signOut: () => void;
-  devLogin: () => Promise<void>;
+  deleteAccount: () =>Promise<void>;
 };
 
 const TOKEN_KEY = "gp_token";
@@ -112,8 +112,18 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
         await clearToken();
         setStatus("signed_out");
       },
-      devLogin: async () => {
-        setStatus("signed_in");
+      deleteAccount: async() =>{
+        const token = await loadToken();
+        const res = await fetch(`${API_URL}/api/users/me`,{
+          method:"DELETE",
+          headers:{Authorization:`Bearer ${token}`}
+        });
+        if (!res.ok) {
+          const error = await res.json();
+          throw new Error(error.error ??"delete_account_failed");
+        }
+        await clearToken();
+        setStatus("signed_out");
       }
     }),
     [status, hasGroup],
