@@ -4,8 +4,9 @@ import {randomUUID} from "node:crypto";
 import {eq} from "drizzle-orm";
 import {db}from "../db/client";
 import {users} from "../db/schema";
-import {LoginSchema, RegisterSchema} from "@goodpuppy/shared";
+import {LoginSchema, RegisterSchema, DeleteAccountSchema} from "@goodpuppy/shared";
 import {sign, requireAuth} from "../middleware/auth";
+import { groupMemberships } from "../db/schema";
 
 const router = Router();
 const DUMMY_HASH = bcrypt.hashSync("a-really-long-super-duper-secure-post-quantum-string", 12); // generate once at startup time. running at checktime will result in running bcrypt x2, creating space for timing attack in the other way 
@@ -58,6 +59,28 @@ router.post("/api/account/refresh", requireAuth, async (req, res) => {
 
     const token = sign({id: user.id, tokenVersion: user.tokenVersion});
     res.json({token, user: userRecord(user)});
+});
+
+router.delete("/api/users/me", requireAuth, async(req, res)=>{
+    const parsed = DeleteAccountSchema.safeParse(req.body);
+    if(!parsed.success) {
+        const fields: Record<string, string>={};
+        for (const issue of parsed.error.issues) fields[issue.path[0]?.toString() ?? "form"] = issue.message;
+        return res.status(400).json({error: "validation_error", fields});
+    }
+
+    const [user] = await db.select({id: users.id, password: users.password}).from(users).where(eq(users.id, req.userId!)).limit(1);
+    if (!user) return res.status(404).json({error:"usern_not_found"});
+    
+    const targetHash = user ? user.password : DUMMY_HASH; 
+    const valid = await bcrypt.compare(parsed.data.password, targetHash);
+    if(!valid) return res.status(403).json({error:"incorrect_password"});
+
+    await db.transaction(async(tx)=>{
+        await tx.update(groupMemberships).set({leftAt: new Date(), name:"Former member"}).where(eq(groupMemberships.userId, req.userId!));
+        await tx.delete(users).where(eq(users.id, req.userId!));
+    })
+    res.status(204).send();
 });
 
 export default router;
