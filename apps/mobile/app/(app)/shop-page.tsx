@@ -19,7 +19,7 @@ export default function ShopPage() {
   const isPet = activeGroup?.role == "pet"
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg }}>
+    <SafeAreaView style={styles.safe}>
       <View style={styles.container}>
         <Text style={styles.title}>shop</Text>
         <View style={styles.container}>

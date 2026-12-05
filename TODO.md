@@ -9,8 +9,10 @@ im surprised we dont have this already btw
 [] add danger button on all themes
 [] test edit + new rewards
 [] test redemption rewards
-[] make new loading screen
-[] rework logo for pink theme + redo welcome to be better
+[x] make new loading screen
+[] get feedback on loading screen (i like it tho) - marcy
+[] ~~rework~~ put in logo for pink theme
+[] redo welcome to be better
 [] add tos and privacy policy routes and pages. can do the actual content myself - marcy
 [] UI/UX design passover (though we're getting there)
 [] font change on points in transactions

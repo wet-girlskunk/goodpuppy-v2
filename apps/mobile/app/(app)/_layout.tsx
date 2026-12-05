@@ -15,7 +15,7 @@ function AppLayoutContent() {
   ] as const;
 
   return (
-    <View style={{ flex: 1, backgroundColor: theme.bg }}>
+    <View style={styles.safe}>
       <View style={styles.nav}>
         {links.map((item) => {
           const isActive =

@@ -28,15 +28,9 @@ export default function NoGroup() {
     router.navigate("/create");
   }
 
-  function superCoolDevButton() {
-    router.navigate("/home");
-  }
-
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg, }} >
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === "ios" ? "padding" : undefined} >
+    <SafeAreaView style={styles.safe} >
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined} >
         <View style={styles.signupContainer}>
 
           <View>
@@ -55,39 +49,15 @@ export default function NoGroup() {
               would you like to...
             </Text>
 
-            <Pressable
-              style={({ pressed }) => [
-                styles.button,
-                pressed && styles.buttonPressed,
-              ]}
-              onPress={onJoinPress}
-              accessibilityRole="button" >
+            <Pressable style={({ pressed }) => [ styles.button, pressed && styles.buttonPressed, ]} onPress={onJoinPress} accessibilityRole="button" >
               <Text style={styles.buttonText}>
                 join one
               </Text>
             </Pressable>
 
-            <Pressable
-              style={({ pressed }) => [
-                styles.button,
-                pressed && styles.buttonPressed,
-              ]}
-              onPress={onCreatePress}
-              accessibilityRole="button">
+            <Pressable style={({ pressed }) => [ styles.button, pressed && styles.buttonPressed, ]} onPress={onCreatePress} accessibilityRole="button">
               <Text style={styles.buttonText}>
                 create one
-              </Text>
-            </Pressable>
-
-            <Pressable
-              style={({ pressed }) => [
-                styles.button,
-                pressed && styles.buttonPressed,
-              ]}
-              onPress={superCoolDevButton}
-              accessibilityRole="button" >
-              <Text style={styles.buttonText}>
-                riley's extra-cool dev button
               </Text>
             </Pressable>
 

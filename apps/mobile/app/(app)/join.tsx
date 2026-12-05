@@ -26,7 +26,7 @@ export default function NoGroup() {
   }
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg }}>
+    <SafeAreaView style={styles.safe}>
       <View style={styles.signupContainer}>
         <View>
           <Text style={styles.h2}>join group</Text>

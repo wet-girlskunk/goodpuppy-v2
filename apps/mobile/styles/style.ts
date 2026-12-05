@@ -489,6 +489,52 @@ export default function createLoginStyles(theme: any) {
 
     navhActive: {
       color: theme.t,
+    },
+
+    fuuuck: {
+      fontFamily: "ComicRelief_400Regular",
+      fontSize: 13,
+      color: theme.t,
+      opacity: 0.65,
+      textAlign: "center",
+    },
+
+    fuuuckAbove: {
+      fontFamily: "ComicRelief_400Regular",
+      fontSize: 22,
+      fontWeight: "bold",
+      color: theme.t,
+      marginBottom: 8,
+    },
+
+    hackyLOADER: {
+      width: 75,
+      height: 75,
+      borderRadius: 40,
+      justifyContent: "center",
+      alignItems: "center",
+      marginBottom: 24,
+    },
+
+    loadingfullboxthingidontfuckngknow: {
+      width: "100%",
+      maxWidth: 300,
+      alignItems: "center",
+      justifyContent: "center",
+      paddingVertical: 40,
+      paddingHorizontal: 24,
+      backgroundColor: theme.bg,
+    },
+
+    ok: {
+      flex: 1,
+      justifyContent: "center",
+      alignItems: "center", padding: 24,
+    },
+
+    safe: {
+      flex: 1,
+      backgroundColor: theme.bg,
     }
     
   });

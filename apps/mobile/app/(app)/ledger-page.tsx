@@ -13,7 +13,7 @@ export default function LedgerPage() {
   const { theme, styles } = useTheme();
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg }}>
+    <SafeAreaView style={styles.safe}>
       <View style={styles.container}>
         <Text style={styles.title}>Transactions</Text>
         <View style={styles.container}>

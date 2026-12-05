@@ -1,15 +1,9 @@
-
 import { View, Text } from "react-native";
-
 import { SafeAreaView } from "react-native-safe-area-context";
-
 import { useTheme } from "../../src/theme";
-
 import { Role } from "@goodpuppy/shared";
-
 import { GroupSwitcher } from "./components/group-switcher";
 import { useGroups } from "../../src/groups";
-
 import Dashboard from "./components/dashboard";
 
 export default function Home() {
@@ -22,7 +16,7 @@ export default function Home() {
   const roleSubString = role && (role === "owner" ? "owner " : "pet ") || "";
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg, }} >
+    <SafeAreaView style={styles.safe}>
       <View style={styles.signupContainer}>
 
         <View>
