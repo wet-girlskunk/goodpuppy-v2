@@ -89,4 +89,17 @@ router.patch("/api/rewards/:rewardId", requireAuth, async(req, res) =>{
     res.status(200).json({reward: updatedReward})
 })
 
+router.delete("/api/rewards/:rewardId", requireAuth, async(req,res)=>{
+    const {rewardId} = req.params;
+    const [existingReward] = await db.select({groupId: rewards.groupId}).from(rewards).where(eq(rewards.rewardId, rewardId)).limit(1);
+    if (!existingReward) return res.status(404).json({error:"reward_not_found"});
+
+    const membership = await getMembership(existingReward.groupId, req.userId!);
+    if (!membership) return res.status(403).json({error:"not_a_member"});
+    if (membership.role === "pet") return res.status(403).json({error:"insufficient_privileges"});
+
+    await db.delete(rewards).where(eq(rewards.rewardId, rewardId));
+    res.status(204).send();
+}) 
+
 export default router;

@@ -12,6 +12,8 @@ type RewardsCtx = {
     refetch: ()=> Promise<void>;
     createReward: (title:string, description:string, price:number) => Promise<RewardSummary>;
     redeemReward: (rewardId: string) => Promise<{ledgerEntry: LedgerEntry, redemption: Redemption}>;
+    updateReward: (rewardId: string, title: string, description:string, price: number) => Promise<RewardSummary>;
+    deleteReward: (rewardId: string) => Promise<void>;
 }
 
 const Ctx = createContext<RewardsCtx|null>(null);
@@ -97,7 +99,20 @@ export function RewardsProvider({children}: {children: React.ReactNode}) {
         return data.reward;
     },[]);
 
-    return (<Ctx.Provider value={{refetch, rewards, loading, createReward, redeemReward}}>{children}</Ctx.Provider>)
+    const deleteReward = useCallback(async(rewardId: string)=>{
+        const token = await loadToken();
+        const res = await fetch(`${API_URL}/api/rewards/${rewardId}`,{
+            method: "DELETE",
+            headers:{Authorization: `Bearer ${token}`}
+        });
+        if (!res.ok) {
+            const err = await res.json();
+            throw new Error(err.error ?? "delete_reward_failed");
+        }
+        setRewards((prev) => prev ? prev.filter((r) => r.rewardId !== rewardId) : prev);
+    },[])
+
+    return (<Ctx.Provider value={{refetch, rewards, loading, createReward, redeemReward, updateReward, deleteReward}}>{children}</Ctx.Provider>)
 }
 
 export function useRewards(){
