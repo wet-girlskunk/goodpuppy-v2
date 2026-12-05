@@ -7,10 +7,11 @@ import {CreateGroupSchema, GroupSchema, JoinGroupSchema, UpdateGroupSchema} from
 import {randomUUID} from "node:crypto";
 import { generateInvite } from "../plugins/inviteCode";
 import {getMembership} from "../plugins/getMembership";
+import { authLimiter, userLimiter, sensitiveLimiter } from "../middleware/rateLimit";
 
 const router = Router();
 
-router.get("/api/groups", requireAuth, async (req,res) => {
+router.get("/api/groups", requireAuth, userLimiter, async (req,res) => {
     const memberships = await db.select({
         groupId: groupMemberships.groupId,
         membershipId: groupMemberships.membershipId,
@@ -27,7 +28,7 @@ router.get("/api/groups", requireAuth, async (req,res) => {
     res.json({ groups: memberships });
 })
 
-router.post("/api/groups", requireAuth, async (req,res) => {
+router.post("/api/groups", requireAuth, sensitiveLimiter, async (req,res) => {
     const parsed = CreateGroupSchema.safeParse(req.body);
     if (!parsed.success) {
         const fields: Record<string, string> = {};
@@ -45,7 +46,7 @@ router.post("/api/groups", requireAuth, async (req,res) => {
     return res.json({groupRecord, newMembership});
 })
 
-router.get("/api/groups/members", requireAuth, async(req,res)=> {
+router.get("/api/groups/members", requireAuth, userLimiter, async(req,res)=> {
     const groupId = req.query.group as string | undefined;
     if (!groupId) return res.status(400).json({error:"missing_group"});
 
@@ -56,7 +57,7 @@ router.get("/api/groups/members", requireAuth, async(req,res)=> {
     res.json({members});
 })
 
-router.post("/api/groups/join", requireAuth, async (req,res)=>{
+router.post("/api/groups/join", requireAuth, sensitiveLimiter, async (req,res)=>{
     const parsed = JoinGroupSchema.safeParse(req.body);
     if(!parsed.success) {
         const fields: Record<string, string> = {};
@@ -73,7 +74,7 @@ router.post("/api/groups/join", requireAuth, async (req,res)=>{
     return res.json({groupToJoin, newMembership});
 })
 
-router.patch("/api/groups/:groupId", requireAuth, async (req, res) => {
+router.patch("/api/groups/:groupId", requireAuth, sensitiveLimiter, async (req, res) => {
     const {groupId} = req.params;
     const parsed = UpdateGroupSchema.safeParse(req.body);
     if(!parsed.success) {
@@ -91,7 +92,7 @@ router.patch("/api/groups/:groupId", requireAuth, async (req, res) => {
     res.status(200).json({groupRecord: updatedGroup})
 })
 
-router.post("/api/groups/:groupId/leave", requireAuth, async(req,res)=> {
+router.post("/api/groups/:groupId/leave", requireAuth, sensitiveLimiter, async(req,res)=> {
     const {groupId} = req.params;
     const membership = await getMembership(groupId, req.userId!);
     if(!membership) return res.status(403).json({error:"not_a_member"});

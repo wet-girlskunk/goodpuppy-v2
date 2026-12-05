@@ -5,10 +5,11 @@ import {rewards, redemptions, groupMemberships, ledger} from "../db/schema";
 import {requireAuth} from "../middleware/auth";
 import {getMembership} from "../plugins/getMembership";
 import {CreateRewardSchema, GivePointsSchema, LedgerEntrySchema, UpdateRewardSchema} from "@goodpuppy/shared";
+import { authLimiter, userLimiter, sensitiveLimiter } from "../middleware/rateLimit";
 
 const router = Router();
 
-router.get("/api/rewards", requireAuth, async(req, res) =>{
+router.get("/api/rewards", requireAuth, userLimiter, async(req, res) =>{
     const groupId = req.query.group as string | undefined;
     if (!groupId) return res.status(400).json({error: "missing_group"});
     const membership = await getMembership(groupId, req.userId!);
@@ -22,7 +23,7 @@ router.get("/api/rewards", requireAuth, async(req, res) =>{
     res.status(200).json({rewards:records});
 })
 
-router.post("/api/rewards", requireAuth, async(req,res) =>{
+router.post("/api/rewards", requireAuth, sensitiveLimiter, async(req,res) =>{
     const parsed = CreateRewardSchema.safeParse(req.body);
     if (!parsed.success) {
         const fields: Record<string, string> = {};
@@ -40,7 +41,7 @@ router.post("/api/rewards", requireAuth, async(req,res) =>{
     res.status(200).json({reward});
 })
 
-router.post("/api/rewards/:rewardId/redeem", requireAuth, async(req,res)=>{
+router.post("/api/rewards/:rewardId/redeem", requireAuth, userLimiter, async(req,res)=>{
     const {rewardId} = req.params;
     const [reward] = await db.select({groupId: rewards.groupId, price:rewards.price, title: rewards.title}).from(rewards).where(eq(rewards.rewardId, rewardId)).limit(1);
     if (!reward ) return res.status(404).json({error:"reward_not_found"});
@@ -62,7 +63,7 @@ router.post("/api/rewards/:rewardId/redeem", requireAuth, async(req,res)=>{
     res.status(201).json(trans);
 }) 
 
-router.patch("/api/rewards/:rewardId", requireAuth, async(req, res) =>{
+router.patch("/api/rewards/:rewardId", requireAuth, sensitiveLimiter, async(req, res) =>{
     const {rewardId} = req.params;
     const parsed = UpdateRewardSchema.safeParse(req.body);
     if(!parsed.success) {
@@ -89,7 +90,7 @@ router.patch("/api/rewards/:rewardId", requireAuth, async(req, res) =>{
     res.status(200).json({reward: updatedReward})
 })
 
-router.delete("/api/rewards/:rewardId", requireAuth, async(req,res)=>{
+router.delete("/api/rewards/:rewardId", requireAuth, sensitiveLimiter, async(req,res)=>{
     const {rewardId} = req.params;
     const [existingReward] = await db.select({groupId: rewards.groupId}).from(rewards).where(eq(rewards.rewardId, rewardId)).limit(1);
     if (!existingReward) return res.status(404).json({error:"reward_not_found"});
