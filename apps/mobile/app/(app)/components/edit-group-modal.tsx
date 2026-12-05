@@ -6,12 +6,12 @@ import { useGroups } from "../../../src/groups";
 type Props = {
   activeGroupId: string | null;
   editOpen: boolean;
-  setEditOpen: Dispatch<SetStateAction<boolean>>;
+  closeModal: () => void;
   editName: string;
   setEditName: Dispatch<SetStateAction<string>>;
 }
 
-export default function EditGroupModal({ activeGroupId, editOpen, setEditOpen, editName, setEditName }: Props) {
+export default function EditGroupModal({ activeGroupId, editOpen, closeModal, editName, setEditName }: Props) {
   const { styles } = useTheme();
   const { updateGroup } = useGroups();
 
@@ -20,8 +20,8 @@ export default function EditGroupModal({ activeGroupId, editOpen, setEditOpen, e
   }
 
   return (
-    <Modal visible={editOpen} transparent animationType="fade" onRequestClose={() => setEditOpen(false)}>
-      <Pressable style={styles.modalBackdrop} onPress={() => setEditOpen(false)}>
+    <Modal visible={editOpen} transparent animationType="fade" onRequestClose={closeModal}>
+      <Pressable style={styles.modalBackdrop} onPress={closeModal}>
         <Pressable style={styles.modal}>
           <View style={styles.sheet}>
             <Text style={styles.tits}>🖉 edit group</Text>
@@ -30,7 +30,7 @@ export default function EditGroupModal({ activeGroupId, editOpen, setEditOpen, e
               <TextInput style={styles.input} placeholder="enter group name" value={editName} onChangeText={setEditName} />
             </View>
 
-            <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed,]} accessibilityRole="button" onPress={async () => { await doUpdateGroup(); setEditOpen(false); }}>
+            <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed,]} accessibilityRole="button" onPress={async () => { await doUpdateGroup(); closeModal(); }}>
               <Text style={styles.buttonText}>
                 ok!
               </Text>

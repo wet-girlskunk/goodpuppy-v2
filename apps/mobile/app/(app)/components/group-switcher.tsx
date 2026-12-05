@@ -23,6 +23,10 @@ export function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
   const [editName, setEditName] = useState("");
   const { updateGroup } = useGroups();
 
+  function closeModal() {
+    setEditOpen(false);
+  }
+
   return (
     <>
       <Pressable onPress={() => setOpen(true)} accessibilityRole="button" accessibilityLabel={`current group ${active?.groupName ?? ""}, tap to change`} style={[styles.button, { backgroundColor: theme.p5 }]}>
@@ -71,7 +75,7 @@ export function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
         </Pressable>
       </Modal>
 
-      <EditGroupModal activeGroupId={activeGroupId} editOpen={editOpen} setEditOpen={setEditOpen} editName={editName} setEditName={setEditName} />
+      <EditGroupModal activeGroupId={activeGroupId} editOpen={editOpen} closeModal={closeModal} editName={editName} setEditName={setEditName} />
     </>
   );
 }
