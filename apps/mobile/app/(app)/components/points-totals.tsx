@@ -1,10 +1,13 @@
 import PointsTotal from "./points-total";
 import { useGroups } from "../../../src/groups";
 import { useLedgers } from "../../../src/ledgers";
+import { useTheme } from "../../../src/theme";
+import { View } from "react-native";
 
 export default function PointsTotals() {
   const { activeGroup } = useGroups();
   const {totals} = useLedgers()
+  const { styles } = useTheme();
 
   const isPet = activeGroup?.role == "pet";
 
@@ -29,8 +32,12 @@ export default function PointsTotals() {
     return <PointsTotal title="Your points" points={mine ? Number.parseInt(mine.total) : 0} />;
   }
   return (
-    totals.map((pet) => (
-        <PointsTotal key={pet.membershipId} title={pet.name} points={Number.parseInt(pet.total)} />
-      ))
+    <View style={styles.totalsGrid}>
+      {totals.map((pet) => (
+        <View key={pet.membershipId} style={styles.totalsCardWrapper}>
+          <PointsTotal title={pet.name} points={Number.parseInt(pet.total)} />
+        </View>
+      ))}
+    </View>
   );
 }

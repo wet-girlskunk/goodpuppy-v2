@@ -112,6 +112,32 @@ export default function createLoginStyles(theme: any) {
       backgroundColor: theme.bg,
     },
 
+    contain4: {
+      width:"100%",
+      maxWidth: 450,
+      minHeight: 100,
+      alignSelf: "center",
+      justifyContent: "center",
+      alignItems: "flex-start",
+      padding: 20,
+      marginBottom: 16,
+      borderWidth: 1.5,
+      borderColor: theme.p,
+      borderRadius: 6,
+      backgroundColor: theme.p,
+    },
+
+    totalsGrid: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      justifyContent:"space-between",
+      gap: 12,
+      width:"100%"
+    },
+    totalCardWrapper:{
+      width:"48%"
+    },
+
     tits: {
       fontFamily: "ComicRelief_400Regular",
       fontSize: 18,

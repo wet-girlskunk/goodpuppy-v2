@@ -6,7 +6,7 @@ export default function PointsTotal({ title, points }: { title: string; points: 
   const { styles } = useTheme();
 
   return (
-    <View style={styles.contain2}>
+    <View style={styles.contain4}>
       <Text style={styles.tits}>{title}</Text>
       <Text style={styles.pointTotal}>{points} points</Text>
     </View>
