@@ -56,6 +56,8 @@ im surprised we dont have this already btw
 
 [] puppybot overall.
 
+[] redis support
+
 
 ## COMPLETED!!!
 
