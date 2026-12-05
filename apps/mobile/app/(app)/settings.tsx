@@ -95,7 +95,7 @@ export default function NoGroup() {
 
             {/* i can work on a modal for this if someone hooks it up backend wise */}
             <View style={styles.signupContainerFuck}>
-              <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed,]} accessibilityRole="button" >
+              <Pressable style={({ pressed }) => [styles.button, styles.HORRIFICDANGER, pressed && styles.buttonPressed,]} accessibilityRole="button" >
                 <Text style={styles.buttonText}>
                   delete account
                 </Text>

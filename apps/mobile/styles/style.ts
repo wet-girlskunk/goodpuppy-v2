@@ -334,21 +334,26 @@ export default function createLoginStyles(theme: any) {
 
     goodPoints: {
       color: theme.pos,
+      fontFamily: "ComicRelief_400Regular",
     },
 
     badPoints: {
       color: theme.neg,
+      fontFamily: "ComicRelief_400Regular",
     },
 
     backdrop: {
       flex: 1,
       backgroundColor: "rgba(0, 0, 0, 0.3)",
-      justifyContent: "flex-end",
-      alignItems: "flex-end",
+      justifyContent: "center",
+      alignItems: "center",
       padding: 20,
     },
 
     sheet: {
+      flexDirection:"column",
+      gap: 10,
+      padding: 10,
       bottom: 65,
       width: "100%",
       maxWidth: 450,
@@ -535,6 +540,10 @@ export default function createLoginStyles(theme: any) {
     safe: {
       flex: 1,
       backgroundColor: theme.bg,
+    },
+
+    HORRIFICDANGER: {
+      backgroundColor: theme.neg,
     }
     
   });
