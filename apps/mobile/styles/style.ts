@@ -176,6 +176,20 @@ export default function createLoginStyles(theme: any) {
       marginTop: 10,
     },
 
+      signupContainerFuckA: {
+      flex: 1,
+      width: "100%",
+      maxWidth: 450,
+      alignSelf: "center",
+      marginTop: 10,
+      paddingBottom: 70,
+    },
+
+    inviteCode: {
+      fontFamily: "ComicRelief_400Regular",
+      color: theme.t,
+    },
+
     h2: {
       fontFamily: "ComicRelief_400Regular",
       fontSize: 30,
@@ -544,7 +558,14 @@ export default function createLoginStyles(theme: any) {
 
     HORRIFICDANGER: {
       backgroundColor: theme.neg,
-    }
+    },
+
+    ava: {
+      width: 65,
+      height: 65,
+      borderRadius: 50,
+    },
+    
     
   });
 }

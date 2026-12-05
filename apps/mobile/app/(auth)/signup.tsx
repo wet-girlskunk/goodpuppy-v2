@@ -1,9 +1,11 @@
+
 import { useState } from "react";
 import {
   Text,
   TextInput,
   Pressable,
   View,
+  Image,
   Alert,
 } from "react-native";
 
@@ -16,7 +18,14 @@ export default function SignUp() {
   const { theme, styles } = useTheme();
   const router = useRouter();
   const [name, setName] = useState("");
+  const [selectedAvatar, setSelectedAvatar] = useState(1);
   const canContinue = name.trim().length > 0;
+
+  const avatars = [
+    { id: 1, image: require("../../assets/images/avatars/avatar1.webp") },
+    { id: 2, image: require("../../assets/images/avatars/avatar1.webp") },
+    { id: 3, image: require("../../assets/images/avatars/avatar1.webp") },
+  ];
 
   function onContinuePress() {
     if (!name.trim()) {
@@ -28,6 +37,7 @@ export default function SignUp() {
       pathname: "/signup-details",
       params: {
         name: name.trim(),
+        avatar: selectedAvatar,
       },
     });
   }
@@ -48,6 +58,22 @@ export default function SignUp() {
           <TextInput style={styles.input} placeholder="enter name" value={name} onChangeText={setName} autoCapitalize="words" autoCorrect={false} returnKeyType="done" maxLength={30} />
         </View>
         {/* we add avatar stuff later prob */}
+
+        <View style={styles.section}>
+          <Text style={styles.label}>choose avatar</Text>
+
+          <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 12 }}>
+            {avatars.map((avatar) => {
+              const selected = selectedAvatar === avatar.id;
+
+              return (
+                <Pressable key={avatar.id} onPress={() => setSelectedAvatar(avatar.id)} style={{ borderWidth: selected ? 3 : 0, borderColor: theme.t, borderRadius: 50, padding: 3 }}>
+                  <Image source={avatar.image} style={styles.ava} resizeMode="contain" />
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
 
         <Pressable onPress={onContinuePress} disabled={!canContinue} style={({ pressed }) => [styles.continueButton, !canContinue && styles.disabledButton, pressed && canContinue && styles.buttonPressed,]}>
           <Text style={styles.CT}>

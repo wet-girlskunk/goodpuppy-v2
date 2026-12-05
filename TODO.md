@@ -4,13 +4,7 @@ im surprised we dont have this already btw
 
 
 marcy things
-[] add font family and color to the inv code thingy
-[] fix ledger being too small (400px when we are using 450px)
-[] ~~rework~~ put in logo for pink theme
-[] redo welcome to be better
-[] once 
-[] placeholder avatar thing on signup/first signup thingy. 
-
+[] redo welcome to be... better
 
 (sorry theres not alot here i just dont know what you wanna do you can pick)
 
@@ -50,3 +44,7 @@ COMPLETED!!!
 [x] font change on points in transactions
 [x] make rewards/shop modals look pretty
 [x] add danger button on all themes
+[x] ~~rework~~ put in logo for pink theme
+[x] fix ledger being too small (400px when we are using 450px)
+[x] add font family and color to the inv code thingy
+[x] placeholder avatar thing on signup/first signup thingy. 

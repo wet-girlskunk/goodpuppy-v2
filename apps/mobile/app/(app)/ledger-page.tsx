@@ -16,7 +16,7 @@ export default function LedgerPage() {
     <SafeAreaView style={styles.safe}>
       <View style={styles.container}>
         <Text style={styles.title}>Transactions</Text>
-        <View style={styles.container}>
+        <View style={styles.signupContainerFuckA}>
           <Ledger />
         </View>
       </View>

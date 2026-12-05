@@ -34,8 +34,7 @@ function Ouuu({ title }: { title: string; }) {
 
 export default function Dashboard({ role }: { role: Role }) {
   return (
-    <ScrollView style={{ width: "100%" }} contentContainerStyle={{ alignItems: "center", paddingVertical: 20, paddingBottom: 100, }}
-      showsVerticalScrollIndicator={false} >
+    <ScrollView style={{ width: "100%" }} contentContainerStyle={{ alignItems: "center", paddingVertical: 20, paddingBottom: 100, }} showsVerticalScrollIndicator={false} >
 
       <PointsTotals />
 
