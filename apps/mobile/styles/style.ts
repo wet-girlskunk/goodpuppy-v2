@@ -186,7 +186,7 @@ export default function createLoginStyles(theme: any) {
       paddingBottom: 70,
     },
 
-    inviteCode: {
+    inviteCode: { // TODO: change this to more descriptive name. (its used in other places than invite code location)
       fontFamily: "ComicRelief_400Regular",
       color: theme.t,
     },
@@ -357,12 +357,16 @@ export default function createLoginStyles(theme: any) {
       fontFamily: "ComicRelief_400Regular",
     },
 
-    backdrop: {
+    modalBackdrop: {
       flex: 1,
       backgroundColor: "rgba(0, 0, 0, 0.3)",
       justifyContent: "center",
       alignItems: "center",
       padding: 20,
+    },
+
+    modal: {
+      cursor: "auto",
     },
 
     sheet: {

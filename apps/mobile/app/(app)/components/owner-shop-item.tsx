@@ -50,8 +50,8 @@ export default function OwnerShopItem({
       <ShopItem rewardId={rewardId} title={title} description={description} price={price} offeredByName={offeredByName} actionButtonComponent={<ShopItemButton />} />
 
       <Modal visible={open} transparent animationType="fade" onRequestClose={closeModal} >
-        <Pressable style={styles.backdrop} onPress={closeModal} >
-          <Pressable style={styles.sheet} onPress={(event) => event.stopPropagation()} >
+        <Pressable style={styles.modalBackdrop} onPress={closeModal} >
+          <Pressable style={{ ...styles.sheet, ...styles.modal }} >
             <Text style={styles.sheetText}>
               edit reward
             </Text>

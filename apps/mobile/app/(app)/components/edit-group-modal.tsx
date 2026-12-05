@@ -21,8 +21,8 @@ export default function EditGroupModal({ activeGroupId, editOpen, setEditOpen, e
 
   return (
     <Modal visible={editOpen} transparent animationType="fade" onRequestClose={() => setEditOpen(false)}>
-      <Pressable style={styles.backdrop} onPress={() => setEditOpen(false)}>
-        <Pressable onPress={(event) => event.stopPropagation()}>
+      <Pressable style={styles.modalBackdrop} onPress={() => setEditOpen(false)}>
+        <Pressable style={styles.modal}>
           <View style={styles.sheet}>
             <Text style={styles.h2}>edit group</Text>
             <View style={styles.section}>
@@ -38,6 +38,6 @@ export default function EditGroupModal({ activeGroupId, editOpen, setEditOpen, e
           </View>
         </Pressable>
       </Pressable>
-    </Modal>
+    </Modal >
   )
 }

@@ -60,9 +60,10 @@ export default function OwnerShop() {
           <Text style={styles.subh}>you don't have any rewards to sell yet!!!!</Text>
         )}
       </ScrollView>
+
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
-        <Pressable style={styles.backdrop} onPress={() => setOpen(false)}>
-          <Pressable style={styles.sheet} onPress={(event) => event.stopPropagation()}>
+        <Pressable style={styles.modalBackdrop} onPress={() => setOpen(false)}>
+          <Pressable style={{ ...styles.sheet, ...styles.modal }} >
             <Text style={styles.sheetText}>create reward</Text>
             <TextInput style={styles.input2} placeholder="reward name" value={title} onChangeText={setTitle} />
             <TextInput style={styles.input2} placeholder="description" multiline value={description} onChangeText={setDescription} />

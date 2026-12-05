@@ -39,33 +39,35 @@ export function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
       </Pressable>
       {/* the always visible 'select a group' or ${groupname} */}
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
-        <Pressable style={styles.backdrop} onPress={() => setOpen(false)}>
-          <View style={styles.sheet}>
-            {/* container for options */}
-            {memberships.map((m) => (
-              <View key={m.groupId}>
-                <Pressable onPress={() => { onSelect(m.groupId); setOpen(false); }} accessibilityRole="button" accessibilityState={{ selected: m.groupId === activeGroupId }} style={[styles.sheetRow, { flexDirection: "row", justifyContent: "space-between", alignItems: "center" }]} >
-                  <Text style={styles.sheetText}>{m.groupName}</Text>
-                  <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                    {m.role === "owner" && (
-                      <Text style={styles.inviteCode}>invite code: {m.inviteCode.toUpperCase()}</Text> // this *technically* exists but adding it to schema seems to break things
-                    )}
-                    {m.groupId === activeGroupId && <Text style={styles.sheetText}>✓</Text>}
-                  </View>
-                  {/* actual selectable group */}
-                </Pressable>
+        <Pressable style={styles.modalBackdrop} onPress={() => setOpen(false)}>
+          <Pressable style={styles.modal}>
+            <View style={styles.sheet}>
+              {/* container for options */}
+              {memberships.map((m) => (
+                <View key={m.groupId}>
+                  <Pressable onPress={() => { onSelect(m.groupId); setOpen(false); }} accessibilityRole="button" accessibilityState={{ selected: m.groupId === activeGroupId }} style={[styles.sheetRow, { flexDirection: "row", justifyContent: "space-between", alignItems: "center" }]} >
+                    <Text style={styles.sheetText}>{m.groupName}</Text>
+                    <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                      {m.role === "owner" && (
+                        <Text style={styles.inviteCode}>invite code: {m.inviteCode.toUpperCase()}</Text> // this *technically* exists but adding it to schema seems to break things
+                      )}
+                      {m.groupId === activeGroupId && <Text style={styles.sheetText}>✓</Text>}
+                    </View>
+                    {/* actual selectable group */}
+                  </Pressable>
 
-              </View>
-            ))}
-            <Pressable style={styles.sheetRow} onPress={() => { setOpen(false); router.push("/create"); }}>
-              <Text style={styles.sheetText}>+ create a group</Text>
-            </Pressable>
-            {/* same style as actual selectable group */}
-            <Pressable style={styles.sheetLastRow} onPress={() => { setOpen(false); router.push("/join"); }}>
-              <Text style={styles.sheetText}>+ join a group</Text>
-            </Pressable>
-            {/* same style as actual selectable group */}
-          </View>
+                </View>
+              ))}
+              <Pressable style={styles.sheetRow} onPress={() => { setOpen(false); router.push("/create"); }}>
+                <Text style={styles.sheetText}>+ create a group</Text>
+              </Pressable>
+              {/* same style as actual selectable group */}
+              <Pressable style={styles.sheetLastRow} onPress={() => { setOpen(false); router.push("/join"); }}>
+                <Text style={styles.sheetText}>+ join a group</Text>
+              </Pressable>
+              {/* same style as actual selectable group */}
+            </View>
+          </Pressable>
         </Pressable>
       </Modal>
 

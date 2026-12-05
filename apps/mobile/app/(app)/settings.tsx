@@ -27,7 +27,7 @@ export default function NoGroup() {
 
   const [confirmPassword, setConfirmPassword] = useState("");
 
-  async function onConfirmDelete(password: string){
+  async function onConfirmDelete(password: string) {
     setDeleting(true);
     setDeleteError(null);
     try {
@@ -131,15 +131,16 @@ export default function NoGroup() {
           </View>
 
         </ScrollView>
+
         <Modal visible={deleteModalOpen} transparent animationType="fade" onRequestClose={() => setDeleteModalOpen(false)}>
-          <Pressable style={styles.backdrop} onPress={() => setDeleteModalOpen(false)}>
-            <Pressable onPress={(event) => event.stopPropagation()}>
+          <Pressable style={styles.modalBackdrop} onPress={() => setDeleteModalOpen(false)}>
+            <Pressable style={styles.modal}>
               <View style={styles.sheet}>
                 <Text style={styles.tits}>delete account?</Text>
                 <Text style={styles.label}>this can't be undone, and you will be removed from all dynamics and signed out</Text>
                 {deleteError && <Text style={styles.error}>{deleteError}</Text>}
                 <TextInput style={styles.input} placeholder="confirm your password" placeholderTextColor={theme.t} value={confirmPassword} onChangeText={setConfirmPassword} secureTextEntry></TextInput>
-                <Pressable style={({ pressed }) => [styles.sheetRow, styles.HORRIFICDANGER, pressed && styles.buttonPressed]} onPress={()=>onConfirmDelete(confirmPassword)} disabled={deleting}>
+                <Pressable style={({ pressed }) => [styles.sheetRow, styles.HORRIFICDANGER, pressed && styles.buttonPressed]} onPress={() => onConfirmDelete(confirmPassword)} disabled={deleting}>
                   <Text style={styles.buttonText}>{deleting ? "deleting..." : "yes, delete my account"}</Text>
                 </Pressable>
               </View>
