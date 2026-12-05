@@ -25,11 +25,13 @@ export default function NoGroup() {
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
-  async function onConfirmDelete() {
+  const [confirmPassword, setConfirmPassword] = useState("");
+
+  async function onConfirmDelete(password: string){
     setDeleting(true);
     setDeleteError(null);
     try {
-      await deleteAccount();
+      await deleteAccount(password);
     } catch (e) {
       setDeleteError(e instanceof Error ? e.message : "delete_account_failed");
       setDeleting(false);
@@ -131,14 +133,17 @@ export default function NoGroup() {
         </ScrollView>
         <Modal visible={deleteModalOpen} transparent animationType="fade" onRequestClose={() => setDeleteModalOpen(false)}>
           <Pressable style={styles.backdrop} onPress={() => setDeleteModalOpen(false)}>
-            <View style={styles.sheet}>
-              <Text style={styles.tits}>delete account?</Text>
-              <Text style={styles.label}>this can't be undone, and you will be removed from all dynamics and signed out</Text>
-              {deleteError && <Text style={styles.error}>{deleteError}</Text>}
-              <Pressable style={({ pressed }) => [styles.sheetRow, styles.HORRIFICDANGER, pressed && styles.buttonPressed]} onPress={onConfirmDelete} disabled={deleting}>
-                <Text style={styles.buttonText}>{deleting ? "deleting..." : "yes, delete my account"}</Text>
-              </Pressable>
-            </View>
+            <Pressable onPress={(event) => event.stopPropagation()}>
+              <View style={styles.sheet}>
+                <Text style={styles.tits}>delete account?</Text>
+                <Text style={styles.label}>this can't be undone, and you will be removed from all dynamics and signed out</Text>
+                {deleteError && <Text style={styles.error}>{deleteError}</Text>}
+                <TextInput style={styles.input} placeholder="confirm your password" placeholderTextColor={theme.t} value={confirmPassword} onChangeText={setConfirmPassword} secureTextEntry></TextInput>
+                <Pressable style={({ pressed }) => [styles.sheetRow, styles.HORRIFICDANGER, pressed && styles.buttonPressed]} onPress={()=>onConfirmDelete(confirmPassword)} disabled={deleting}>
+                  <Text style={styles.buttonText}>{deleting ? "deleting..." : "yes, delete my account"}</Text>
+                </Pressable>
+              </View>
+            </Pressable>
           </Pressable>
         </Modal>
       </View>
