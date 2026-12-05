@@ -20,7 +20,7 @@ export default function createLoginStyles(theme: any) {
 
     button: {
       borderWidth: 2,
-      borderColor:  "#fcfcfc69",
+      borderColor: "#fcfcfc69",
       borderRadius: 6,
       backgroundColor: theme.p,
       padding: 12,
@@ -113,7 +113,7 @@ export default function createLoginStyles(theme: any) {
     },
 
     contain4: {
-      width:"100%",
+      width: "100%",
       minHeight: 100,
       alignSelf: "center",
       justifyContent: "center",
@@ -365,7 +365,7 @@ export default function createLoginStyles(theme: any) {
     },
 
     sheet: {
-      flexDirection:"column",
+      flexDirection: "column",
       gap: 10,
       padding: 10,
       bottom: 65,
@@ -481,7 +481,7 @@ export default function createLoginStyles(theme: any) {
       flexDirection: "row",
       justifyContent: "space-around",
       alignItems: "center",
-      padding:10,
+      padding: 10,
       backgroundColor: theme.p,
       elevation: 10,
     },
