@@ -3,48 +3,70 @@
 im surprised we dont have this already btw
 
 
-marcy things
+## marcy things
 [] redo welcome to be... better
 
 (sorry theres not alot here i just dont know what you wanna do you can pick)
 
 
-riley things
+## riley things
 [] add a way for an owner/pet to remove each other/delete group/whatever (people will break up)
 
+[] DELETE /api/accounts <-- important 4 gdpr
 
-skunk things
+
+## skunk things
 [] add tos and privacy policy routes and pages
 
 
-shared/complicated
+## shared/complicated
 [] invite code on the modal
+
 [] fix the strange bug regarding inputs for rewards/shop modals
+
 [] test edit + new rewards
+
 [] test redemption rewards
+
 [] get feedback on loading screen (i like it tho) - marcy
+
 [] UI/UX design passover (though we're getting there)
+
 [] discuss avatars overall
+
 [] admin accounts..
+
 [] admin user password reset
+
 [] admin audit log
+
 [] administrative panel for user accounts
+
 [] admin delete account + data
+
 [] fill out Bad Words.ts
 
 
-LATER THINGS IM INTERESTED IN
+## LATER THINGS IM INTERESTED IN
 [] ADMIN puppybot. like it logs users that register or user milestones or we can ban ips/users from it!!!
+
 [] puppybot overall.
 
 
-COMPLETED!!!
+## COMPLETED!!!
 
 [x] make new loading screen
+
 [x] font change on points in transactions
+
 [x] make rewards/shop modals look pretty
+
 [x] add danger button on all themes
+
 [x] ~~rework~~ put in logo for pink theme
+
 [x] fix ledger being too small (400px when we are using 450px)
+
 [x] add font family and color to the inv code thingy
+
 [x] placeholder avatar thing on signup/first signup thingy. 
