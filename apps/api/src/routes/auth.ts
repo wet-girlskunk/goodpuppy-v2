@@ -7,6 +7,7 @@ import {users} from "../db/schema";
 import {LoginSchema, RegisterSchema, DeleteAccountSchema} from "@goodpuppy/shared";
 import {sign, requireAuth} from "../middleware/auth";
 import { groupMemberships } from "../db/schema";
+import { authLimiter, userLimiter, sensitiveLimiter } from "../middleware/rateLimit";
 
 const router = Router();
 const DUMMY_HASH = bcrypt.hashSync("a-really-long-super-duper-secure-post-quantum-string", 12); // generate once at startup time. running at checktime will result in running bcrypt x2, creating space for timing attack in the other way 
@@ -16,7 +17,7 @@ function userRecord(u: typeof users.$inferSelect) {
     return { id, email, name, avatar, avatarKey, lang, verified, created, updated };
 }
 
-router.post("/api/account/login", async (req, res) => {
+router.post("/api/account/login", authLimiter, async (req, res) => {
     const parsed = LoginSchema.safeParse(req.body);
     if (!parsed.success) return res.status(400).json({error: "invalid_request"});
 
@@ -32,7 +33,7 @@ router.post("/api/account/login", async (req, res) => {
     res.json({token, user:userRecord(user)}); // only ever return from userRecord() as this strips password 
 });
 
-router.post("/api/account/signup", async (req, res) => {
+router.post("/api/account/signup", authLimiter, async (req, res) => {
     const parsed = RegisterSchema.safeParse(req.body);
     if (!parsed.success) {
         const fields: Record<string, string> = {};
@@ -53,7 +54,7 @@ router.post("/api/account/signup", async (req, res) => {
     res.status(201).json({token, user: userRecord(user)}); // strip password again
 });
 
-router.post("/api/account/refresh", requireAuth, async (req, res) => {
+router.post("/api/account/refresh", requireAuth, userLimiter, async (req, res) => {
     const [user] = await db.select().from(users).where(eq(users.id, req.userId!)).limit(1);
     if (!user || user.tokenVersion !== req.tokenVersion) return res.status(401).json({error: "invalid_token"}); //invalid after pw reset
 
@@ -61,7 +62,7 @@ router.post("/api/account/refresh", requireAuth, async (req, res) => {
     res.json({token, user: userRecord(user)});
 });
 
-router.delete("/api/users/me", requireAuth, async(req, res)=>{
+router.delete("/api/users/me", requireAuth, sensitiveLimiter, async(req, res)=>{
     const parsed = DeleteAccountSchema.safeParse(req.body);
     if(!parsed.success) {
         const fields: Record<string, string>={};
