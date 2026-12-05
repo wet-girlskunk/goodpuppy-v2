@@ -133,7 +133,7 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
             displayName: data.newMembership.name,
             inviteCode: data.groupRecord.inviteCode
         }] : []);
-        
+        saveActiveGroup(data.groupRecord.groupId);
         return data.groupRecord;
     }, []);
 
@@ -161,6 +161,7 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
             displayName: data.newMembership.name,
             inviteCode: data.groupToJoin.inviteCode
         }] : []);
+        saveActiveGroup(data.groupRecord.groupId);
         return data.groupToJoin;
     }, []);
 
