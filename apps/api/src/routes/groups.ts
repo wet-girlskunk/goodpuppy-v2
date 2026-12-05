@@ -91,4 +91,13 @@ router.patch("/api/groups/:groupId", requireAuth, async (req, res) => {
     res.status(200).json({groupRecord: updatedGroup})
 })
 
+router.post("/api/groups/:groupId/leave", requireAuth, async(req,res)=> {
+    const {groupId} = req.params;
+    const membership = await getMembership(groupId, req.userId!);
+    if(!membership) return res.status(403).json({error:"not_a_member"});
+
+    await db.update(groupMemberships).set({leftAt: new Date()}).where(eq(groupMemberships.membershipId, membership.membershipId));
+    res.status(204).send();
+})
+
 export default router
