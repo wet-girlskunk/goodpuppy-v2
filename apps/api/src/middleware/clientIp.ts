@@ -1,8 +1,9 @@
 import type { Request } from "express";
+import { ipKeyGenerator } from "express-rate-limit";
 
 export function getClientIp(req: Request): string {
   const cfIp = req.headers["cf-connecting-ip"];
-  if (typeof cfIp === "string" && cfIp.length > 0) return cfIp;
+  if (typeof cfIp === "string" && cfIp.length > 0) return ipKeyGenerator(cfIp);
   
-  return req.ip ?? "unknown"; //staging fallback
+  return ipKeyGenerator(req.ip ?? "unknown"); //staging fallback
 }
