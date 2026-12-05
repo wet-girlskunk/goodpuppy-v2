@@ -172,3 +172,7 @@ export const RewardSummarySchema = z.object({
   offeredByName: z.string(),
 });
 export type RewardSummary = z.infer<typeof RewardSummarySchema>;
+
+export const DeleteAccountSchema = z.object({
+  password :z.string(),
+})
