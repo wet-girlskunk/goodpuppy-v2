@@ -23,15 +23,15 @@ export default function NoGroup() {
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 
   const [deleting, setDeleting] = useState(false);
-  const [deleteError, setDeleteError] = useState<string|null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
-  async function onConfirmDelete(){
+  async function onConfirmDelete() {
     setDeleting(true);
     setDeleteError(null);
-    try{
+    try {
       await deleteAccount();
-    } catch (e){
-      setDeleteError(e instanceof Error ? e.message:"delete_account_failed");
+    } catch (e) {
+      setDeleteError(e instanceof Error ? e.message : "delete_account_failed");
       setDeleting(false);
     }
   }
@@ -111,7 +111,7 @@ export default function NoGroup() {
 
             {/* i can work on a modal for this if someone hooks it up backend wise */}
             <View style={styles.signupContainerFuck}>
-              <Pressable style={({ pressed }) => [styles.button, styles.HORRIFICDANGER, pressed && styles.buttonPressed,]} accessibilityRole="button" onPress={()=>setDeleteModalOpen(true)} >
+              <Pressable style={({ pressed }) => [styles.button, styles.HORRIFICDANGER, pressed && styles.buttonPressed,]} accessibilityRole="button" onPress={() => setDeleteModalOpen(true)} >
                 <Text style={styles.buttonText}>
                   delete account
                 </Text>
@@ -135,14 +135,14 @@ export default function NoGroup() {
           </View>
 
         </ScrollView>
-        <Modal visible={deleteModalOpen} transparent animationType="fade" onRequestClose={()=>setDeleteModalOpen(false)}>
-          <Pressable style={styles.backdrop} onPress={()=>setDeleteModalOpen(false)}>
+        <Modal visible={deleteModalOpen} transparent animationType="fade" onRequestClose={() => setDeleteModalOpen(false)}>
+          <Pressable style={styles.backdrop} onPress={() => setDeleteModalOpen(false)}>
             <View style={styles.sheet}>
               <Text style={styles.tits}>delete account?</Text>
               <Text style={styles.label}>this can't be undone, and you will be removed from all dynamics and signed out</Text>
               {deleteError && <Text style={styles.error}>{deleteError}</Text>}
-              <Pressable style={({pressed})=>[styles.sheetRow, styles.HORRIFICDANGER, pressed && styles.buttonPressed]} onPress={onConfirmDelete} disabled={deleting}>
-                <Text style={styles.buttonText}>{deleting ? "deleting...":"yes, delete my account"}</Text>
+              <Pressable style={({ pressed }) => [styles.sheetRow, styles.HORRIFICDANGER, pressed && styles.buttonPressed]} onPress={onConfirmDelete} disabled={deleting}>
+                <Text style={styles.buttonText}>{deleting ? "deleting..." : "yes, delete my account"}</Text>
               </Pressable>
             </View>
           </Pressable>
