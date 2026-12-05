@@ -49,7 +49,7 @@ export function LedgersProvider({ children }: { children: React.ReactNode }) {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                Authorizaiton: `Bearer ${token}`
+                Authorization: `Bearer ${token}`
             },
             body: JSON.stringify({ groupId: activeGroupId, givenTo, amount, reason })
         });
