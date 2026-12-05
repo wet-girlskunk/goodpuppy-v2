@@ -157,7 +157,7 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
             groupId: data.groupToJoin.groupId,
             role: data.newMembership.role,
             petLabel: data.newMembership.petLabel,
-            groupName: data.groupToJoin.groupName,
+            groupName: data.groupToJoin.name,
             displayName: data.newMembership.name,
             inviteCode: data.groupToJoin.inviteCode
         }] : []);
