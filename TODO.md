@@ -10,9 +10,13 @@ im surprised we dont have this already btw
 
 
 ## riley things
-[] add a way for an owner/pet to remove each other/delete group/whatever (people will break up)
+[IP] add a way for an owner/pet to remove each other/delete group/whatever (people will break up) <-- requires setting letftAt on membership row and setting name to 'former member' otherwise breaks ledger
 
 [] DELETE /api/accounts <-- important 4 gdpr
+
+[] add PATCH routes to respective providers
+
+
 
 
 ## skunk things
