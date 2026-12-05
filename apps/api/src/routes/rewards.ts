@@ -86,7 +86,7 @@ router.patch("/api/rewards/:rewardId", requireAuth, async(req, res) =>{
     if (Object.keys(updates).length === 0) return res.status(400).json({error: "no_fields_to_update"});
     const [updatedReward] = await db.update(rewards).set(updates).where(eq(rewards.rewardId, rewardId)).returning();
 
-    res.status(200).json({groupRecord: updatedReward})
+    res.status(200).json({reward: updatedReward})
 })
 
 export default router;
