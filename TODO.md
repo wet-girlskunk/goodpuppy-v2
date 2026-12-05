@@ -12,8 +12,6 @@ im surprised we dont have this already btw
 ## riley things
 [-] add a way for an owner/pet to remove each other/delete group/whatever (people will break up) <-- requires setting letftAt on membership row and setting name to 'former member' otherwise breaks ledger (route complete - front end needs doing)
 
-[-] DELETE /api/accounts <-- important 4 gdpr (route complete - needs frontend, accountProvider vs inline request since it's one of only few functions)
-
 [] add PATCH routes to respective providers
 
 
@@ -76,3 +74,5 @@ im surprised we dont have this already btw
 [x] add font family and color to the inv code thingy
 
 [x] placeholder avatar thing on signup/first signup thingy. 
+
+[x] Delete account modal/backend - leaves ledgers intact and changes applicable groupMemberships to have name=Former member so ledgers are still visible but not identifiable to the user
