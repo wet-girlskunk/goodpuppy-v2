@@ -29,6 +29,15 @@ export default function createLoginStyles(theme: any) {
       elevation: 4,
     },
 
+    tinyButton: { // TODO: make this prettier
+      borderWidth: 1,
+      borderColor: "#fcfcfc69",
+      borderRadius: 5,
+      backgroundColor: "#ffffff",
+      opacity: 0.4, // Opacity should probably not be on the entire button but on the background.
+      // backgroundColor: "rgba(255, 255, 255, 0.7)" // this looks kinda bad though cuz the button is way too present
+    },
+
     buttonPressed: {
       opacity: 0.8,
     },
@@ -138,7 +147,7 @@ export default function createLoginStyles(theme: any) {
       minWidth: 0,
     },
 
-    tits: {
+    tits: { // TODO: more descriptive name.
       fontFamily: "ComicRelief_400Regular",
       fontSize: 18,
       fontWeight: "bold",

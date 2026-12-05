@@ -24,7 +24,7 @@ export default function EditGroupModal({ activeGroupId, editOpen, setEditOpen, e
       <Pressable style={styles.modalBackdrop} onPress={() => setEditOpen(false)}>
         <Pressable style={styles.modal}>
           <View style={styles.sheet}>
-            <Text style={styles.h2}>edit group</Text>
+            <Text style={styles.tits}>🖉 edit group</Text>
             <View style={styles.section}>
               <Text style={styles.label}>group name</Text>
               <TextInput style={styles.input} placeholder="enter group name" value={editName} onChangeText={setEditName} />

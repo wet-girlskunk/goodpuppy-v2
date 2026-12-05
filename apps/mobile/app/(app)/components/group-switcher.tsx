@@ -29,8 +29,8 @@ export function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
           <Text style={styles.link}>{active?.groupName ?? "no group yet"}</Text>
           {active?.role === "owner" &&
-            <Pressable onPress={() => { setEditOpen(true); setEditName(active?.groupName); }}>
-              <Text style={styles.inviteCode}>Edit</Text>
+            <Pressable style={styles.tinyButton} onPress={() => { setEditOpen(true); setEditName(active?.groupName); }}>
+              <Text style={styles.inviteCode}>🖉 edit</Text>
             </Pressable>}
 
         </View>
