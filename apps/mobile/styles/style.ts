@@ -344,12 +344,13 @@ export default function createLoginStyles(theme: any) {
     backdrop: {
       flex: 1,
       backgroundColor: "rgba(0, 0, 0, 0.3)",
-      justifyContent: "flex-start",
-      alignItems: "flex-start",
+      justifyContent: "flex-end",
+      alignItems: "flex-end",
       padding: 20,
     },
 
     sheet: {
+      bottom: 65,
       width: "100%",
       maxWidth: 450,
       backgroundColor: theme.bg,
