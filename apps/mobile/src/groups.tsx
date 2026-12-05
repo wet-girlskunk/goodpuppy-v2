@@ -163,6 +163,25 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
         return data.groupToJoin;
     }, []);
 
+    const updateGroup = useCallback(async (groupId: string, name: string) => {
+        const token = await loadToken();
+        const res = await fetch(`${API_URL}/api/groups/${groupId}`, {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({ name }),
+        });
+        if (!res.ok) {
+            const err = await res.json();
+            throw new Error(err.error ?? "update_group_failed");
+        }
+        const data = await res.json();
+        setMemberships((prev) => prev ? prev.map((m) =>m.groupId === groupId ? { ...m, groupName: data.groupRecord.name } : m) : prev);
+        return data.groupRecord;
+    }, []);
+
     const activeGroup = memberships?.find((m) => m.groupId == activeGroupId) || null;
 
     return (

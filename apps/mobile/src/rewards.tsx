@@ -78,6 +78,25 @@ export function RewardsProvider({children}: {children: React.ReactNode}) {
         return res.json();
     },[refetchTotals]);
 
+    const updateReward = useCallback(async(rewardId: string, title: string, description:string, price: number)=>{
+        const token = await loadToken();
+        const res = await fetch(`${API_URL}/api/rewards/${rewardId}`, {
+            method: "PATCH",
+            headers:{
+                "Content-Type":"application/json",
+                Authorization: `Bearer ${token}`
+            },
+            body:JSON.stringify({title: title, description: description, price:price})
+        });
+        if (!res.ok) {
+            const err = await res.json();
+            throw new Error (err.error ?? "update_reward_failed");
+        }
+        const data=await res.json();
+        setRewards((prev) => prev ? prev.map((r) => r.rewardId === rewardId ? { ...r, ...data.reward } : r) : prev);
+        return data.reward;
+    },[]);
+
     return (<Ctx.Provider value={{refetch, rewards, loading, createReward, redeemReward}}>{children}</Ctx.Provider>)
 }
 
