@@ -38,13 +38,7 @@ export default function NoGroup() {
 
   return (
     <SafeAreaView style={styles.container} >
-      <View style={styles.signupContainer}>
-
-        <View>
-          <Text style={styles.h2}>
-            settings
-          </Text>
-        </View>
+      <View style={styles.signupContainer} >
 
         <ScrollView style={styles.HELP} contentContainerStyle={styles.ajj} showsVerticalScrollIndicator={false} >
 

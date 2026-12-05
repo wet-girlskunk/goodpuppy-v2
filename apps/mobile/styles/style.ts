@@ -166,6 +166,7 @@ export default function createLoginStyles(theme: any) {
       paddingHorizontal: 24,
       paddingTop: 30,
       paddingBottom: 20,
+      flex: 1,
     },
 
     signupContainerFuck: { // TODO: change this to a more descriptive name
