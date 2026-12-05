@@ -159,7 +159,7 @@ export default function createLoginStyles(theme: any) {
       fontFamily: "ComicRelief_400Regular",
     },
 
-    signupContainer: {
+    signupContainer: { // TODO: change this to a more descriptive name (its used in other places than signup too)
       width: "100%",
       maxWidth: 450,
       alignSelf: "center",
@@ -168,7 +168,7 @@ export default function createLoginStyles(theme: any) {
       paddingBottom: 20,
     },
 
-    signupContainerFuck: {
+    signupContainerFuck: { // TODO: change this to a more descriptive name
       flex: 1,
       width: "100%",
       maxWidth: 450,
@@ -176,7 +176,7 @@ export default function createLoginStyles(theme: any) {
       marginTop: 10,
     },
 
-      signupContainerFuckA: {
+    ledgerContainer: {
       flex: 1,
       width: "100%",
       maxWidth: 450,
@@ -565,7 +565,7 @@ export default function createLoginStyles(theme: any) {
       height: 65,
       borderRadius: 50,
     },
-    
-    
+
+
   });
 }
