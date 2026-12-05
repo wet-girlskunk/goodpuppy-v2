@@ -116,7 +116,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
         const token = await loadToken();
         const res = await fetch(`${API_URL}/api/users/me`,{
           method:"DELETE",
-          headers:{Authorization:`Bearer ${token}`},
+          headers:{"Content-Type":"application/json",Authorization:`Bearer ${token}`},
           body: JSON.stringify({password: password})
         });
         if (!res.ok) {
