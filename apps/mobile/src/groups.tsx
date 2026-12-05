@@ -19,6 +19,7 @@ type GroupsCtx = {
     activeGroup: GroupMembershipSummary | null;
     joinGroup: (inviteCode: string, displayName: string, role: Role, petLabel: PetLabel) => Promise<Group>;
     activeMembership: GroupMembershipSummary|null;
+    updateGroup: (roupId: string, name: string) => Promise<Group>;
 }
 
 const Ctx = createContext<GroupsCtx | null>(null);
@@ -185,7 +186,7 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
     const activeGroup = memberships?.find((m) => m.groupId == activeGroupId) || null;
 
     return (
-        <Ctx.Provider value={{ memberships, loading, refetch, createGroup, activeGroupId, saveActiveGroup, activeGroup, joinGroup, activeMembership }}>{children}</Ctx.Provider>
+        <Ctx.Provider value={{ memberships, loading, refetch, createGroup, activeGroupId, saveActiveGroup, activeGroup, joinGroup, activeMembership, updateGroup }}>{children}</Ctx.Provider>
     )
 }
 
