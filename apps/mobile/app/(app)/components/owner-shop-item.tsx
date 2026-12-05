@@ -9,7 +9,7 @@ import {
 
 import { useTheme } from "../../../src/theme";
 import ShopItem from "./shop-item";
-
+import { useRewards } from "../../../src/rewards";
 import { ShopItemPropsWithoutButton } from "./shop-item";
 
 export default function OwnerShopItem({
@@ -24,6 +24,7 @@ export default function OwnerShopItem({
   const [editedTitle, setEditedTitle] = useState(title);
   const [editedDescription, setEditedDescription] = useState(description);
   const [editedPrice, setEditedPrice] = useState(String(price));
+  const {updateReward} = useRewards();
 
   // i gotchu twin (i think)
   function ShopItemButton() {
@@ -42,6 +43,7 @@ export default function OwnerShopItem({
 
   function saveChanges() {
     // connect to api im not smart enough for this
+    updateReward(rewardId, editedTitle, editedDescription, parseInt(editedPrice));
     closeModal();
   }
 
