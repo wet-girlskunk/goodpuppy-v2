@@ -12,9 +12,9 @@ const API_URL = "http://172.27.17.147:3000" // eventually pull from a file
 export default function PetShop() {
   const { activeGroupId } = useGroups();
   const { styles } = useTheme();
-  const {rewards, loading, redeemReward} = useRewards();
+  const { rewards, loading, redeemReward } = useRewards();
 
-  if(loading) return <Text>loading shop...</Text>;
+  if (loading) return <Text>loading shop...</Text>;
   if (!rewards) {
     return (
       <View>
@@ -24,13 +24,13 @@ export default function PetShop() {
   }
 
   return (
-    <ScrollView>
+    <View>
       {rewards.length > 0 ?
         rewards.map((reward: ShopItemPropsWithoutButton) => (
           <PetShopItem key={reward.rewardId} rewardId={reward.rewardId} title={reward.title} description={reward.description} price={reward.price} offeredByName={reward.offeredByName} />
         )) :
         <Text style={styles.subh}>You don't have any rewards to buy yet.</Text>
       }
-    </ScrollView>
+    </View>
   );
 };

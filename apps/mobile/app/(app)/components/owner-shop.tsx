@@ -51,7 +51,7 @@ export default function OwnerShop() {
       <Pressable onPress={() => setOpen(true)} style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]} accessibilityRole="button">
         <Text style={styles.buttonText}>new reward</Text>
       </Pressable>
-      <ScrollView>
+      <View>
         {rewards.length > 0 ? (
           rewards.map((reward: ShopItemPropsWithoutButton) => (
             <OwnerShopItem key={reward.rewardId} rewardId={reward.rewardId} title={reward.title} description={reward.description} price={reward.price} offeredByName={reward.offeredByName} />
@@ -59,7 +59,7 @@ export default function OwnerShop() {
         ) : (
           <Text style={styles.subh}>you don't have any rewards to sell yet!!!!</Text>
         )}
-      </ScrollView>
+      </View>
 
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
         <Pressable style={styles.modalBackdrop} onPress={() => setOpen(false)}>

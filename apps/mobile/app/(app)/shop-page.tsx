@@ -1,6 +1,7 @@
 import {
   View,
   Text,
+  ScrollView,
 } from "react-native";
 
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -20,14 +21,14 @@ export default function ShopPage() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <View style={styles.container}>
+      <ScrollView style={styles.signupContainer} contentContainerStyle={{ alignItems: "center", paddingVertical: 20, paddingBottom: 100, justifyContent: "center" }}>
         <Text style={styles.title}>shop</Text>
         <View style={styles.container}>
           {!!activeGroup ?
             (isPet ? <PetShop /> : <OwnerShop />) :
             <Text style={styles.subh}>Select a dynamic in the Home page to access its shop :3</Text>}
         </View>
-      </View>
+      </ScrollView>
     </SafeAreaView>
   )
 }

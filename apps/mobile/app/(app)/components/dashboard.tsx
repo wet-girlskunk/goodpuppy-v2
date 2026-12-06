@@ -1,6 +1,6 @@
 import {
-  ScrollView,
-  Text
+  Text,
+  View
 } from "react-native";
 
 import { Role } from "@goodpuppy/shared";
@@ -11,7 +11,7 @@ import Ledger from "./ledger";
 
 export default function Dashboard({ role }: { role: Role }) {
   return (
-    <ScrollView style={{ width: "100%" }} contentContainerStyle={{ alignItems: "center", paddingVertical: 20, paddingBottom: 100, }} showsVerticalScrollIndicator={false} >
+    <View style={{ width: "100%", alignItems: "center", paddingVertical: 20, paddingBottom: 100, }} >
 
       <PointsTotals />
 
@@ -26,6 +26,6 @@ export default function Dashboard({ role }: { role: Role }) {
       <DashboardSection title={"Your partners"} >
         <Text>This will have your lovely partners at some point. :3</Text>
       </DashboardSection>
-    </ScrollView>
+    </View>
   );
 }

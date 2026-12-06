@@ -1,6 +1,7 @@
 import {
   View,
   Text,
+  ScrollView,
 } from "react-native";
 
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -14,12 +15,12 @@ export default function LedgerPage() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <View style={styles.container}>
+      <ScrollView style={styles.signupContainer}>
         <Text style={styles.title}>Ledger</Text>
         <View style={styles.ledgerContainer}>
           <Ledger />
         </View>
-      </View>
+      </ScrollView>
     </SafeAreaView>
   )
 }

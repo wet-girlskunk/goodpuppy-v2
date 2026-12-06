@@ -1,4 +1,4 @@
-import { View, Text } from "react-native";
+import { View, Text, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "../../src/theme";
 import { Role } from "@goodpuppy/shared";
@@ -17,10 +17,10 @@ export default function Home() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <View style={styles.signupContainer}>
+      <ScrollView style={styles.signupContainer} showsVerticalScrollIndicator={false}>
 
         <View>
-          
+
           <Text style={styles.h2}>
             Hi, {`${activeMembership?.displayName}`}!
           </Text>
@@ -35,7 +35,7 @@ export default function Home() {
           <Text style={styles.subh}>Select a dynamic with the selector above! :3</Text>
         }
 
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
