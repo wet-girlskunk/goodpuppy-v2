@@ -150,7 +150,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
         const res = await fetch(`${API_URL}/api/account/reset-password/confirm`, {
           method: "POST",
           headers: {"Content-Type":"application/json"},
-          body:JSON.stringify({token: token, password: password})
+          body:JSON.stringify({token: token, password: password, passwordConfirm: password})
         });
         if (!res.ok) {
           const error = await res.json();
