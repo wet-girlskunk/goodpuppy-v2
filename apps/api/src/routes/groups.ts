@@ -9,6 +9,7 @@ import { generateInvite } from "../plugins/inviteCode";
 import {getMembership} from "../plugins/getMembership";
 import { authLimiter, userLimiter, sensitiveLimiter } from "../middleware/rateLimit";
 
+
 const router = Router();
 
 router.get("/api/groups", requireAuth, userLimiter, async (req,res) => {
