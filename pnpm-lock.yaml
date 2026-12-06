@@ -6,6 +6,12 @@ settings:
 
 importers:
 
+  .:
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.11
+        version: 26.6.11
+
   apps/admin-api:
     dependencies:
       '@goodpuppy/shared':
@@ -118,6 +124,9 @@ importers:
       fast-jwt:
         specifier: ^4.0.0
         version: 4.0.5
+      nodemailer:
+        specifier: ^10.6.3
+        version: 10.6.3
       postgres:
         specifier: ^3.4.0
         version: 3.4.9
@@ -3529,6 +3538,10 @@ packages:
   node-releases@2.0.66:
     resolution: {integrity: sha512-uSMWN9/XtWzxaE0d9ZNHe00Hda6028AXH3WRjTsK71neiPCSeL5nGSD9MXTQX/6Qx0k7Op1AyyinmIUw9fBzrg==}
     engines: {node: '>=18'}
+
+  nodemailer@10.6.3:
+    resolution: {integrity: sha512-Dv3Q5hYfKOhVzrs6NeJDJm29wurE9pgoVLu7u/o7yvyRQxh1TFTVMPmBtgAZA7SS3SP2nC3RcwMf7vgxlyc21g==}
+    engines: {node: '>=20.0.0'}
 
   noxcturnal@0.1.14:
     resolution: {integrity: sha512-dYhWwCVfxlxnyzkVvP6W+XXd7lKikl04YckNur8xV4IejmgYDPq2ykSvzA2zfYVaNgEvmWDceOVRFn3sjry69Q==}
@@ -7876,6 +7889,8 @@ snapshots:
   node-int64@0.4.0: {}
 
   node-releases@2.0.66: {}
+
+  nodemailer@10.6.3: {}
 
   noxcturnal@0.1.14:
     dependencies:
