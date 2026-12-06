@@ -499,14 +499,14 @@ export default function createLoginStyles(theme: any) {
       opacity: 1,
     },
 
-shopItemContainer: {
-  borderBottomWidth: 2,
-  borderBottomColor: theme.p,
-  borderStyle: "dashed",
-  paddingVertical: 10,
-  width: "100%",
-  alignSelf: "center",
-},
+    shopItemContainer: {
+      borderBottomWidth: 2,
+      borderBottomColor: theme.p,
+      borderStyle: "dashed",
+      paddingVertical: 10,
+      width: "100%",
+      alignSelf: "center",
+    },
 
     shopItemTitle: {
       fontSize: 16,
@@ -640,24 +640,30 @@ shopItemContainer: {
     },
 
     content: {
-        flexGrow: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        padding: 20,
+      flexGrow: 1,
+      justifyContent: "center",
+      alignItems: "center",
+      padding: 20,
     },
 
     content2: {
-        width: "100%",
-        maxWidth: 450,
-        padding: 20,
-        justifyContent: "center",
-              borderRadius: 6,
+      width: "100%",
+      maxWidth: 450,
+      padding: 20,
+      justifyContent: "center",
+      borderRadius: 6,
       borderWidth: 2,
       borderColor: theme.p,
     },
-    
+
     error: {
       color: theme.neg,
+    },
+
+    smallTextSection: {
+      color: theme.t,
+      fontSize: 14,
+      marginBottom: 10,
     },
   });
 }
