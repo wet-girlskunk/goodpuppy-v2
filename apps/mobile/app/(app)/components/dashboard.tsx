@@ -9,6 +9,7 @@ import { useTheme } from "../../../src/theme";
 import { Role } from "@goodpuppy/shared";
 
 import PointsTotals from "./points-totals";
+import DashboardSection from "./dashboard-section";
 
 
 const sections = {
@@ -39,7 +40,10 @@ export default function Dashboard({ role }: { role: Role }) {
       <PointsTotals />
 
       {sections[role].map((section) => (
-        <Ouuu key={section.id} title={section.title} />))}
+        <DashboardSection title={section.title} >
+          <Ouuu key={section.id} title={`${section.title} contentttt`} />
+        </DashboardSection>
+      ))}
     </ScrollView>
   );
 }
