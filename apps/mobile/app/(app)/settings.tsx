@@ -104,6 +104,7 @@ export default function NoGroup() {
         contentContainerStyle={{
           flexGrow: 1,
           alignItems: "center",
+          paddingBottom: 60,
         }}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
@@ -219,33 +220,12 @@ export default function NoGroup() {
               </View>
             </View>
 
+
             <View style={styles.contain3}>
               <Text style={styles.tits}>
                 danger zone
               </Text>
 
-              <View style={styles.signupContainerFuck}>
-                <Pressable
-                  style={({ pressed }) => [
-                    styles.button,
-                    styles.HORRIFICDANGER,
-                    pressed && styles.buttonPressed,
-                  ]}
-                  accessibilityRole="button"
-                  onPress={() => {
-                    setDeleteError(null);
-                    setConfirmPassword("");
-                    setDeleteModalOpen(true);
-                  }}
-                >
-                  <Text style={styles.buttonText}>
-                    delete account
-                  </Text>
-                </Pressable>
-              </View>
-            </View>
-
-            {/* LOGOUT */}
 
             <View style={styles.signupContainerFuck}>
               <Pressable
@@ -287,6 +267,9 @@ export default function NoGroup() {
               </Pressable>
             </View>
 
+            </View>
+
+            <View style={styles.contain3}>
             <Text style={styles.tits}>
               double danger zone!
             </Text>
@@ -310,6 +293,9 @@ export default function NoGroup() {
                 </Text>
               </Pressable>
             </View>
+
+            </View>
+
 
           </ScrollView>
         </View>
