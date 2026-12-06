@@ -116,14 +116,14 @@ export default function ResetPassword() {
           <Text style={styles.label}>password</Text>
 
           <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={password} onChangeText={handlePasswordChange} autoComplete="new-password" />
-          {(passwordError != "") && <Text style={styles.formInputErrorMessage}>{passwordError}</Text>}
+          {(passwordError != "") && <Text style={styles.error}>{passwordError}</Text>}
         </View>
 
         <View style={styles.section}>
           <Text style={styles.label}>confirm password</Text>
 
           <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={passwordConfirm} onChangeText={handlePasswordConfirmChange} autoComplete="new-password" />
-          {(passwordConfirmError != "") && <Text style={styles.formInputErrorMessage}>{passwordConfirmError}</Text>}
+          {(passwordConfirmError != "") && <Text style={styles.error}>{passwordConfirmError}</Text>}
         </View>
 
         <Pressable onPress={onSubmitPress} disabled={!canTryContinue}

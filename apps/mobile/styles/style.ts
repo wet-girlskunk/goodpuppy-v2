@@ -585,8 +585,8 @@ export default function createLoginStyles(theme: any) {
       borderRadius: 50,
     },
 
-    formInputErrorMessage: {
-      color: 'red',
-    }
+    error: {
+      color: theme.neg,
+    },
   });
 }

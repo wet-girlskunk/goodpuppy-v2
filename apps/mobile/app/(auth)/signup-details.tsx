@@ -162,21 +162,21 @@ export default function SignUpDetails() {
             <Text style={styles.label}>email</Text>
 
             <TextInput style={styles.input} placeholder="enter email" value={email} onChangeText={handleEmailChange} autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect={false} />
-            {(emailError != "") && <Text style={styles.formInputErrorMessage}>{emailError}</Text>}
+            {(emailError != "") && <Text style={styles.error}>{emailError}</Text>}
           </View>
 
           <View style={styles.section}>
             <Text style={styles.label}>password</Text>
 
             <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={password} onChangeText={handlePasswordChange} autoComplete="new-password" />
-            {(passwordError != "") && <Text style={styles.formInputErrorMessage}>{passwordError}</Text>}
+            {(passwordError != "") && <Text style={styles.error}>{passwordError}</Text>}
           </View>
 
           <View style={styles.section}>
             <Text style={styles.label}>confirm password</Text>
 
             <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={passwordConfirm} onChangeText={handlePasswordConfirmChange} autoComplete="new-password" />
-            {(passwordConfirmError != "") && <Text style={styles.formInputErrorMessage}>{passwordConfirmError}</Text>}
+            {(passwordConfirmError != "") && <Text style={styles.error}>{passwordConfirmError}</Text>}
           </View>
 
           <View style={styles.section}>
