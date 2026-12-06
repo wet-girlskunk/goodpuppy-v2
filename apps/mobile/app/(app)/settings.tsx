@@ -14,18 +14,47 @@ import { themes } from "../../styles/themes";
 import { useTheme } from "../../src/theme";
 
 export default function NoGroup() {
+  const DEFAULT_RESET_PASSWORD_BUTTON_TEXT = "reset password";
+  const RESET_PASS_REQUESTED_BUTTON_TEXT = "password reset requested"
+
   const { theme, styles, themeName, setTheme } = useTheme();
-  const { signOut, deleteAccount } = useSession();
+  const { signOut, deleteAccount, requestPasswordReset } = useSession();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [resetPasswordModalOpen, setResetPasswordModalOpen] = useState(false);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+
+  const [resetPasswordError, setResetPasswordError] = useState<string | null>(null);
 
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
+  const [confirmEmail, setConfirmEmail] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+
+  const [resetPasswordButtonText, setResetPasswordButtonText] = useState(DEFAULT_RESET_PASSWORD_BUTTON_TEXT)
+  const [canResetPassword, setCanResetPassword] = useState(true);
+
+  // TODO: make this validate it's actually your email cuz now we are just assuming that it is
+  //   so the user could possibly *think* their email is getting reset even though its not if they make a typo
+  async function onConfirmPasswordReset() {
+    try {
+      await requestPasswordReset(confirmEmail);
+      setResetPasswordModalOpen(false);
+      setResetPasswordButtonText(RESET_PASS_REQUESTED_BUTTON_TEXT);
+      setCanResetPassword(false);
+    } catch (e) {
+      if (e instanceof Error) {
+        setResetPasswordError(e.message);
+      } else {
+        setResetPasswordError("password reset request failed")
+      }
+      setResetPasswordButtonText(DEFAULT_RESET_PASSWORD_BUTTON_TEXT);
+      setCanResetPassword(true);
+    }
+  }
 
   async function onConfirmDelete(password: string) {
     setDeleting(true);
@@ -105,7 +134,18 @@ export default function NoGroup() {
               danger zone
             </Text>
 
-            {/* i can work on a modal for this if someone hooks it up backend wise */}
+            <View style={styles.signupContainerFuck}>
+              <Pressable style={canResetPassword ? ({ pressed }) => [styles.button, pressed && styles.buttonPressed,] : styles.disabledButton} accessibilityRole="button" onPress={() => canResetPassword && setResetPasswordModalOpen(true)} >
+                <Text style={styles.buttonText}>
+                  {resetPasswordButtonText}
+                </Text>
+              </Pressable>
+            </View>
+
+            <Text style={styles.tits}>
+              double danger zone!
+            </Text>
+
             <View style={styles.signupContainerFuck}>
               <Pressable style={({ pressed }) => [styles.button, styles.HORRIFICDANGER, pressed && styles.buttonPressed,]} accessibilityRole="button" onPress={() => setDeleteModalOpen(true)} >
                 <Text style={styles.buttonText}>
@@ -132,6 +172,21 @@ export default function NoGroup() {
 
         </ScrollView>
 
+        <Modal visible={resetPasswordModalOpen} transparent animationType="fade" onRequestClose={() => setResetPasswordModalOpen(false)}>
+          <Pressable style={styles.modalBackdrop} onPress={() => setResetPasswordModalOpen(false)}>
+            <Pressable style={styles.modal}>
+              <View style={styles.sheet}>
+                <Text style={styles.tits}>reset password?</Text>
+                <TextInput style={styles.input} placeholder="confirm your email" placeholderTextColor={theme.t} value={confirmEmail} onChangeText={setConfirmEmail} />
+                {resetPasswordError && <Text style={styles.error}>{resetPasswordError}</Text>}
+                <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]} onPress={onConfirmPasswordReset}>
+                  <Text style={styles.buttonText}>yes please</Text>
+                </Pressable>
+              </View>
+            </Pressable>
+          </Pressable>
+        </Modal>
+
         <Modal visible={deleteModalOpen} transparent animationType="fade" onRequestClose={() => setDeleteModalOpen(false)}>
           <Pressable style={styles.modalBackdrop} onPress={() => setDeleteModalOpen(false)}>
             <Pressable style={styles.modal}>
@@ -139,7 +194,7 @@ export default function NoGroup() {
                 <Text style={styles.tits}>delete account?</Text>
                 <Text style={styles.label}>this can't be undone, and you will be removed from all dynamics and signed out</Text>
                 {deleteError && <Text style={styles.error}>{deleteError}</Text>}
-                <TextInput style={styles.input} placeholder="confirm your password" placeholderTextColor={theme.t} value={confirmPassword} onChangeText={setConfirmPassword} secureTextEntry></TextInput>
+                <TextInput style={styles.input} placeholder="confirm your password" placeholderTextColor={theme.t} value={confirmPassword} onChangeText={setConfirmPassword} secureTextEntry />
                 <Pressable style={({ pressed }) => [styles.sheetRow, styles.HORRIFICDANGER, pressed && styles.buttonPressed]} onPress={() => onConfirmDelete(confirmPassword)} disabled={deleting}>
                   <Text style={styles.buttonText}>{deleting ? "deleting..." : "yes, delete my account"}</Text>
                 </Pressable>

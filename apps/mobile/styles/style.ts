@@ -289,6 +289,7 @@ export default function createLoginStyles(theme: any) {
     },
 
     disabledButton: {
+      cursor: "auto",
       opacity: 0.45,
     },
 
