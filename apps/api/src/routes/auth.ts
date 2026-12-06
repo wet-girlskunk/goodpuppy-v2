@@ -1,13 +1,14 @@
 import { Router } from "express";
 import bcrypt from "bcryptjs";
-import {randomUUID} from "node:crypto";
-import {eq} from "drizzle-orm";
+import {randomBytes, randomUUID, createHash} from "node:crypto";
+import {eq, and} from "drizzle-orm";
 import {db}from "../db/client";
-import {users} from "@goodpuppy/shared/src/db/schema";
-import {LoginSchema, RegisterSchema, DeleteAccountSchema} from "@goodpuppy/shared";
+import {passwordResets, users} from "@goodpuppy/shared/src/db/schema";
+import {LoginSchema, RegisterSchema, DeleteAccountSchema, RequestResetSchema, ConfirmResetSchema} from "@goodpuppy/shared";
 import {sign, requireAuth} from "../middleware/auth";
 import { groupMemberships } from "@goodpuppy/shared/src/db/schema";
 import { authLimiter, userLimiter, sensitiveLimiter } from "../middleware/rateLimit";
+import { sendPasswordResetEmail } from "../plugins/mailer";
 
 const router = Router();
 const DUMMY_HASH = bcrypt.hashSync("a-really-long-super-duper-secure-post-quantum-string", 12); // generate once at startup time. running at checktime will result in running bcrypt x2, creating space for timing attack in the other way 
@@ -83,5 +84,38 @@ router.delete("/api/users/me", requireAuth, sensitiveLimiter, async(req, res)=>{
     })
     res.status(204).send();
 });
+
+router.post("/api/account/password-reset/request", sensitiveLimiter, async (req,res)=>{
+    const parsed = RequestResetSchema.safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({error:"invalid_request"});
+
+    const [user] = await db.select({id: users.id}).from(users).where(eq(users.email, parsed.data.email)).limit(1);
+
+    if (user) {
+        const rawToken = randomBytes(32).toString("hex");
+        const tokenHash = createHash("sha256").update(rawToken).digest("hex");
+        const expiresAt = new Date(Date.now() + (30*60*1000));
+        await db.insert(passwordResets).values({userId: user.id, tokenHash, expiresAt});
+        await sendPasswordResetEmail(parsed.data.email, rawToken)
+    }
+})
+
+router.post("/api/account/reset-password/confirm", authLimiter, async(req,res)=>{
+    const parsed = ConfirmResetSchema.safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({error:"invalid_request"});
+    const tokenHash = createHash("sha256").update(parsed.data.token).digest("hex");
+
+    const [resetRow] = await db.select().from(passwordResets).where(and(eq(passwordResets.tokenHash, tokenHash), eq(passwordResets.used, false))).limit(1);
+
+    if (!resetRow || resetRow.expiresAt < new Date()) return res.status(400).json({error:"invalid_or_expired_token"});
+
+    const newHash = await bcrypt.hash(parsed.data.password, 12);
+    await db.transaction(async (tx) => {
+        await tx.update(users).set({password: newHash}).where(eq(users.id, resetRow.userId));
+        await tx.update(passwordResets).set({used: true}).where(eq(passwordResets.id, resetRow.id));
+    })
+
+    res.status(204).send();
+})
 
 export default router;
