@@ -3,7 +3,6 @@ import {asc, count, ilike, inArray, desc} from "drizzle-orm";
 import { requireRole } from "../auth";
 import { groupMemberships, users } from "@goodpuppy/shared/src/db/schema";
 import { db } from "../db";
-import { MySqlColumnBuilderWithAutoIncrement } from "drizzle-orm/mysql-core";
 
 const router = Router();
 
@@ -35,6 +34,6 @@ router.get("/api/users", requireRole('mod'), async(req,res)=>{
 
         const rows = await db.select({id: users.id, email:users.email, createdAt: users.created, disabledAt: users.disabledAt}).from(users).where(where).orderBy(...orderBy).limit(pageSize).offset((page-1)*pageSize);
 
-        
+
     }
 })
