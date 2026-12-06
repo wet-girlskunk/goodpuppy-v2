@@ -33,6 +33,8 @@ export default function createLoginStyles(theme: any) {
       borderWidth: 1,
       borderColor: "#fcfcfc69",
       borderRadius: 5,
+      width: "100%",
+      flexGrow: 1,
       backgroundColor: "#ffffff",
       opacity: 0.4, // Opacity should probably not be on the entire button but on the background.
       // backgroundColor: "rgba(255, 255, 255, 0.7)" // this looks kinda bad though cuz the button is way too present
@@ -148,10 +150,13 @@ export default function createLoginStyles(theme: any) {
     },
 
     tits: { // TODO: more descriptive name.
+      // todo: burn your house down
       fontFamily: "ComicRelief_400Regular",
       fontSize: 18,
       fontWeight: "bold",
       color: theme.t,
+      textAlign: 'left',
+
     },
 
     logo: {
@@ -168,15 +173,36 @@ export default function createLoginStyles(theme: any) {
       fontFamily: "ComicRelief_400Regular",
     },
 
-    signupContainer: { // TODO: change this to a more descriptive name (its used in other places than signup too)
+    signupContainer: {
       width: "100%",
       maxWidth: 450,
-      alignSelf: "center",
       paddingHorizontal: 24,
       paddingTop: 30,
       paddingBottom: 20,
       flex: 1,
+      minHeight: 100,
+      alignItems: "center",
+      justifyContent: "center",
+      marginBottom: 16,
+      borderWidth: 2,
+      borderColor: theme.p,
+      borderRadius: 6,
+      backgroundColor: theme.bg,
     },
+
+    signupContainerAgain: {
+      width: "100%",
+      maxWidth: 450,
+      paddingHorizontal: 24,
+      paddingTop: 30,
+      paddingBottom: 20,
+      flex: 1,
+      borderWidth: 2,
+      borderColor: theme.p,
+      borderRadius: 6,
+      backgroundColor: theme.bg,
+    },
+
 
     signupContainerFuck: { // TODO: change this to a more descriptive name
       flex: 1,
@@ -332,12 +358,6 @@ export default function createLoginStyles(theme: any) {
       marginVertical: 0,
     },
 
-    hr: {
-      borderBottomWidth: 0,
-      borderTopWidth: 0,
-      borderBottomColor: theme.t,
-    },
-
     ledgerItemContainer: {
       borderBottomWidth: 1,
       borderBottomColor: theme.t,
@@ -381,6 +401,7 @@ export default function createLoginStyles(theme: any) {
     },
 
     modal: {
+      width: "100%",
       cursor: "auto",
     },
 
@@ -430,12 +451,6 @@ export default function createLoginStyles(theme: any) {
       width: "100%",
     },
 
-    ajj: {
-      alignItems: "center",
-      paddingVertical: 20,
-      paddingBottom: 100,
-    },
-
     theme2: {
       flexDirection: "row",
       flexWrap: "wrap",
@@ -457,15 +472,14 @@ export default function createLoginStyles(theme: any) {
       opacity: 1,
     },
 
-    shopItemContainer: {
-      borderBottomWidth: 1,
-      borderBottomColor: theme.t,
-      padding: 12,
-      width: "100%",
-      maxWidth: 450,
-      minWidth: 450,
-      alignSelf: "center",
-    },
+shopItemContainer: {
+  borderBottomWidth: 2,
+  borderBottomColor: theme.p,
+  borderStyle: "dashed",
+  paddingVertical: 10,
+  width: "100%",
+  alignSelf: "center",
+},
 
     shopItemTitle: {
       fontSize: 16,
@@ -483,6 +497,7 @@ export default function createLoginStyles(theme: any) {
       fontFamily: "ComicRelief_400Regular",
     },
     shopItemOfferedByText: {
+      color: theme.t,
       fontFamily: "ComicRelief_400Regular",
     },
 
@@ -586,6 +601,34 @@ export default function createLoginStyles(theme: any) {
       borderRadius: 50,
     },
 
+    thebigwrap: {
+      flex: 1,
+      width: "100%",
+      maxWidth: 500,
+      alignSelf: "center",
+      alignItems: "center",
+      justifyContent: "flex-start",
+      padding: 20,
+      gap: 20,
+    },
+
+    content: {
+        flexGrow: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        padding: 20,
+    },
+
+    content2: {
+        width: "100%",
+        maxWidth: 450,
+        padding: 20,
+        justifyContent: "center",
+              borderRadius: 6,
+      borderWidth: 2,
+      borderColor: theme.p,
+    },
+    
     error: {
       color: theme.neg,
     },
