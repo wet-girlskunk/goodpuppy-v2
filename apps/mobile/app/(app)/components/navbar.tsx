@@ -7,7 +7,7 @@ export default function Navbar() {
   const links = [
     { name: "home", href: "/home" },
     { name: "shop", href: "/shop-page" },
-    { name: "transactions", href: "/ledger-page" },
+    { name: "ledger", href: "/ledger-page" },
     { name: "settings", href: "/settings" },
   ] as const;
 
