@@ -55,7 +55,7 @@ router.post("/api/rewards/:rewardId/redeem", requireAuth, userLimiter, async (re
     if (balance < price) return res.status(422).json({ error: "insufficient_points" });
 
     const trans = await db.transaction(async (tx) => {
-        const [ledgerEntry] = await tx.insert(ledger).values({ groupId: reward.groupId, givenBy: membership.membershipId, givenTo: membership.membershipId, quant: (-price).toString(), type: "redemption", reason: `Redeemed ${reward.title}` }).returning();
+        const [ledgerEntry] = await tx.insert(ledger).values({ groupId: reward.groupId, givenBy: membership.membershipId, givenTo: membership.membershipId, quant: (-price).toString(), type: "redemption", reason: reward.title }).returning();
         const [redemption] = await tx.insert(redemptions).values({ groupId: reward.groupId, rewardId, redeemedBy: membership.membershipId }).returning();
         return { ledgerEntry, redemption };
     })
