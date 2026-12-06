@@ -51,7 +51,7 @@ export function LedgersProvider({ children }: { children: React.ReactNode }) {
                 "Content-Type": "application/json",
                 Authorization: `Bearer ${token}`
             },
-            body: JSON.stringify({ groupId: activeGroupId, givenTo, amount, reason })
+            body: JSON.stringify({ groupId: activeGroupId, givenTo, amount, reason, type:"given" })
         });
         if (!res.ok) {
             const err = await res.json();
