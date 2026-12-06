@@ -34,7 +34,10 @@ Then:
 pnpm --filter mobile start
 ```
 
-<!--
-ReactNative/Expo for cross-platform monorepo dev
-TS backend -> postgres/redis stack
-Schema from pocketbase available in packages/shared/src/schema.ts -->
+### Admin panel
+Make sure your VPN is running.
+
+Then from `/apps/admin-panel`:
+```
+pnpm run dev
+```
