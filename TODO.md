@@ -6,11 +6,12 @@ im surprised we dont have this already btw
 ## marcy things
 [] redo welcome to be... better
 
+[ ] add a way for an owner/pet to remove each other/delete group/whatever (people will break up) <-- requires setting letftAt on membership row and setting name to 'former member' otherwise breaks ledger (route complete - front end needs doing) (so this is frontend)
+
 (sorry theres not alot here i just dont know what you wanna do you can pick)
 
 
 ## riley things
-[-] add a way for an owner/pet to remove each other/delete group/whatever (people will break up) <-- requires setting letftAt on membership row and setting name to 'former member' otherwise breaks ledger (route complete - front end needs doing)
 
 [] add PATCH routes to respective providers
 
@@ -28,7 +29,7 @@ im surprised we dont have this already btw
 
 [] test edit + new rewards
 
-[] get feedback on loading screen (i like it tho) - marcy (it is literally an \<activindic\> rn -riley)
+[] get feedback on loading screen (i like it tho) - marcy (it is literally an \<activindic\> rn -riley) (so is that a yes it looks nice marcy - marcy) 
 
 [] UI/UX design passover (though we're getting there)
 
@@ -76,3 +77,5 @@ im surprised we dont have this already btw
 [x] Delete account modal/backend - leaves ledgers intact and changes applicable groupMemberships to have name=Former member so ledgers are still visible but not identifiable to the user
 
 [X] test redemption rewards (i think they work fine -r)
+
+[x] add a way for an owner/pet to remove each other/delete group/whatever (people will break up) <-- requires setting letftAt on membership row and setting name to 'former member' otherwise breaks ledger (route complete - front end needs doing)
