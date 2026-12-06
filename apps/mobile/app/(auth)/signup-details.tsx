@@ -147,13 +147,13 @@ export default function SignUpDetails() {
   }
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg }}>
+    <SafeAreaView style={styles.safe}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-
-        <ScrollView style={styles.signupContainer}>
-
+        <ScrollView contentContainerStyle={styles.content}>
+          <View style={styles.thebigwrap}>
+<View style={styles.content2} >
           <View>
-            <Text style={styles.h2}>
+            <Text style={styles.tits}>
               signup part two
             </Text>
           </View>
@@ -200,6 +200,8 @@ export default function SignUpDetails() {
               submit
             </Text>
           </Pressable>
+          </View>
+          </View>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

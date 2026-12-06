@@ -18,7 +18,7 @@ export default function LedgerPage() {
     <SafeAreaView style={styles.safe}>
       <ScrollView style={{ flex: 1, paddingBottom: 60, }} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false} >
         <View style={styles.content2} >
-          <Text style={styles.title}>Ledger</Text>
+          <Text style={styles.tits}>Ledger</Text>
 
           <View style={styles.ledgerContainer}>
             <Ledger />

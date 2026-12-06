@@ -211,10 +211,6 @@ export default function createLoginStyles(theme: any) {
       alignItems: "center",
       justifyContent: "center",
       marginBottom: 16,
-      borderWidth: 2,
-      borderColor: theme.p,
-      borderRadius: 6,
-      backgroundColor: theme.bg,
     },
 
     signupContainerAgain: {

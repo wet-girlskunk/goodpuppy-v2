@@ -43,12 +43,12 @@ export default function SignUp() {
   }
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg }}>
-      <View style={styles.signupContainer}>
-
+        <SafeAreaView style={styles.safe}>
+          <View style={styles.thebigwrap} >
+      <View style={styles.content2}>
         <View>
-          <Text style={styles.h2}>
-            signup
+          <Text style={styles.tits}>
+            create new account
           </Text>
         </View>
 
@@ -74,7 +74,6 @@ export default function SignUp() {
             })}
           </View>
         </View>
-
         <Pressable onPress={onContinuePress} disabled={!canContinue} style={({ pressed }) => [styles.continueButton, !canContinue && styles.disabledButton, pressed && canContinue && styles.buttonPressed,]}>
           <Text style={styles.CT}>
             continue
@@ -82,9 +81,10 @@ export default function SignUp() {
         </Pressable>
 
         <Text style={styles.footer}>
-          footer shit
+          everything can be changed later on in the settings
         </Text>
 
+      </View>
       </View>
     </SafeAreaView>
   );
