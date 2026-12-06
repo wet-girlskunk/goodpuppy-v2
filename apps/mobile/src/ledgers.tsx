@@ -12,7 +12,7 @@ type LedgersCtx = {
     refetch: (latest?: number) => Promise<void>;
     refetchTotals: () => Promise<void>;
     givePoints: (givenTo: string, amount: number, reason: string) => Promise<LedgerEntry>;
-    totals: LedgerTotal[]|null;
+    totals: LedgerTotal[] | null;
 }
 
 const Ctx = createContext<LedgersCtx | null>(null);
@@ -51,15 +51,15 @@ export function LedgersProvider({ children }: { children: React.ReactNode }) {
                 "Content-Type": "application/json",
                 Authorization: `Bearer ${token}`
             },
-            body: JSON.stringify({ groupId: activeGroupId, givenTo, amount, reason, type:"given" })
+            body: JSON.stringify({ groupId: activeGroupId, givenTo, amount, reason, type: "given" })
         });
         if (!res.ok) {
             const err = await res.json();
             throw new Error(err.error ?? "give_points_failed")
         }
         const data = await res.json();
-        setEntries((prev) => prev ? [data.entry, ...prev] : [data.entry]);
-        return data.entry;
+        setEntries((prev) => prev ? [data.ledgerEntry, ...prev] : [data.ledgerEntry]);
+        return data.ledgerEntry;
     }, [activeGroupId]);
 
     /*const getIndividualTotal = useCallback() =>{
@@ -84,7 +84,7 @@ export function LedgersProvider({ children }: { children: React.ReactNode }) {
     }, [status, activeGroupId]);
 
     /*const redeemReward = useCallback(async(rewardId: string)=>{*/
-    useEffect(() => { 
+    useEffect(() => {
         refetch();
         refetchTotals();
     }, [refetch, refetchTotals]);

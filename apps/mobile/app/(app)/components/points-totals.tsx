@@ -15,14 +15,15 @@ export default function PointsTotals() {
     return null; // or a loading placeholder — totals hasn't loaded yet
   }
   if (isPet) {
+    const petId = totals[0].membershipId;
     const mine = totals[0];
-    return <PointsTotal title="Your points" points={mine ? Number.parseInt(mine.total) : 0} />;
+    return <PointsTotal petId={petId} title="Your points" points={mine ? Number.parseInt(mine.total) : 0} />;
   }
   return (
     <View style={styles.totalsGrid}>
       {totals.map((pet) => (
         <View key={pet.membershipId} style={styles.totalsCardWrapper}>
-          <PointsTotal title={pet.name} points={Number.parseInt(pet.total)} />
+          <PointsTotal petId={pet.membershipId} title={pet.name} points={Number.parseInt(pet.total)} />
         </View>
       ))}
     </View>
