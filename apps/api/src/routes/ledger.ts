@@ -37,7 +37,7 @@ router.post("/api/ledger", requireAuth, userLimiter, async(req, res) =>{
         return res.status(400).json({error: "validation_error", fields});
     }
 
-    const [requesterMembership] = await db.select({ membershipId: groupMemberships.membershipId, role: groupMemberships.role }).from(groupMemberships).where(and(eq(groupMemberships.userId, req.userId!), eq(groupMemberships.groupId, parsed.data.groupId))).limit(1)
+    const [requesterMembership] = await db.select({ membershipId: groupMemberships.membershipId, role: groupMemberships.role, name: groupMemberships.name }).from(groupMemberships).where(and(eq(groupMemberships.userId, req.userId!), eq(groupMemberships.groupId, parsed.data.groupId))).limit(1)
     if (!requesterMembership) return res.status(403).json({ error: "not_a_member" });
     // givenBy and givenTo within ledger table are membership id so we need to convert user id within req.userid to a member id for the revelant parsed.groupId
 
@@ -46,6 +46,10 @@ router.post("/api/ledger", requireAuth, userLimiter, async(req, res) =>{
 
     if (requesterMembership.role === "pet") return res.status(403).json({error:"error_insufficient_priviliges"});
     // puppy cant give other puppies points
+
+    const [targetMembership] = await db.select({memebrshipId: groupMemberships.membershipId, name: groupMemberships.name, role: groupMemberships.role}).from(groupMemberships).where(and(eq(groupMemberships.membershipId, parsed.data.givenTo), eq(groupMemberships.groupId, parsed.data.groupId))).limit(1);
+    if (!targetMembership) return res.status(400).json({error:"target_not_found"});
+    if (targetMembership.role !== "pet") return res.status(422).json({error:"can_only_give_to_pet"});
 
     const [ledgerEntry] = await db
         .insert(ledger)
@@ -58,7 +62,7 @@ router.post("/api/ledger", requireAuth, userLimiter, async(req, res) =>{
             reason: parsed.data.reason,
         }).returning();
 
-    return res.status(200).json({ledgerEntry})
+    return res.status(200).json({...ledgerEntry, givenByName: requesterMembership.name, givenToName: targetMembership.name})
 })
 
 router.get("/api/ledger/totals", requireAuth, userLimiter, async (req, res) => {
