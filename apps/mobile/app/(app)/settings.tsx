@@ -372,8 +372,6 @@ export default function NoGroup() {
         </Pressable>
       </Modal>
 
-      {/* DELETE ACCOUNT MODAL */}
-
       <Modal
         visible={deleteModalOpen}
         transparent

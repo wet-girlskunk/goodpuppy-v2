@@ -47,7 +47,7 @@ export default function OwnerShop() {
   }
 
   return (
-    <View style={styles.container}>
+    <View style={styles.signupContainerFuck}>
       <Pressable onPress={() => setOpen(true)} style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]} accessibilityRole="button">
         <Text style={styles.buttonText}>new reward</Text>
       </Pressable>

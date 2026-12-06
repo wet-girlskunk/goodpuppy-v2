@@ -30,7 +30,7 @@ export function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
   return (
     <>
       <Pressable onPress={() => setOpen(true)} accessibilityRole="button" accessibilityLabel={`current group ${active?.groupName ?? ""}, tap to change`} style={[styles.button, { backgroundColor: theme.p5 }]}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 8}}>
           <Text style={styles.link}>{active?.groupName ?? "no group yet"}</Text>
           {active?.role === "owner" &&
             <Pressable style={styles.tinyButton} onPress={() => { setEditOpen(true); setEditName(active?.groupName); }}>
@@ -53,7 +53,7 @@ export function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
                     <Text style={styles.sheetText}>{m.groupName}</Text>
                     <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                       {m.role === "owner" && (
-                        <Text style={styles.inviteCode}>invite code: {m.inviteCode.toUpperCase()}</Text> // this *technically* exists but adding it to schema seems to break things
+                        <Text style={styles.inviteCode}>{m.inviteCode.toUpperCase()}</Text> // this *technically* exists but adding it to schema seems to break things
                       )}
                       {m.groupId === activeGroupId && <Text style={styles.sheetText}>✓</Text>}
                     </View>
