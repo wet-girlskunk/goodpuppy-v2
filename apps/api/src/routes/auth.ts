@@ -85,7 +85,7 @@ router.delete("/api/users/me", requireAuth, sensitiveLimiter, async(req, res)=>{
     res.status(204).send();
 });
 
-router.post("/api/account/password-reset/request", sensitiveLimiter, async (req,res)=>{
+router.post("/api/account/reset-password/request", sensitiveLimiter, async (req,res)=>{
     const parsed = RequestResetSchema.safeParse(req.body);
     if (!parsed.success) return res.status(400).json({error:"invalid_request"});
 
@@ -98,6 +98,8 @@ router.post("/api/account/password-reset/request", sensitiveLimiter, async (req,
         await db.insert(passwordResets).values({userId: user.id, tokenHash, expiresAt});
         await sendPasswordResetEmail(parsed.data.email, rawToken)
     }
+
+    res.status(204).send()
 })
 
 router.post("/api/account/reset-password/confirm", authLimiter, async(req,res)=>{
