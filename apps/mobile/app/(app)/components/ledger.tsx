@@ -1,19 +1,13 @@
 import {
   Text,
-  View,
   FlatList,
 } from "react-native";
 import { useTheme } from "../../../src/theme";
-import {
-  useQuery,
-  useQueryClient
-} from "@tanstack/react-query";
 
 import { LedgerItemProps } from './ledger-item';
 
 import LedgerItem from './ledger-item';
 
-import mockedJson from './mock-ledger-data.json'
 import { useLedgers } from "../../../src/ledgers";
 
 function renderLedgerItem({ item }: { item: LedgerItemProps }) {
