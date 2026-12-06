@@ -16,26 +16,37 @@ export default function Home() {
   const roleSubString = role && (role === "owner" ? "owner " : "pet ") || "";
 
   return (
-    <SafeAreaView style={styles.safe}>
-      <ScrollView style={styles.signupContainer} showsVerticalScrollIndicator={false}>
+    <SafeAreaView style={[styles.safe, { flex: 1 }]}>
+  <ScrollView
+    style={{ flex: 1 }}
+    contentContainerStyle={styles.ajj}
+    showsVerticalScrollIndicator={false} >
+    <View style={styles.thebigwrap} >
+      <View>
+        <Text style={styles.h2}>
+          Hi, {`${activeMembership?.displayName}`}!
+        </Text>
 
-        <View>
+        <Text style={[styles.h3, { textAlign: "center" }]}>
+          Welcome back to {`${activeGroup?.groupName}`}! Select, create or join a dynamic below!
+        </Text>
 
-          <Text style={styles.h2}>
-            Hi, {`${activeMembership?.displayName}`}!
-          </Text>
-          <Text style={styles.h3}>
-            Welcome back to {`${activeGroup?.groupName}`}! Select, create or join a dynamic below!
-          </Text>
-          <GroupSwitcher memberships={memberships ?? []} activeGroupId={activeGroupId} onSelect={saveActiveGroup} />
-        </View>
+        <GroupSwitcher
+          memberships={memberships ?? []}
+          activeGroupId={activeGroupId}
+          onSelect={saveActiveGroup}
+        />
+      </View>
 
-        {!!role && !!activeGroup ?
-          <Dashboard role={role} /> :
-          <Text style={styles.subh}>Select a dynamic with the selector above! :3</Text>
-        }
-
-      </ScrollView>
-    </SafeAreaView>
+      {!!role && !!activeGroup ? (
+        <Dashboard role={role} />
+      ) : (
+        <Text style={styles.subh}>
+          Select a dynamic with the selector above! :3
+        </Text>
+      )}
+    </View>
+  </ScrollView>
+</SafeAreaView>
   );
 }
