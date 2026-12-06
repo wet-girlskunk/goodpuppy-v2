@@ -30,20 +30,21 @@ export default function ShopItem({
 }: ShopItemProps) {
   const { styles } = useTheme();
 
-
   return (
     <View style={styles.shopItemContainer}>
-      <Text style={styles.shopItemTitle}>
-        {title}
-      </Text>
+      <View>
+        <Text style={styles.shopItemTitle}>
+          {title}
+        </Text>
 
-      <Text style={styles.shopItemDescription}>
-        {description}
-      </Text>
+        <Text style={styles.shopItemDescription}>
+          {description}
+        </Text>
 
-      <Text style={styles.shopItemPrice}>
-        {price} 
-      </Text>
+        <Text style={styles.shopItemPrice}>
+          {price}
+        </Text>
+      </View>
 
       <Text style={styles.shopItemOfferedByText}>
         Added by {offeredByName}

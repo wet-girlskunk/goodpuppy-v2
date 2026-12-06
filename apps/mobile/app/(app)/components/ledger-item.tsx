@@ -41,21 +41,25 @@ export default function LedgerItem({
 
   return (
     <View style={styles.ledgerItemContainer}>
-      <Text style={styles.ledgerItemTitle}>
-        {reason}
-      </Text>
+      <View>
+        <Text style={styles.ledgerItemTitle}>
+          {reason}
+        </Text>
 
-      <Text style={styles.ledgerItemDescription}>
-        {dateString}
-      </Text>
+        <Text style={Number.parseInt(quant, 10) >= 0 ? styles.goodPoints : styles.badPoints} >
+          {pointsText}
+        </Text>
+      </View>
 
-      <Text style={Number.parseInt(quant, 10) >= 0 ? styles.goodPoints : styles.badPoints} >
-        {pointsText}
-      </Text>
+      <View>
+        <Text style={styles.ledgerItemDescription}>
+          {dateString}
+        </Text>
 
-      <Text style={styles.ledgerItemGivenBy}>
-        {type == "given" ? "From" : "By"} {givenByName}
-      </Text>
+        <Text style={styles.ledgerItemGivenBy}>
+          {type == "given" ? "From" : "By"} {givenByName}
+        </Text>
+      </View>
     </View>
   );
 }

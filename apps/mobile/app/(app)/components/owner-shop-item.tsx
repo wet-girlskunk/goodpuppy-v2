@@ -25,7 +25,7 @@ export default function OwnerShopItem({
     return (
       <Pressable onPress={() => setOpen(true)} style={({ pressed }) => [styles.button, pressed && styles.buttonPressed,]} accessibilityRole="button">
         <Text style={styles.buttonText}>
-          edit reward
+          🖉
         </Text>
       </Pressable>
     );

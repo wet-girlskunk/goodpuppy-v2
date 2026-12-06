@@ -382,9 +382,15 @@ export default function createLoginStyles(theme: any) {
     },
 
     ledgerItemContainer: {
-      borderBottomWidth: 1,
-      borderBottomColor: theme.t,
-      padding: 12,
+      borderBottomWidth: 2,
+      borderBottomColor: theme.p,
+      borderStyle: "dashed",
+      paddingVertical: 10,
+      width: "100%",
+      alignSelf: "center",
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "flex-start",
     },
 
     ledgerItemTitle: {
@@ -502,6 +508,9 @@ export default function createLoginStyles(theme: any) {
       paddingVertical: 10,
       width: "100%",
       alignSelf: "center",
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "flex-start",
     },
 
     shopItemTitle: {
