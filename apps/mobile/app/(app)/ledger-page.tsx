@@ -1,3 +1,4 @@
+
 import {
   View,
   Text,
@@ -11,18 +12,28 @@ import { useTheme } from "../../src/theme";
 import Ledger from "./components/ledger";
 
 export default function LedgerPage() {
-  const { theme, styles } = useTheme();
-
+  const { styles } = useTheme();
 
   return (
     <SafeAreaView style={styles.safe}>
-      <ScrollView style={{ flex: 1, paddingBottom: 60, }} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false} >
-        <View style={styles.content2} >
-          <Text style={styles.tits}>Ledger</Text>
+      <ScrollView
+        style={{
+          flex: 1,
+          paddingTop: 20,
+          paddingBottom: 60,
+        }}
+        contentContainerStyle={{
+          flexGrow: 1,
+          alignItems: "center",
+        }}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.content2}>
+          <Text style={styles.tits}>
+            Ledger
+          </Text>
 
-          <View style={styles.ledgerContainer}>
-            <Ledger />
-          </View>
+          <Ledger />
         </View>
       </ScrollView>
     </SafeAreaView>

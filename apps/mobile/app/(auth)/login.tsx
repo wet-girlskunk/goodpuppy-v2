@@ -28,11 +28,11 @@ export default function Login() {
   }
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg }}>
-      <View style={styles.signupContainer}>
-        <View>
-          <Text style={styles.h2}>login</Text>
-
+    <SafeAreaView style={styles.safe}>
+          <View style={styles.thebigwrap} >
+      <View style={styles.content2}>
+          <Text style={styles.tits}>login</Text>
+           <View style={styles.section}></View>
           <TextInput style={styles.input} placeholder="email address" value={identity} onChangeText={setIdentity} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
           <View style={styles.loginc}>
             <TextInput style={[styles.input, styles.two]} placeholder="password" value={password} onChangeText={setPassword} secureTextEntry autoComplete="current-password" />
