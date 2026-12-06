@@ -50,19 +50,19 @@ export default function NoGroup() {
             </Text>
 
             <Text style={styles.label}>
-              change username
+              username
             </Text>
 
             <TextInput style={styles.input} placeholder="change name" placeholderTextColor={theme.t} value={name} onChangeText={setName} />
 
             <Text style={styles.label}>
-              change email
+              email
             </Text>
 
             <TextInput style={styles.input} placeholder="change email" placeholderTextColor={theme.t} value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" />
 
             <Text style={styles.label}>
-              change password
+              password
             </Text>
 
             <TextInput style={styles.input} placeholder="change password" placeholderTextColor={theme.t} value={password} onChangeText={setPassword} secureTextEntry />
