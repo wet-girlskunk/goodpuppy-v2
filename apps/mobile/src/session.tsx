@@ -1,6 +1,7 @@
 import { createContext, useContext, useMemo, useState, useEffect } from "react";
 import { Platform } from "react-native";
 import * as SecureStore from "expo-secure-store";
+import { SUPPORTED_TAB_BAR_MINIMIZE_BEHAVIORS } from "expo-router/build/native-tabs/types.js";
 
 type Status = "loading" | "signed_out" | "signed_in";
 
@@ -52,25 +53,31 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
 
   //if gp_token present go home
   useEffect(() => {
-    (async () => {
-      const token = await loadToken();
-      if (!token) { setStatus("signed_out"); return; }
+      let interval: ReturnType<typeof setInterval>;
 
-      //get up-to-date token, since we already have one
-      const res = await fetch(`${API_URL}/api/account/refresh`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (!res.ok) { //token not valid, do not progress do not pass go
-        await clearToken();
-        console.log("tokencleared");
-        setStatus("signed_out");
-        return;
+      async function attemptRefresh(){
+        const token = await loadToken();
+        if (!token) { setStatus("signed_out"); return; }
+
+        //get up-to-date token, since we already have one
+        const res = await fetch(`${API_URL}/api/account/refresh`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!res.ok) { //token not valid, do not progress do not pass go
+          await clearToken();
+          console.log("tokencleared");
+          setStatus("signed_out");
+          return;
+        }
+        const data = await res.json();
+        await saveToken(data.token);
+        setStatus("signed_in"); //pass go and collect £200 
       }
-      const data = await res.json();
-      await saveToken(data.token);
-      setStatus("signed_in"); //pass go and collect £200 
-    })();
+    
+      attemptRefresh();
+      interval = setInterval(attemptRefresh, 15*60*1000);
+      return () => clearInterval(interval);
   }, []);
 
   const value = useMemo<SessionCtx>(
