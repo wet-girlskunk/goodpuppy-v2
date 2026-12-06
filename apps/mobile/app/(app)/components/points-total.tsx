@@ -43,12 +43,14 @@ export default function PointsTotal({ petId, title, points }: { petId: string; t
 
   return (
     <>
-      <View style={styles.contain4}>
-        <Text style={styles.tits}>{title}</Text>
-        <Text style={styles.pointTotal}>{points} points</Text>
+      <View style={styles.pointsTotalContainer}>
+        <View>
+          <Text style={styles.tits}>{title}</Text>
+          <Text style={styles.pointTotal}>{points} points</Text>
+        </View>
         {isOwner &&
-          <Pressable onPress={() => setOpen(true)}>
-            <Text>±</Text>
+          <Pressable style={styles.pointsTotalModifyButton} onPress={() => setOpen(true)}>
+            <Text style={styles.pointsTotalModifyButtonText}>±</Text>
           </Pressable>
         }
       </View>
