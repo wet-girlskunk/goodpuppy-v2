@@ -22,11 +22,6 @@ import { useSession } from "../../src/session";
 
 export default function SignUpDetails() {
   const { theme, styles } = useTheme();
-  const bonusStyles = {
-    formInputErrorMessage: {
-      color: 'red',
-    }
-  }
 
   // TODO: instead validate form when:
   // - email has been touched and unfocused
@@ -167,21 +162,21 @@ export default function SignUpDetails() {
             <Text style={styles.label}>email</Text>
 
             <TextInput style={styles.input} placeholder="enter email" value={email} onChangeText={handleEmailChange} autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect={false} />
-            {(emailError != "") && <Text style={bonusStyles.formInputErrorMessage}>{emailError}</Text>}
+            {(emailError != "") && <Text style={styles.formInputErrorMessage}>{emailError}</Text>}
           </View>
 
           <View style={styles.section}>
             <Text style={styles.label}>password</Text>
 
             <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={password} onChangeText={handlePasswordChange} autoComplete="new-password" />
-            {(passwordError != "") && <Text style={bonusStyles.formInputErrorMessage}>{passwordError}</Text>}
+            {(passwordError != "") && <Text style={styles.formInputErrorMessage}>{passwordError}</Text>}
           </View>
 
           <View style={styles.section}>
             <Text style={styles.label}>confirm password</Text>
 
             <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={passwordConfirm} onChangeText={handlePasswordConfirmChange} autoComplete="new-password" />
-            {(passwordConfirmError != "") && <Text style={bonusStyles.formInputErrorMessage}>{passwordConfirmError}</Text>}
+            {(passwordConfirmError != "") && <Text style={styles.formInputErrorMessage}>{passwordConfirmError}</Text>}
           </View>
 
           <View style={styles.section}>
