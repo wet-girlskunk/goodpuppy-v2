@@ -4,7 +4,6 @@ import {
   TextInput,
   Pressable,
   View,
-  Alert,
   Switch,
   KeyboardAvoidingView,
   Platform,
@@ -141,51 +140,6 @@ export default function SignUpDetails() {
     validatePasswordConfirm(password, passwordConfirm);
 
     return (!!(isAdult && isEmailValid(email) && isPasswordValid(password) && isPasswordsMatch(password, passwordConfirm)));
-  }
-
-  async function postAccount() {
-    const requestOptions = {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: name,
-        role: role,
-        email: email,
-        password: password,
-        passwordConfirm: passwordConfirm,
-        avatar_key: "default", // TODO: this is placeholder value
-        lang: "en" // TODO: this is placeholder value twoo
-      })
-    };
-
-    try {
-      const url = new URL(`${window.location.protocol}//${window.location.hostname}:3000/api/account/signup`);
-      const response = await fetch(url, requestOptions)
-
-      if (!response.ok) {
-        Alert.alert("oops", `Something went wrong creating the account.\nResponse status: ${response.status}`);
-        return false;
-      }
-
-      const result = await response.json();
-
-      // Do something with the result here or just go on to the pairing page idk.
-      //  - COOKIES!! of course... the user has to get signed in with the signup response
-
-      router.push({
-        pathname: "/",
-        params: {
-          role
-        }
-      })
-    } catch (error) {
-      if (error instanceof Error) {
-        console.error(error.message);
-        Alert.alert("oops", `Something went wrong creating the account.\nError: ${error.message}`);
-      } else {
-        throw error;
-      }
-    }
   }
 
   function onSubmitPress() {
