@@ -356,6 +356,11 @@ export default function createLoginStyles(theme: any) {
       fontFamily: "ComicRelief_400Regular",
     },
 
+    ledgerItemGivenBy: {
+      color: theme.t,
+      fontFamily: "ComicRelief_400Regular",
+    },
+
     goodPoints: {
       color: theme.pos,
       fontFamily: "ComicRelief_400Regular",

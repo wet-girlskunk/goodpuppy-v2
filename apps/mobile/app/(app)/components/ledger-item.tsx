@@ -5,9 +5,12 @@ import {
 } from "react-native";
 
 import { useTheme } from "../../../src/theme";
+import { useGroups } from "../../../src/groups";
+import { Role } from "@goodpuppy/shared";
 
 export type LedgerItemProps = {
   id: string;
+  type: string;
   reason: string;
   quant: string;
   created: string;
@@ -17,22 +20,29 @@ export type LedgerItemProps = {
 
 export default function LedgerItem({
   quant,
+  type,
   reason,
   created,
   givenToName,
   givenByName,
 }: LedgerItemProps) {
   const { styles } = useTheme();
+  const { activeGroup } = useGroups();
 
   const dateString = new Date(created).toLocaleString("en", {
     day: "numeric",
     month: "short",
   });
 
+  const role: Role | null = activeGroup && activeGroup.role;
+  const pointsText = role && role == "pet" ? // Only show "given to X" if you are an owner and thus possibly have multiple pets
+    quant :
+    `${quant} to ${givenToName}`
+
   return (
     <View style={styles.ledgerItemContainer}>
       <Text style={styles.ledgerItemTitle}>
-        From {givenByName} for {reason}
+        {reason}
       </Text>
 
       <Text style={styles.ledgerItemDescription}>
@@ -40,7 +50,11 @@ export default function LedgerItem({
       </Text>
 
       <Text style={Number.parseInt(quant, 10) >= 0 ? styles.goodPoints : styles.badPoints} >
-        {quant} to {givenToName}
+        {pointsText}
+      </Text>
+
+      <Text style={styles.ledgerItemGivenBy}>
+        {type == "given" ? "From" : "By"} {givenByName}
       </Text>
     </View>
   );

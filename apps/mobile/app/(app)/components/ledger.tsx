@@ -11,7 +11,7 @@ import LedgerItem from './ledger-item';
 import { useLedgers } from "../../../src/ledgers";
 
 function renderLedgerItem({ item }: { item: LedgerItemProps }) {
-  return (<LedgerItem id={item.id} quant={item.quant} reason={item.reason} created={item.created} givenToName={item.givenToName} givenByName={item.givenByName} />)
+  return (<LedgerItem id={item.id} type={item.type} quant={item.quant} reason={item.reason} created={item.created} givenToName={item.givenToName} givenByName={item.givenByName} />)
 }
 
 export default function Ledger({ max = 0 }: { max?: number }) {
