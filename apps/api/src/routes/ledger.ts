@@ -62,7 +62,7 @@ router.post("/api/ledger", requireAuth, userLimiter, async(req, res) =>{
             reason: parsed.data.reason,
         }).returning();
 
-    return res.status(200).json({...ledgerEntry, givenByName: requesterMembership.name, givenToName: targetMembership.name})
+    return res.status(200).json({ledgerEntry:{...ledgerEntry, givenByName: requesterMembership.name, givenToName: targetMembership.name}});
 })
 
 router.get("/api/ledger/totals", requireAuth, userLimiter, async (req, res) => {

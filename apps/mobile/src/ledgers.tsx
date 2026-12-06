@@ -43,6 +43,19 @@ export function LedgersProvider({ children }: { children: React.ReactNode }) {
         } finally { setLoading(false); }
     }, [status, activeGroupId]);
 
+    const refetchTotals = useCallback(async () => {
+        console.log("refetchTotals called, activeGroupId:", activeGroupId)
+        if (status !== "signed_in" || !activeGroupId) {
+            setTotals(null);
+            return;
+        }
+        const token = await loadToken();
+        const res = await fetch(`${API_URL}/api/ledger/totals?group=${activeGroupId}`, { headers: { Authorization: `Bearer ${token}` } })
+        if (!res.ok) throw new Error("fetch_totals_failed");
+        const data = await res.json();
+        setTotals(data.totals);
+    }, [status, activeGroupId]);
+
     const givePoints = useCallback(async (givenTo: string, amount: number, reason: string) => { //fixed uses type="given" as all details except givenTo are inferred 4 redemptions
         const token = await loadToken();
         const res = await fetch(`${API_URL}/api/ledger`, {
@@ -59,8 +72,9 @@ export function LedgersProvider({ children }: { children: React.ReactNode }) {
         }
         const data = await res.json();
         setEntries((prev) => prev ? [data.ledgerEntry, ...prev] : [data.ledgerEntry]);
+        refetchTotals();
         return data.ledgerEntry;
-    }, [activeGroupId]);
+    }, [activeGroupId, refetchTotals]);
 
     /*const getIndividualTotal = useCallback() =>{
         const token = await loadToken();
@@ -70,18 +84,7 @@ export function LedgersProvider({ children }: { children: React.ReactNode }) {
         }
     }*/
 
-    const refetchTotals = useCallback(async () => {
-        console.log("refetchTotals called, activeGroupId:", activeGroupId)
-        if (status !== "signed_in" || !activeGroupId) {
-            setTotals(null);
-            return;
-        }
-        const token = await loadToken();
-        const res = await fetch(`${API_URL}/api/ledger/totals?group=${activeGroupId}`, { headers: { Authorization: `Bearer ${token}` } })
-        if (!res.ok) throw new Error("fetch_totals_failed");
-        const data = await res.json();
-        setTotals(data.totals);
-    }, [status, activeGroupId]);
+    
 
     /*const redeemReward = useCallback(async(rewardId: string)=>{*/
     useEffect(() => {
