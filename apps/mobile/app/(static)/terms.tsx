@@ -1,6 +1,7 @@
 import { ScrollView, Text, View } from "react-native";
 import { useTheme } from "../../src/theme"
 import { SafeAreaView } from "react-native-safe-area-context";
+import { Link } from "expo-router";
 
 export default function TermsOfService() {
   const { styles } = useTheme();
@@ -9,6 +10,10 @@ export default function TermsOfService() {
     <SafeAreaView style={styles.safe}>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.thebigwrap}>
+          <View>
+            <Link style={styles.link} href="/home" >{"<- Home"}</Link>
+          </View>
+
           <View>
             <Text style={styles.h2}>Terms of Service</Text>
             <Text style={styles.subh}>Last updated: November 30, 2026</Text>
