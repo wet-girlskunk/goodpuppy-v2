@@ -137,6 +137,33 @@ export default function createLoginStyles(theme: any) {
       backgroundColor: theme.p,
     },
 
+    pointsTotalContainer: {
+      width: "100%",
+      alignSelf: "center",
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "flex-start",
+      padding: 20,
+      marginBottom: 16,
+      borderWidth: 1.5,
+      borderColor: theme.p,
+      borderRadius: 6,
+      backgroundColor: theme.p
+    },
+
+    pointsTotalModifyButton: {
+      borderRadius: "50%",
+      width: "45px",
+      height: "45px",
+      backgroundColor: theme.bg,
+      justifyContent: "center",
+    },
+
+    pointsTotalModifyButtonText: {
+      fontSize: 20,
+      textAlign: "center",
+    },
+
     totalsGrid: {
       width: "100%",
       flexDirection: "row",
