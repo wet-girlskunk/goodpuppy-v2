@@ -68,3 +68,22 @@ export const ledger = pgTable("ledger", {
   created: timestamp("created", {withTimezone: true}).notNull().defaultNow(),
   updated: timestamp("updated", {withTimezone: true}).notNull().defaultNow(),
 });
+
+export const auditLog = pgTable("audit_log", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  user: text("user").notNull(),
+  action: text("action").notNull(),
+  reason: text("reason").notNull(),
+  actionTime: timestamp("actiontime", {withTimezone:true}).notNull().defaultNow(),
+  target: text("targer").notNull(),
+
+})
+
+export const passwordResets = pgTable("password_resets", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: uuid("userId").notNull(),
+  tokenHash: text("tokenHash").notNull(),
+  expiresAt: timestamp("expiresAt", {withTimezone:true}).notNull(),
+  used: boolean("used").notNull().default(false),
+  created: timestamp("created",{withTimezone:true}).notNull().defaultNow()
+})
