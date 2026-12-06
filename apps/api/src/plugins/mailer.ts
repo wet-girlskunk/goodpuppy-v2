@@ -31,3 +31,11 @@ export async function sendMail({to, subject, text, html}: MailOptions) {
         html,
     })
 }
+
+export async function sendPasswordResetEmail(email: string, token: string) {
+    await sendMail({
+        to: email,
+        subject: "goodpuppy password reset",
+        text: `hi!\nyou requested to reset your password\nbelow is a link valid for 30 minutes, please click or paste into your browser to reset your password.\n https://goodpuppy.app/reset-password?token=${token}`
+    })
+}
