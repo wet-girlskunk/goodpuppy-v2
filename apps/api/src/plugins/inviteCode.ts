@@ -1,6 +1,6 @@
 import {db} from "../db/client";
 import {eq} from "drizzle-orm";
-import {groups, groupMemberships} from "../db/schema";
+import {groups, groupMemberships} from "@goodpuppy/shared/src/db/schema";
 
 async function checkUnique(code: string) {
     const [existing] = await db

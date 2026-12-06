@@ -1,5 +1,5 @@
 import { db } from "../db/client";
-import { groupMemberships } from "../db/schema";
+import { groupMemberships } from "@goodpuppy/shared/src/db/schema";
 import { eq, and, isNull } from "drizzle-orm";
 
 export async function getMembership(groupId: string, userId: string) {

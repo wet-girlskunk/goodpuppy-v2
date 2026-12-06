@@ -2,7 +2,7 @@ import {Router} from "express";
 import {eq, and, asc, desc, sql} from "drizzle-orm";
 import {alias} from "drizzle-orm/pg-core";
 import {db} from "../db/client";
-import {ledger, groupMemberships} from "../db/schema";
+import {ledger, groupMemberships} from "@goodpuppy/shared/src/db/schema";
 import {requireAuth} from "../middleware/auth";
 import {GivePointsSchema, LedgerEntrySchema} from "@goodpuppy/shared";
 import {getMembership} from "../plugins/getMembership"

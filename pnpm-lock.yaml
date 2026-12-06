@@ -159,6 +159,9 @@ importers:
 
   packages/shared:
     dependencies:
+      drizzle-orm:
+        specifier: ^0.36.4
+        version: 0.36.4(@types/react@19.3.3)(postgres@3.4.9)(react@19.3.0)
       zod:
         specifier: ^3.23.0
         version: 3.25.76

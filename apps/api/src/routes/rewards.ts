@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { eq, and, asc, desc, sql } from "drizzle-orm";
 import { db } from "../db/client";
-import { rewards, redemptions, groupMemberships, ledger } from "../db/schema";
+import { rewards, redemptions, groupMemberships, ledger } from "@goodpuppy/shared/src/db/schema";
 import { requireAuth } from "../middleware/auth";
 import { getMembership } from "../plugins/getMembership";
 import { CreateRewardSchema, GivePointsSchema, LedgerEntrySchema, UpdateRewardSchema } from "@goodpuppy/shared";

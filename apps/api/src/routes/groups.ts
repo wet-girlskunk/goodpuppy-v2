@@ -1,7 +1,7 @@
 import {Router} from "express";
 import {eq, and, asc, desc, sql, isNull} from "drizzle-orm";
 import {db} from "../db/client";
-import {groups, groupMemberships} from "../db/schema";
+import {groups, groupMemberships} from "@goodpuppy/shared/src/db/schema";
 import {requireAuth} from "../middleware/auth";
 import {CreateGroupSchema, GroupSchema, JoinGroupSchema, UpdateGroupSchema} from "@goodpuppy/shared";
 import {randomUUID} from "node:crypto";

@@ -3,10 +3,10 @@ import bcrypt from "bcryptjs";
 import {randomUUID} from "node:crypto";
 import {eq} from "drizzle-orm";
 import {db}from "../db/client";
-import {users} from "../db/schema";
+import {users} from "@goodpuppy/shared/src/db/schema";
 import {LoginSchema, RegisterSchema, DeleteAccountSchema} from "@goodpuppy/shared";
 import {sign, requireAuth} from "../middleware/auth";
-import { groupMemberships } from "../db/schema";
+import { groupMemberships } from "@goodpuppy/shared/src/db/schema";
 import { authLimiter, userLimiter, sensitiveLimiter } from "../middleware/rateLimit";
 
 const router = Router();
