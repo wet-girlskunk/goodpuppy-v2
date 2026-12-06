@@ -13,6 +13,7 @@ type SessionCtx = {
   signOut: () => void;
   deleteAccount: (password:string) =>Promise<void>;
   requestPasswordReset: (email:string) => Promise<void>;
+  confirmPasswordReset: (token:string, password:string) => Promise<void>;
 };
 
 const TOKEN_KEY = "gp_token";
@@ -143,6 +144,17 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
         if (!res.ok) {
           const error = await res.json();
           throw new Error(error.error ?? "request_password_reset_failed")
+        }
+      },
+      confirmPasswordReset: async(token, password) => {
+        const res = await fetch(`${API_URL}/api/account/reset-password/confirm`, {
+          method: "POST",
+          headers: {"Content-Type":"application/json"},
+          body:JSON.stringify({token: token, password: password})
+        });
+        if (!res.ok) {
+          const error = await res.json();
+          throw new Error(error.error ?? "password_reset_failed")
         }
       }
 
