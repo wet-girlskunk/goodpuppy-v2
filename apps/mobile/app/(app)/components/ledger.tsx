@@ -27,11 +27,11 @@ export default function Ledger({ max = 0 }: { max?: number }) {
       entries?.slice(0, max) : // Show only a max number of entries if specified
       entries;
 
-  return (
+  return entries !== null && entries?.length > 0 ? (
     <FlatList
       data={entriesToShow ?? []}
       renderItem={renderLedgerItem}
       keyExtractor={item => item.id}
     />
-  )
+  ) : <Text style={styles.subh}>No ledger items yet!</Text>
 }
