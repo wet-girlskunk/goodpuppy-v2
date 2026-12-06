@@ -176,3 +176,13 @@ export type RewardSummary = z.infer<typeof RewardSummarySchema>;
 export const DeleteAccountSchema = z.object({
   password :z.string(),
 })
+
+export const RequestResetSchema = z.object({
+  email: z.string().email()
+})
+
+export const ConfirmResetSchema = z.object({
+  token: z.string().min(1),
+  password: z.string().min(8),
+  passwordConfirm: z.string().min(8),
+})
