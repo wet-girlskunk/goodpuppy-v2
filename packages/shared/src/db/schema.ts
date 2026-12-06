@@ -1,4 +1,5 @@
 //db schema setup, exact copy of pgsql schema in drizzle
+import { time } from "drizzle-orm/mysql-core";
 import { pgTable, text, boolean, numeric, integer, uuid, timestamp } from "drizzle-orm/pg-core";
 
 export const users = pgTable("users", {
@@ -15,6 +16,7 @@ export const users = pgTable("users", {
   lang: text("lang").notNull().default(""),
   avatarKey: text("avatar_key").notNull().default(""),
   tokenVersion: integer("tokenVersion").notNull().default(0),
+  disabledAt: timestamp("disabledAt"),
 });
 
 export const groups = pgTable("groups", {
