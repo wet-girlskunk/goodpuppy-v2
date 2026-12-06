@@ -19,7 +19,8 @@ type GroupsCtx = {
     activeGroup: GroupMembershipSummary | null;
     joinGroup: (inviteCode: string, displayName: string, role: Role, petLabel: PetLabel) => Promise<Group>;
     activeMembership: GroupMembershipSummary|null;
-    updateGroup: (roupId: string, name: string) => Promise<Group>;
+    updateGroup: (groupId: string, name: string) => Promise<Group>;
+    deleteGroup: (groupId: string) => Promise<void>;
 }
 
 const Ctx = createContext<GroupsCtx | null>(null);
@@ -184,10 +185,23 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
         return data.groupRecord;
     }, []);
 
+    const deleteGroup = useCallback(async (groupId: string) => {
+        const token = await loadToken();
+        const res = await fetch(`${API_URL}/api/groups/${groupId}`,{
+            method: "DELETE",
+            headers:{Authorization: `Bearer ${token}`}
+        });
+        if (!res.ok) {
+            const err = await res.json();
+            throw new Error(err.error ?? "delete_group_failed");
+        }
+        setMemberships((prev) => prev ? prev.filter((r) => r.groupId !== groupId) : prev);
+    },[setMemberships]);
+
     const activeGroup = memberships?.find((m) => m.groupId == activeGroupId) || null;
 
     return (
-        <Ctx.Provider value={{ memberships, loading, refetch, createGroup, activeGroupId, saveActiveGroup, activeGroup, joinGroup, activeMembership, updateGroup }}>{children}</Ctx.Provider>
+        <Ctx.Provider value={{ memberships, loading, refetch, createGroup, activeGroupId, saveActiveGroup, activeGroup, joinGroup, activeMembership, updateGroup, deleteGroup }}>{children}</Ctx.Provider>
     )
 }
 
