@@ -1,7 +1,7 @@
 import {Router} from "express";
 import {eq, and, asc, desc, sql, isNull} from "drizzle-orm";
 import {db} from "../db/client";
-import {groups, groupMemberships} from "@goodpuppy/shared/src/db/schema";
+import {groups, groupMemberships, ledger, rewards} from "@goodpuppy/shared/src/db/schema";
 import {requireAuth} from "../middleware/auth";
 import {CreateGroupSchema, GroupSchema, JoinGroupSchema, UpdateGroupSchema} from "@goodpuppy/shared";
 import {randomUUID} from "node:crypto";
@@ -99,6 +99,24 @@ router.post("/api/groups/:groupId/leave", requireAuth, sensitiveLimiter, async(r
 
     await db.update(groupMemberships).set({leftAt: new Date()}).where(eq(groupMemberships.membershipId, membership.membershipId));
     res.status(204).send();
-})
+});
+
+router.delete("/api/groups/:groupId", requireAuth, sensitiveLimiter, async(req,res)=>{
+    const {groupId} = req.params;
+    const [existingGroup] = await db.select({groupId: groups.groupId}).from(groups).where(eq(groups.groupId, groupId)).limit(1);
+    if (!existingGroup) return res.status(404).json({error:"group_not_found"});
+
+    const membership = await getMembership(groupId, req.userId!);
+    if (!membership) return res.status(403).json({error:"not_a_member"});
+    if (membership.role === "pet") return res.status(403).json({error:"insufficient_privileges"});
+
+    await db.transaction(async(tx)=>{
+        await tx.delete(ledger).where(eq(ledger.groupId, groupId));
+        await tx.delete(rewards).where(eq(rewards.groupId, groupId));
+        await tx.delete(groupMemberships).where(eq(groupMemberships.groupId, groupId));
+        await tx.delete(groups).where(eq(groups.groupId, groupId));
+    })
+    return res.status(204).send();
+});
 
 export default router
