@@ -2,8 +2,9 @@
 import {
   View,
   Text,
+  Pressable
 } from "react-native";
-
+import { useState } from "react";
 import { useTheme } from "../../../src/theme";
 import { useGroups } from "../../../src/groups";
 import { Role } from "@goodpuppy/shared";
@@ -29,10 +30,16 @@ export default function LedgerItem({
   const { styles } = useTheme();
   const { activeGroup } = useGroups();
 
+  const [showFull, setShowFull] = useState(false);
+
   const dateString = new Date(created).toLocaleString("en", {
     day: "numeric",
     month: "short",
   });
+  const createdAt = new Date(created).toLocaleString("en", {
+    hour:"numeric",
+    minute:"numeric"
+  })
 
   const role: Role | null = activeGroup && activeGroup.role;
   const pointsText = role && role == "pet" ? // Only show "given to X" if you are an owner and thus possibly have multiple pets
@@ -52,10 +59,12 @@ export default function LedgerItem({
       </View>
 
       <View>
+        <Pressable onHoverIn={()=>setShowFull(true)} onHoverOut={()=>setShowFull(false)} onPress={()=>(setShowFull((v)=>!v))}>
         <Text style={styles.ledgerItemDescription}>
           {dateString}
+          {showFull&&` ${createdAt}`}
         </Text>
-
+        </Pressable>
         <Text style={styles.ledgerItemGivenBy}>
           {type == "given" ? "From" : "By"} {givenByName}
         </Text>
