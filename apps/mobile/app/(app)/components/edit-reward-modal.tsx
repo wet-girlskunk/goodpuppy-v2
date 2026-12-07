@@ -51,12 +51,6 @@ export default function EditRewardModal({ rewardId, title, description, price, o
           delete reward
         </Text>
       </Pressable>
-
-      <Pressable style={styles.sheetLastRow} onPress={closeModal} >
-        <Text style={styles.sheetText}>
-          cancel
-        </Text>
-      </Pressable>
     </PuppyModal>
   );
 };

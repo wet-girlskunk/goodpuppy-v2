@@ -71,9 +71,6 @@ export default function OwnerShop() {
         <Pressable style={styles.sheetRow} onPress={onCreatePress}>
           <Text style={styles.sheetText}>create reward</Text>
         </Pressable>
-        <Pressable style={styles.sheetLastRow} onPress={() => setOpen(false)}>
-          <Text style={styles.sheetText}>cancel</Text>
-        </Pressable>
       </PuppyModal>
     </View>
   );
