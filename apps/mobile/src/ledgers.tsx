@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useCallback, useEffect } from "react";
 import { useSession } from "./session";
-import { LedgerEntry, LedgerType, LedgerTotal } from "@goodpuppy/shared";
+import { LedgerEntry, LedgerType, LedgerTotal, ledger } from "@goodpuppy/shared";
 import { loadToken } from "./session";
 import { useGroups } from "./groups";
 //172.27.17.147
@@ -24,6 +24,8 @@ export function LedgersProvider({ children }: { children: React.ReactNode }) {
     const [loading, setLoading] = useState(false);
     const [totals, setTotals] = useState<LedgerTotal[] | null>(null);
 
+    const POLL_INTERVAL = __DEV__ ? 15 * 1000 : 60 * 1000;
+
     const refetch = useCallback(async (latest?: number) => {
         if (status !== "signed_in" || !activeGroupId) {
             setEntries(null);
@@ -44,7 +46,6 @@ export function LedgersProvider({ children }: { children: React.ReactNode }) {
     }, [status, activeGroupId]);
 
     const refetchTotals = useCallback(async () => {
-        console.log("refetchTotals called, activeGroupId:", activeGroupId)
         if (status !== "signed_in" || !activeGroupId) {
             setTotals(null);
             return;
@@ -88,8 +89,18 @@ export function LedgersProvider({ children }: { children: React.ReactNode }) {
 
     /*const redeemReward = useCallback(async(rewardId: string)=>{*/
     useEffect(() => {
+        let totalsInterval: ReturnType<typeof setInterval>;
+        let ledgerInterval: ReturnType<typeof setInterval>;
         refetch();
         refetchTotals();
+        totalsInterval = setInterval(refetchTotals, POLL_INTERVAL);
+        ledgerInterval = setInterval(refetch, POLL_INTERVAL);
+
+        return () => {
+            clearInterval(totalsInterval);
+            clearInterval(ledgerInterval);
+            //must clear on each return, otherwise activeGroupId ends up unset and clears whole page
+        }
     }, [refetch, refetchTotals]);
 
     return (<Ctx.Provider value={{ entries, refetch, givePoints, loading, refetchTotals, totals }}>{children}</Ctx.Provider>)
