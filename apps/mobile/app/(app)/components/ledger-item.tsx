@@ -31,6 +31,7 @@ export default function LedgerItem({
   const { activeGroup } = useGroups();
 
   const [showFull, setShowFull] = useState(false);
+  const [latchShowFull, setLatchShowFull] = useState(false);
 
   const dateString = new Date(created).toLocaleString("en", {
     day: "numeric",
@@ -59,10 +60,10 @@ export default function LedgerItem({
       </View>
 
       <View>
-        <Pressable onHoverIn={()=>setShowFull(true)} onHoverOut={()=>setShowFull(false)} onPress={()=>(setShowFull((v)=>!v))}>
+        <Pressable onHoverIn={()=>setShowFull(true)} onHoverOut={()=>setShowFull(false)} onPress={()=>(setLatchShowFull((v)=>!v))}>
         <Text style={styles.ledgerItemDescription}>
           {dateString}
-          {showFull&&` ${createdAt}`}
+          {(showFull||latchShowFull)&&` ${createdAt}`}
         </Text>
         </Pressable>
         <Text style={styles.ledgerItemGivenBy}>
