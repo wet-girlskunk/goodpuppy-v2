@@ -9,9 +9,10 @@ import { useTheme } from "../../../src/theme";
 import PointsTotals from "./points-totals";
 import DashboardSection from "./dashboard-section";
 import Ledger from "./ledger";
+import DashboardShop from "./dashboard-shop";
 
 export default function Dashboard({ role }: { role: Role }) {
-    const { styles } = useTheme();
+  const { styles } = useTheme();
   return (
     <View style={{ width: "100%", alignItems: "center", paddingVertical: 20, paddingBottom: 100, }} >
 
@@ -22,7 +23,7 @@ export default function Dashboard({ role }: { role: Role }) {
       </DashboardSection>
 
       <DashboardSection title={"Shop"} >
-        <Text style={styles.tits2}>There will be a beautiful shop here at some point.</Text>
+        <DashboardShop />
       </DashboardSection>
 
       <DashboardSection title={"Your partners"} >

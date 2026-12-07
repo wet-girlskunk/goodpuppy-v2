@@ -523,7 +523,6 @@ export default function createLoginStyles(theme: any) {
       justifyContent: "space-between",
       alignItems: "flex-start",
     },
-
     shopItemTitle: {
       fontSize: 16,
       fontWeight: "bold",
@@ -542,6 +541,22 @@ export default function createLoginStyles(theme: any) {
     shopItemOfferedByText: {
       color: theme.t,
       fontFamily: "ComicRelief_400Regular",
+    },
+
+    dashboardShopItemContainer: {
+      // width: "100%",
+      // alignSelf: "flex-start",
+      flexDirection: "row",
+      justifyContent: "space-between",
+      flexWrap: "wrap",
+      rowGap: "2px",
+    },
+
+    dashboardShopItem: {
+      width: "33%",
+      borderWidth: 2,
+      borderColor: theme.p,
+      borderRadius: 6,
     },
 
     pointTotal: {
