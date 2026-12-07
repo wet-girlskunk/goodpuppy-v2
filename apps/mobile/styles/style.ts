@@ -186,6 +186,16 @@ export default function createLoginStyles(theme: any) {
 
     },
 
+    tits2: {
+      fontFamily: "ComicRelief_400Regular",
+      fontSize: 14,
+      fontWeight: "bold",
+      color: theme.t,
+      textAlign: 'center',
+      paddingVertical: 40,
+
+    },
+
     logo: {
       width: 200,
       height: 200,
@@ -198,19 +208,20 @@ export default function createLoginStyles(theme: any) {
       textAlign: "center",
       lineHeight: 24,
       fontFamily: "ComicRelief_400Regular",
+      color: theme.t,
     },
 
     signupContainer: {
       width: "100%",
       maxWidth: 450,
       paddingHorizontal: 24,
-      paddingTop: 30,
       paddingBottom: 20,
       flex: 1,
       minHeight: 100,
       alignItems: "center",
       justifyContent: "center",
       marginBottom: 16,
+       alignSelf: "center",
     },
 
     signupContainerAgain: {
@@ -640,6 +651,15 @@ export default function createLoginStyles(theme: any) {
       alignSelf: "center",
       alignItems: "center",
       justifyContent: "flex-start",
+      padding: 20,
+      gap: 20,
+    },
+
+
+    thebigwrap2: {
+      flex: 1,
+      width: "100%",
+      maxWidth: 500,
       padding: 20,
       gap: 20,
     },

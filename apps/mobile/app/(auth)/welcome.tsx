@@ -21,8 +21,16 @@ export default function Welcome() {
     router.navigate("/login");
   }
 
+  function tos() {
+    router.navigate("/tos");
+  }
+
+  function pp() {
+    router.navigate("/privacy-policy");
+  }
+
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg }}>
+    <SafeAreaView style={styles.safe}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <View style={styles.container}>
           <View style={styles.contain}>
@@ -38,6 +46,19 @@ export default function Welcome() {
               </Text>
             </Pressable>
 
+
+            <View style={{ flex: 1, flexDirection:"row", columnGap: 20, }}>
+            <Pressable onPress={tos} accessibilityRole="button">
+              <Text style={styles.link}>
+                terms of service
+              </Text>
+              </Pressable>
+               <Pressable onPress={pp} accessibilityRole="button">
+              <Text style={styles.link}>
+                privacy policy
+              </Text>
+              </Pressable>
+            </View>
           </View>
         </View>
       </KeyboardAvoidingView>

@@ -23,10 +23,10 @@ export default function NoGroup() {
   }
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView>
       <View style={styles.signupContainer}>
-        <View>
-          <Text style={styles.h2}>create group</Text>
+        <View style={styles.thebigwrap2}>
+          <Text style={styles.tits}>create group</Text>
 
 
           <View style={styles.section}>

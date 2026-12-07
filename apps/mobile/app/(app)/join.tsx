@@ -26,10 +26,10 @@ export default function NoGroup() {
   }
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView>
       <View style={styles.signupContainer}>
-        <View>
-          <Text style={styles.h2}>join group</Text>
+        <View style={styles.thebigwrap2}>
+          <Text style={styles.tits}>join group</Text>
 
           <View style={styles.section}>
             <Text style={styles.label}>enter code</Text>

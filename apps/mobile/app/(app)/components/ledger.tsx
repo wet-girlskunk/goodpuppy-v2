@@ -33,5 +33,5 @@ export default function Ledger({ max = 0 }: { max?: number }) {
       renderItem={renderLedgerItem}
       keyExtractor={item => item.id}
     />
-  ) : <Text style={styles.subh}>No ledger items yet!</Text>
+  ) : <Text style={styles.tits2}>No ledger items yet!</Text>
 }
