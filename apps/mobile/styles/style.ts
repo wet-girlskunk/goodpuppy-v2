@@ -699,6 +699,7 @@ export default function createLoginStyles(theme: any) {
 
     error: {
       color: theme.neg,
+      fontFamily: "ComicRelief_400Regular",
     },
 
     smallTextSection: {
