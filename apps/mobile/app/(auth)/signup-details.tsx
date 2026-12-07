@@ -151,56 +151,56 @@ export default function SignUpDetails() {
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <ScrollView contentContainerStyle={styles.content}>
           <View style={styles.thebigwrap}>
-<View style={styles.content2} >
-          <View>
-            <Text style={styles.tits}>
-              signup part two
-            </Text>
-          </View>
+            <View style={styles.content2} >
+              <View>
+                <Text style={styles.tits}>
+                  signup part two
+                </Text>
+              </View>
 
-          <View style={styles.section}>
-            <Text style={styles.label}>email</Text>
+              <View style={styles.section}>
+                <Text style={styles.label}>email</Text>
 
-            <TextInput style={styles.input} placeholder="enter email" value={email} onChangeText={handleEmailChange} autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect={false} />
-            {(emailError != "") && <Text style={styles.error}>{emailError}</Text>}
-          </View>
+                <TextInput style={styles.input} placeholder="enter email" value={email} onChangeText={handleEmailChange} autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect={false} />
+                {(emailError != "") && <Text style={styles.error}>{emailError}</Text>}
+              </View>
 
-          <View style={styles.section}>
-            <Text style={styles.label}>password</Text>
+              <View style={styles.section}>
+                <Text style={styles.label}>password</Text>
 
-            <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={password} onChangeText={handlePasswordChange} autoComplete="new-password" />
-            {(passwordError != "") && <Text style={styles.error}>{passwordError}</Text>}
-          </View>
+                <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={password} onChangeText={handlePasswordChange} autoComplete="new-password" />
+                {(passwordError != "") && <Text style={styles.error}>{passwordError}</Text>}
+              </View>
 
-          <View style={styles.section}>
-            <Text style={styles.label}>confirm password</Text>
+              <View style={styles.section}>
+                <Text style={styles.label}>confirm password</Text>
 
-            <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={passwordConfirm} onChangeText={handlePasswordConfirmChange} autoComplete="new-password" />
-            {(passwordConfirmError != "") && <Text style={styles.error}>{passwordConfirmError}</Text>}
-          </View>
+                <TextInput style={styles.input} placeholder="********" secureTextEntry={true} value={passwordConfirm} onChangeText={handlePasswordConfirmChange} autoComplete="new-password" />
+                {(passwordConfirmError != "") && <Text style={styles.error}>{passwordConfirmError}</Text>}
+              </View>
 
-          <View style={styles.section}>
-            <Switch value={isAdult} onValueChange={setIsAdult} />
+              <View style={{ ...styles.section, flexDirection: "row", alignItems: "center" }}>
+                <Switch value={isAdult} onValueChange={setIsAdult} />
 
-            <Text style={styles.label}>
-              I am 18 years or older.
-            </Text>
-          </View>
+                <Text style={{ ...styles.label, marginTop: 10, marginLeft: 10, fontSize: 14, fontWeight: "bold", textDecorationLine: "underline" }}>
+                  I am 18 years or older.
+                </Text>
+              </View>
 
-          <View style={styles.section}>
-            <Text style={styles.label}>By clicking submit, I accept the <Link href="/terms" style={styles.link}>terms</Link> and <Link href="/privacy" style={styles.link}>privacy policy</Link>.</Text>
-          </View>
+              <View style={styles.section}>
+                <Text style={styles.label}>By clicking submit, I accept the <Link href="/terms" style={styles.link}>terms</Link> and <Link href="/privacy" style={styles.link}>privacy policy</Link>.</Text>
+              </View>
 
-          <Pressable onPress={onSubmitPress} disabled={!canTryContinue}
-            style={[
-              styles.continueButton,
-              !canTryContinue && styles.disabledButton,
-            ]}>
-            <Text style={styles.CT}>
-              submit
-            </Text>
-          </Pressable>
-          </View>
+              <Pressable onPress={onSubmitPress} disabled={!canTryContinue}
+                style={[
+                  styles.continueButton,
+                  !canTryContinue && styles.disabledButton,
+                ]}>
+                <Text style={styles.CT}>
+                  submit
+                </Text>
+              </Pressable>
+            </View>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
