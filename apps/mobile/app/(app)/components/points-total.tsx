@@ -1,9 +1,11 @@
-import { View, Text, Pressable, Modal, TextInput } from "react-native";
+import { View, Text, Pressable, TextInput } from "react-native";
 
 import { useTheme } from "../../../src/theme";
 import { useGroups } from "../../../src/groups";
 import { useState } from "react";
 import { useLedgers } from "../../../src/ledgers";
+
+import PuppyModal from "./puppy-modal";
 
 export default function PointsTotal({ petId, title, points }: { petId: string; title: string; points: number; }) {
   const { styles } = useTheme();
@@ -57,19 +59,14 @@ export default function PointsTotal({ petId, title, points }: { petId: string; t
 
       {
         isOwner &&
-        <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
-          <Pressable style={styles.modalBackdrop} onPress={() => setOpen(false)}>
-            <Pressable style={{ ...styles.sheet, ...styles.modal }}>
-              <Text style={styles.sheetText}>Give yer pet points :3</Text>
-              <TextInput style={styles.input2} placeholder="why" value={pointsReason} onChangeText={setPointsReason} />
-              <TextInput style={styles.input2} placeholder="amount" keyboardType="numeric" value={amount} onChangeText={setAmount} />
-              {error && <Text style={styles.subh}>{error}</Text>}
-              <Pressable style={styles.sheetRow} onPress={onCreatePress}>
-                <Text style={styles.sheetText}>Give points :3</Text>
-              </Pressable>
-            </Pressable>
+        <PuppyModal open={open} closeModal={() => setOpen(false)} title={"Give yer pet points :3"}>
+          <TextInput style={styles.input2} placeholder="why" value={pointsReason} onChangeText={setPointsReason} />
+          <TextInput style={styles.input2} placeholder="amount" keyboardType="numeric" value={amount} onChangeText={setAmount} />
+          {error && <Text style={styles.subh}>{error}</Text>}
+          <Pressable style={styles.sheetRow} onPress={onCreatePress}>
+            <Text style={styles.sheetText}>Give points :3</Text>
           </Pressable>
-        </Modal>
+        </PuppyModal>
       }
     </>
   );

@@ -1,9 +1,11 @@
-import { Pressable, ScrollView, Text, View, Modal, TextInput } from "react-native";
+import { Pressable, Text, View, TextInput } from "react-native";
 import { useState } from "react";
-import { ShopItemPropsWithoutButton } from './shop-item';
-import OwnerShopItem from "./owner-shop-item";
 import { useTheme } from "../../../src/theme";
 import { useRewards } from "../../../src/rewards";
+
+import { ShopItemPropsWithoutButton } from './shop-item';
+import OwnerShopItem from "./owner-shop-item";
+import PuppyModal from "./puppy-modal";
 
 const API_URL = "http://172.27.17.147:3000" // eventually pull from a file
 
@@ -61,23 +63,18 @@ export default function OwnerShop() {
         )}
       </View>
 
-      <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
-        <Pressable style={styles.modalBackdrop} onPress={() => setOpen(false)}>
-          <Pressable style={{ ...styles.sheet, ...styles.modal }} >
-            <Text style={styles.sheetText}>create reward</Text>
-            <TextInput style={styles.input2} placeholder="reward name" value={title} onChangeText={setTitle} />
-            <TextInput style={styles.input2} placeholder="description" multiline value={description} onChangeText={setDescription} />
-            <TextInput style={styles.input2} placeholder="price" keyboardType="numeric" value={price} onChangeText={setPrice} />
-            {error && <Text style={styles.subh}>{error}</Text>}
-            <Pressable style={styles.sheetRow} onPress={onCreatePress}>
-              <Text style={styles.sheetText}>create reward</Text>
-            </Pressable>
-            <Pressable style={styles.sheetLastRow} onPress={() => setOpen(false)}>
-              <Text style={styles.sheetText}>cancel</Text>
-            </Pressable>
-          </Pressable>
+      <PuppyModal open={open} closeModal={() => setOpen(false)} title={"create reward"}>
+        <TextInput style={styles.input2} placeholder="reward name" value={title} onChangeText={setTitle} />
+        <TextInput style={styles.input2} placeholder="description" multiline value={description} onChangeText={setDescription} />
+        <TextInput style={styles.input2} placeholder="price" keyboardType="numeric" value={price} onChangeText={setPrice} />
+        {error && <Text style={styles.subh}>{error}</Text>}
+        <Pressable style={styles.sheetRow} onPress={onCreatePress}>
+          <Text style={styles.sheetText}>create reward</Text>
         </Pressable>
-      </Modal>
+        <Pressable style={styles.sheetLastRow} onPress={() => setOpen(false)}>
+          <Text style={styles.sheetText}>cancel</Text>
+        </Pressable>
+      </PuppyModal>
     </View>
   );
 };

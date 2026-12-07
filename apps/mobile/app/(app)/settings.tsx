@@ -5,7 +5,6 @@ import {
   ScrollView,
   TextInput,
   Pressable,
-  Modal,
 } from "react-native";
 
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -13,6 +12,8 @@ import { useState } from "react";
 import { useSession } from "../../src/session";
 import { themes } from "../../styles/themes";
 import { useTheme } from "../../src/theme";
+
+import PuppyModal from "./components/puppy-modal";
 
 export default function NoGroup() {
   const { theme, styles, themeName, setTheme } = useTheme();
@@ -115,7 +116,6 @@ export default function NoGroup() {
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
           >
-
             <View style={styles.contain3}>
               <Text style={styles.tits}>
                 change stuff
@@ -177,6 +177,7 @@ export default function NoGroup() {
               </View>
             </View>
 
+
             <View style={styles.contain3}>
               <Text style={styles.tits}>
                 change theme
@@ -226,197 +227,148 @@ export default function NoGroup() {
                 danger zone
               </Text>
 
+              <View style={styles.signupContainerFuck}>
+                <Pressable
+                  style={({ pressed }) => [
+                    styles.button,
+                    pressed && styles.buttonPressed,
+                  ]}
+                  accessibilityRole="button"
+                  onPress={signOut}
+                >
+                  <Text style={styles.buttonText}>
+                    logout
+                  </Text>
+                </Pressable>
+              </View>
 
-            <View style={styles.signupContainerFuck}>
-              <Pressable
-                style={({ pressed }) => [
-                  styles.button,
-                  pressed && styles.buttonPressed,
-                ]}
-                accessibilityRole="button"
-                onPress={signOut}
-              >
-                <Text style={styles.buttonText}>
-                  logout
-                </Text>
-              </Pressable>
-            </View>
-
-            <View style={styles.signupContainerFuck}>
-              <Pressable
-                style={
-                  resetPasswordRequested
-                    ? styles.disabledButton
-                    : ({ pressed }) => [
+              <View style={styles.signupContainerFuck}>
+                <Pressable
+                  style={
+                    resetPasswordRequested
+                      ? styles.disabledButton
+                      : ({ pressed }) => [
                         styles.button,
                         pressed && styles.buttonPressed,
                       ]
-                }
-                accessibilityRole="button"
-                disabled={resetPasswordRequested}
-                onPress={() => {
-                  setResetPasswordError(null);
-                  setResetPasswordModalOpen(true);
-                }}
-              >
-                <Text style={styles.buttonText}>
-                  {resetPasswordRequested
-                    ? "password reset requested"
-                    : "reset password"}
-                </Text>
-              </Pressable>
+                  }
+                  accessibilityRole="button"
+                  disabled={resetPasswordRequested}
+                  onPress={() => {
+                    setResetPasswordError(null);
+                    setResetPasswordModalOpen(true);
+                  }}
+                >
+                  <Text style={styles.buttonText}>
+                    {resetPasswordRequested
+                      ? "password reset requested"
+                      : "reset password"}
+                  </Text>
+                </Pressable>
+              </View>
             </View>
 
-            </View>
 
             <View style={styles.contain3}>
-            <Text style={styles.tits}>
-              double danger zone!
-            </Text>
+              <Text style={styles.tits}>
+                double danger zone!
+              </Text>
 
-            <View style={styles.signupContainerFuck}>
-              <Pressable
-                style={({ pressed }) => [
-                  styles.button,
-                  styles.HORRIFICDANGER,
-                  pressed && styles.buttonPressed,
-                ]}
-                accessibilityRole="button"
-                onPress={() => {
-                  setDeleteError(null);
-                  setConfirmPassword("");
-                  setDeleteModalOpen(true);
-                }}
-              >
-                <Text style={styles.buttonText}>
-                  delete account
-                </Text>
-              </Pressable>
+              <View style={styles.signupContainerFuck}>
+                <Pressable
+                  style={({ pressed }) => [
+                    styles.button,
+                    styles.HORRIFICDANGER,
+                    pressed && styles.buttonPressed,
+                  ]}
+                  accessibilityRole="button"
+                  onPress={() => {
+                    setDeleteError(null);
+                    setConfirmPassword("");
+                    setDeleteModalOpen(true);
+                  }}
+                >
+                  <Text style={styles.buttonText}>
+                    delete account
+                  </Text>
+                </Pressable>
+              </View>
             </View>
-
-            </View>
-
-
           </ScrollView>
         </View>
       </ScrollView>
 
 
-      <Modal
-        visible={resetPasswordModalOpen}
-        transparent
-        animationType="fade"
-        onRequestClose={() =>
-          setResetPasswordModalOpen(false)
-        }
-      >
+      <PuppyModal open={resetPasswordModalOpen} closeModal={() => setResetPasswordModalOpen(false)} title={"reset password?"} >
+        <TextInput
+          style={styles.input}
+          placeholder="confirm your email"
+          placeholderTextColor={theme.t}
+          value={confirmEmail}
+          onChangeText={setConfirmEmail}
+          keyboardType="email-address"
+          autoCapitalize="none"
+        />
+
+        {resetPasswordError && (
+          <Text style={styles.error}>
+            {resetPasswordError}
+          </Text>
+        )}
+
         <Pressable
-          style={styles.modalBackdrop}
-          onPress={() => setResetPasswordModalOpen(false)}
+          style={({ pressed }) => [
+            styles.button,
+            pressed && styles.buttonPressed,
+          ]}
+          onPress={onConfirmPasswordReset}
+          disabled={resetPasswordLoading}
         >
-          <Pressable
-            style={styles.modal}
-            onPress={() => {}}
-          >
-            <View style={styles.sheet}>
-              <Text style={styles.tits}>
-                reset password?
-              </Text>
-
-              <TextInput
-                style={styles.input}
-                placeholder="confirm your email"
-                placeholderTextColor={theme.t}
-                value={confirmEmail}
-                onChangeText={setConfirmEmail}
-                keyboardType="email-address"
-                autoCapitalize="none"
-              />
-
-              {resetPasswordError && (
-                <Text style={styles.error}>
-                  {resetPasswordError}
-                </Text>
-              )}
-
-              <Pressable
-                style={({ pressed }) => [
-                  styles.button,
-                  pressed && styles.buttonPressed,
-                ]}
-                onPress={onConfirmPasswordReset}
-                disabled={resetPasswordLoading}
-              >
-                <Text style={styles.buttonText}>
-                  {resetPasswordLoading
-                    ? "requesting..."
-                    : "yes please"}
-                </Text>
-              </Pressable>
-            </View>
-          </Pressable>
+          <Text style={styles.buttonText}>
+            {resetPasswordLoading
+              ? "requesting..."
+              : "yes please"}
+          </Text>
         </Pressable>
-      </Modal>
+      </PuppyModal>
 
-      <Modal
-        visible={deleteModalOpen}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setDeleteModalOpen(false)}
-      >
+      <PuppyModal open={deleteModalOpen} closeModal={() => setDeleteModalOpen(false)} title={"delete account?"} >
+        <Text style={styles.label}>
+          this can't be undone, and you will be removed
+          from all dynamics and signed out
+        </Text>
+
+        {deleteError && (
+          <Text style={styles.error}>
+            {deleteError}
+          </Text>
+        )}
+
+        <TextInput
+          style={styles.input}
+          placeholder="confirm your password"
+          placeholderTextColor={theme.t}
+          value={confirmPassword}
+          onChangeText={setConfirmPassword}
+          secureTextEntry
+        />
+
         <Pressable
-          style={styles.modalBackdrop}
-          onPress={() => setDeleteModalOpen(false)}
+          style={({ pressed }) => [
+            styles.sheetRow,
+            styles.HORRIFICDANGER,
+            pressed && styles.buttonPressed,
+          ]}
+          onPress={onConfirmDelete}
+          disabled={deleting}
         >
-          <Pressable
-            style={styles.modal}
-            onPress={() => {}}
-          >
-            <View style={styles.sheet}>
-              <Text style={styles.tits}>
-                delete account?
-              </Text>
-
-              <Text style={styles.label}>
-                this can't be undone, and you will be removed
-                from all dynamics and signed out
-              </Text>
-
-              {deleteError && (
-                <Text style={styles.error}>
-                  {deleteError}
-                </Text>
-              )}
-
-              <TextInput
-                style={styles.input}
-                placeholder="confirm your password"
-                placeholderTextColor={theme.t}
-                value={confirmPassword}
-                onChangeText={setConfirmPassword}
-                secureTextEntry
-              />
-
-              <Pressable
-                style={({ pressed }) => [
-                  styles.sheetRow,
-                  styles.HORRIFICDANGER,
-                  pressed && styles.buttonPressed,
-                ]}
-                onPress={onConfirmDelete}
-                disabled={deleting}
-              >
-                <Text style={styles.buttonText}>
-                  {deleting
-                    ? "deleting..."
-                    : "yes, delete my account"}
-                </Text>
-              </Pressable>
-            </View>
-          </Pressable>
+          <Text style={styles.buttonText}>
+            {deleting
+              ? "deleting..."
+              : "yes, delete my account"}
+          </Text>
         </Pressable>
-      </Modal>
-
+      </PuppyModal>
     </SafeAreaView>
   );
 }

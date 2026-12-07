@@ -1,7 +1,9 @@
-import { Modal, Pressable, Text, TextInput } from "react-native";
+import { Pressable, Text, TextInput } from "react-native";
 import { useTheme } from "../../../src/theme";
 import { useState } from "react";
 import { useRewards } from "../../../src/rewards";
+
+import PuppyModal from "./puppy-modal";
 
 type Props = {
   rewardId: string;
@@ -32,37 +34,29 @@ export default function EditRewardModal({ rewardId, title, description, price, o
   }
 
   return (
-    <Modal visible={open} transparent animationType="fade" onRequestClose={closeModal} >
-      <Pressable style={styles.modalBackdrop} onPress={closeModal} >
-        <Pressable style={{ ...styles.sheet, ...styles.modal }} >
-          <Text style={styles.sheetText}>
-            edit reward
-          </Text>
+    <PuppyModal open={open} closeModal={closeModal} title={"edit reward"}>
+      <TextInput style={styles.input2} value={editedTitle} onChangeText={setEditedTitle} placeholder="reward name" />
 
-          <TextInput style={styles.input2} value={editedTitle} onChangeText={setEditedTitle} placeholder="reward name" />
+      <TextInput style={styles.input2} value={editedDescription} onChangeText={setEditedDescription} placeholder="reward description" multiline />
 
-          <TextInput style={styles.input2} value={editedDescription} onChangeText={setEditedDescription} placeholder="reward description" multiline />
+      <TextInput style={styles.input2} value={editedPrice} onChangeText={setEditedPrice} placeholder="big bucks" keyboardType="numeric" />
 
-          <TextInput style={styles.input2} value={editedPrice} onChangeText={setEditedPrice} placeholder="big bucks" keyboardType="numeric" />
-
-          <Pressable style={styles.sheetRow} onPress={saveReward} >
-            <Text style={styles.sheetText}>
-              save
-            </Text>
-          </Pressable>
-          <Pressable style={styles.HORRIFICDANGER} onPress={doDeleteReward} >
-            <Text style={styles.sheetText}>
-              delete reward
-            </Text>
-          </Pressable>
-
-          <Pressable style={styles.sheetLastRow} onPress={closeModal} >
-            <Text style={styles.sheetText}>
-              cancel
-            </Text>
-          </Pressable>
-        </Pressable>
+      <Pressable style={styles.sheetRow} onPress={saveReward} >
+        <Text style={styles.sheetText}>
+          save
+        </Text>
       </Pressable>
-    </Modal>
+      <Pressable style={styles.HORRIFICDANGER} onPress={doDeleteReward} >
+        <Text style={styles.sheetText}>
+          delete reward
+        </Text>
+      </Pressable>
+
+      <Pressable style={styles.sheetLastRow} onPress={closeModal} >
+        <Text style={styles.sheetText}>
+          cancel
+        </Text>
+      </Pressable>
+    </PuppyModal>
   );
 };

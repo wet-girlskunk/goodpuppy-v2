@@ -1,7 +1,9 @@
 import { Dispatch, SetStateAction } from "react";
-import { Modal, Pressable, View, Text, TextInput } from "react-native";
+import { Pressable, View, Text, TextInput } from "react-native";
 import { useTheme } from "../../../src/theme";
 import { useGroups } from "../../../src/groups";
+
+import PuppyModal from "./puppy-modal";
 
 type Props = {
   activeGroupId: string | null;
@@ -20,24 +22,18 @@ export default function EditGroupModal({ activeGroupId, editOpen, closeModal, ed
   }
 
   return (
-    <Modal visible={editOpen} transparent animationType="fade" onRequestClose={closeModal}>
-      <Pressable style={styles.modalBackdrop} onPress={closeModal}>
-        <Pressable style={styles.modal}>
-          <View style={styles.sheet}>
-            <Text style={styles.tits}>🖉 edit group</Text>
-            <View style={styles.section}>
-              <Text style={styles.label}>group name</Text>
-              <TextInput style={styles.input} placeholder="enter group name" value={editName} onChangeText={setEditName} />
-            </View>
+    <PuppyModal open={editOpen} closeModal={closeModal} title={"🖉 edit group"}>
+      <View style={styles.section}>
+        <Text style={styles.label}>group name</Text>
+        <TextInput style={styles.input} placeholder="enter group name" value={editName} onChangeText={setEditName} />
+      </View>
 
-            <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed,]} accessibilityRole="button" onPress={async () => { await doUpdateGroup(); closeModal(); }}>
-              <Text style={styles.buttonText}>
-                ok!
-              </Text>
-            </Pressable>
-          </View>
-        </Pressable>
+      <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed,]} accessibilityRole="button" onPress={async () => { await doUpdateGroup(); closeModal(); }}>
+        <Text style={styles.buttonText}>
+          ok!
+        </Text>
       </Pressable>
-    </Modal >
+    </PuppyModal>
+
   )
 }
