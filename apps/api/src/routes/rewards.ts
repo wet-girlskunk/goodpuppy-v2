@@ -5,11 +5,11 @@ import { rewards, redemptions, groupMemberships, ledger } from "@goodpuppy/share
 import { requireAuth } from "../middleware/auth";
 import { getMembership } from "../plugins/getMembership";
 import { CreateRewardSchema, GivePointsSchema, LedgerEntrySchema, UpdateRewardSchema } from "@goodpuppy/shared";
-import { authLimiter, userLimiter, sensitiveLimiter } from "../middleware/rateLimit";
+import { authLimiter, userLimiter, sensitiveLimiter, getLimiter } from "../middleware/rateLimit";
 
 const router = Router();
 
-router.get("/api/rewards", requireAuth, userLimiter, async (req, res) => {
+router.get("/api/rewards", requireAuth, getLimiter, async (req, res) => {
     const groupId = req.query.group as string | undefined;
     if (!groupId) return res.status(400).json({ error: "missing_group" });
     const membership = await getMembership(groupId, req.userId!);

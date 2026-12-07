@@ -6,14 +6,14 @@ import {ledger, groupMemberships} from "@goodpuppy/shared/src/db/schema";
 import {requireAuth} from "../middleware/auth";
 import {GivePointsSchema, LedgerEntrySchema} from "@goodpuppy/shared";
 import {getMembership} from "../plugins/getMembership"
-import { authLimiter, userLimiter, sensitiveLimiter } from "../middleware/rateLimit";
+import { authLimiter, userLimiter, sensitiveLimiter, getLimiter } from "../middleware/rateLimit";
 
 const router = Router();
 
 const givenByMember = alias(groupMemberships, "givenByMember");
 const givenToMember = alias(groupMemberships, "givenToMember");
 
-router.get("/api/ledger", requireAuth, userLimiter, async(req, res) =>{
+router.get("/api/ledger", requireAuth, getLimiter, async(req, res) =>{
     const groupId = req.query.group as string | undefined;
     if (!groupId) return res.status(400).json({error:"missing_group"});
     const [membership] = await db.select({membershipId: groupMemberships.membershipId, groupId: groupMemberships.groupId, role: groupMemberships.role}).from(groupMemberships).where(and(eq(groupMemberships.userId, req.userId!), eq(groupMemberships.groupId, groupId))).limit(1);
@@ -65,7 +65,7 @@ router.post("/api/ledger", requireAuth, userLimiter, async(req, res) =>{
     return res.status(200).json({ledgerEntry:{...ledgerEntry, givenByName: requesterMembership.name, givenToName: targetMembership.name}});
 })
 
-router.get("/api/ledger/totals", requireAuth, userLimiter, async (req, res) => {
+router.get("/api/ledger/totals", requireAuth, getLimiter, async (req, res) => {
     const groupId = req.query.group as string | undefined;
     if (!groupId) return res.status(400).json({error: "missing_group"});
 

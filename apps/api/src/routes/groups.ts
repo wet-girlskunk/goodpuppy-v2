@@ -7,12 +7,12 @@ import {CreateGroupSchema, GroupSchema, JoinGroupSchema, UpdateGroupSchema} from
 import {randomUUID} from "node:crypto";
 import { generateInvite } from "../plugins/inviteCode";
 import {getMembership} from "../plugins/getMembership";
-import { authLimiter, userLimiter, sensitiveLimiter } from "../middleware/rateLimit";
+import { authLimiter, userLimiter, sensitiveLimiter, getLimiter } from "../middleware/rateLimit";
 
 
 const router = Router();
 
-router.get("/api/groups", requireAuth, userLimiter, async (req,res) => {
+router.get("/api/groups", requireAuth, getLimiter, async (req,res) => {
     const memberships = await db.select({
         groupId: groupMemberships.groupId,
         membershipId: groupMemberships.membershipId,
@@ -47,7 +47,7 @@ router.post("/api/groups", requireAuth, sensitiveLimiter, async (req,res) => {
     return res.json({groupRecord, newMembership});
 })
 
-router.get("/api/groups/members", requireAuth, userLimiter, async(req,res)=> {
+router.get("/api/groups/members", requireAuth, getLimiter, async(req,res)=> {
     const groupId = req.query.group as string | undefined;
     if (!groupId) return res.status(400).json({error:"missing_group"});
 

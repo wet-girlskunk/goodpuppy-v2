@@ -86,6 +86,7 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
             const res = await fetch(`${API_URL}/api/groups`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
+            if(res.status===429) setMemberships(null); //ratelimit edge case to stop breaking error, buut also mnoved to much softer getLimiter on backend
             if (!res.ok) throw new Error("fetch_groups_failed");
             const data = await res.json();
             setMemberships(data.groups);

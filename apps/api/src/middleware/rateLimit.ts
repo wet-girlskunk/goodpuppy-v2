@@ -33,3 +33,14 @@ export const sensitiveLimiter = rateLimit({
         res.status(429).json({error:"rate_limited"});
     }
 })
+
+export const getLimiter = rateLimit({
+    windowMs: 1*60*1000,
+    limit:60,
+    standardHeaders:true,
+    legacyHeaders: false,
+    keyGenerator: (req) => req.userId ?? getClientIp(req),
+    handler:(req, res)=>{
+        res.status(429).json({error:"rate_limited"});
+    }
+})
