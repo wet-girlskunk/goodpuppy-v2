@@ -19,7 +19,8 @@ router.get("/api/rewards", requireAuth, getLimiter, async (req, res) => {
         .select({ rewardId: rewards.rewardId, title: rewards.title, description: rewards.description, price: rewards.price, offeredBy: rewards.offeredBy, offeredByName: groupMemberships.name, })
         .from(rewards)
         .innerJoin(groupMemberships, eq(rewards.offeredBy, groupMemberships.membershipId))
-        .where(eq(rewards.groupId, groupId));
+        .where(eq(rewards.groupId, groupId))
+        .orderBy(desc(rewards.createdAt));
     res.status(200).json({ rewards: records });
 })
 
