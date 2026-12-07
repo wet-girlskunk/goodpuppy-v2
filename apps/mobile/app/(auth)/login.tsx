@@ -13,13 +13,14 @@ export default function Login() {
 
   const [identity, setIdentity] = useState("");
   const [password, setPassword] = useState("");
+  const [loginError, setLoginErorr] = useState<string|null>(null);
   const router = useRouter();
 
   async function onLoginPress() {
     try {
       await login(identity.trim(), password);
     } catch (e) {
-
+      setLoginErorr(e instanceof Error ? e.message : "unknown_login_failure")
     }
   }
 
@@ -40,9 +41,19 @@ export default function Login() {
               <Text style={styles.buttonText}>log in</Text>
             </Pressable>
           </View>
-
+          <View>
+            <Text style={styles.error}>
+              {loginError === "rate_limited" ? "too many attempts, please try again later!":""}
+              {loginError === "invalid_credentials" ? "wrong email or password, please try again!":""}
+              {loginError === "invalid_request" ? "missing email or password!":""}
+              {loginError === "unknown_login_failure" ? "failed to login, please try again later!":""}
+            </Text>
+          </View>
           <Link style={styles.link} href="/signup">
             need an account?
+          </Link>
+          <Link style={styles.link} href="/request-password-reset">
+            forgot your password?
           </Link>
         </View>
       </View>
