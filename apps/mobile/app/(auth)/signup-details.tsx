@@ -38,6 +38,7 @@ export default function SignUpDetails() {
   const [passwordConfirm, setPasswordConfirm] = useState("");
   const [passwordConfirmError, setPasswordConfirmError] = useState("");
   const [isAdult, setIsAdult] = useState(false);
+  const [submitError, setSubmitError] = useState<string|null>(null);
   const { signup } = useSession();
 
   const canTryContinue =
@@ -137,13 +138,17 @@ export default function SignUpDetails() {
     return (!!(isAdult && isEmailValid(email) && isPasswordValid(password) && isPasswordsMatch(password, passwordConfirm)));
   }
 
-  function onSubmitPress() {
+  async function onSubmitPress() {
     if (!validateForm()) return;
     if (!name) {
       setEmailError("name_not_provided");
       return;
     }
-    signup(email, password, name);
+    try {
+      await signup(email, password, name);
+    } catch (e) {
+      setSubmitError(e instanceof Error ? e.message:"unknown_signup_failure")
+    }
   }
 
   return (
@@ -200,6 +205,19 @@ export default function SignUpDetails() {
                   submit
                 </Text>
               </Pressable>
+              <View>
+                <Text style={styles.error}>
+                  {submitError === "rate_limited" ? "too many attempts, please try again later!":""}
+                  {submitError === "email_in_use" && (
+                    <>
+                      email already in use, please use another or{" "}
+                      <Link style={styles.link} href="/request-password-reset">reset your password</Link>
+                      {" "}if you've forgotten it!
+                    </>
+                  )}
+                  {submitError === "validation_error" ? "something went wrong signing up, please check your details and try again":""}
+                </Text>
+              </View>
             </View>
           </View>
         </ScrollView>
