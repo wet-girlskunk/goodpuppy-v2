@@ -47,12 +47,14 @@ export default function Welcome() {
             </Pressable>
 
 
-            <View style={{ flex: 1, flexDirection:"row", columnGap: 20, }}>
+            <View style={{ flex: 1, flexDirection:"row", columnGap: 20, maxHeight:10}}>
             <Pressable onPress={tos} accessibilityRole="button">
               <Text style={styles.link}>
                 terms of service
               </Text>
               </Pressable>
+
+
                <Pressable onPress={pp} accessibilityRole="button">
               <Text style={styles.link}>
                 privacy policy

@@ -57,6 +57,7 @@ export default function createLoginStyles(theme: any) {
       fontFamily: "ComicRelief_400Regular",
       fontWeight: "600",
       paddingVertical: 20,
+      maxHeight: 16,
     },
 
     input: {
