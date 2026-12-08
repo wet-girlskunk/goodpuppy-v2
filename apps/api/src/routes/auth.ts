@@ -91,10 +91,11 @@ router.post("/api/account/reset-password/request", sensitiveLimiter, async (req,
 
     const [user] = await db.select({id: users.id}).from(users).where(eq(users.email, parsed.data.email)).limit(1);
 
+    const rawToken = randomBytes(32).toString("hex");
+    const tokenHash = createHash("sha256").update(rawToken).digest("hex");
+    const expiresAt = new Date(Date.now() + (30*60*1000)); // this needs to be up here for timing attacks technically
+
     if (user) {
-        const rawToken = randomBytes(32).toString("hex");
-        const tokenHash = createHash("sha256").update(rawToken).digest("hex");
-        const expiresAt = new Date(Date.now() + (30*60*1000));
         await db.insert(passwordResets).values({userId: user.id, tokenHash, expiresAt});
         await sendPasswordResetEmail(parsed.data.email, rawToken)
     }
