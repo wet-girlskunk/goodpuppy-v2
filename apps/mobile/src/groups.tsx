@@ -16,9 +16,8 @@ type GroupsCtx = {
     createGroup: (name: string, displayName: string, role: Role, petLabel: PetLabel) => Promise<Group>;
     activeGroupId: string;
     saveActiveGroup: (groupId: string) => void;
-    activeGroup: GroupMembershipSummary | null;
     joinGroup: (inviteCode: string, displayName: string, role: Role, petLabel: PetLabel) => Promise<Group>;
-    activeMembership: GroupMembershipSummary|null;
+    activeMembership: GroupMembershipSummary | null;
     updateGroup: (groupId: string, name: string) => Promise<Group>;
     deleteGroup: (groupId: string) => Promise<void>;
 }
@@ -39,11 +38,11 @@ export async function saveActiveGroupToStorage(groupId: string) {
 }
 
 export async function clearActiveGroupFromStorage() {
-  if (Platform.OS === "web") {
-    localStorage.removeItem(ACTIVE_GROUP_KEY);
-  } else {
-    await SecureStore.deleteItemAsync(ACTIVE_GROUP_KEY)
-  }
+    if (Platform.OS === "web") {
+        localStorage.removeItem(ACTIVE_GROUP_KEY);
+    } else {
+        await SecureStore.deleteItemAsync(ACTIVE_GROUP_KEY)
+    }
 }
 
 
@@ -60,7 +59,7 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
 
         if (possibleActiveGroups?.find((g) => g == storedActiveGroup)) {
             setActiveGroupId(storedActiveGroup || "");
-        } else if (memberships && memberships.length >0){
+        } else if (memberships && memberships.length > 0) {
             saveActiveGroup(memberships[0].groupId); //fallback to first if group never selected
         } else {
             setActiveGroupId("");
@@ -86,7 +85,7 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
             const res = await fetch(`${API_URL}/api/groups`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
-            if(res.status===429) setMemberships(null); //ratelimit edge case to stop breaking error, buut also mnoved to much softer getLimiter on backend
+            if (res.status === 429) setMemberships(null); //ratelimit edge case to stop breaking error, buut also mnoved to much softer getLimiter on backend
             if (!res.ok) throw new Error("fetch_groups_failed");
             const data = await res.json();
             setMemberships(data.groups);
@@ -182,27 +181,25 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
             throw new Error(err.error ?? "update_group_failed");
         }
         const data = await res.json();
-        setMemberships((prev) => prev ? prev.map((m) =>m.groupId === groupId ? { ...m, groupName: data.groupRecord.name } : m) : prev);
+        setMemberships((prev) => prev ? prev.map((m) => m.groupId === groupId ? { ...m, groupName: data.groupRecord.name } : m) : prev);
         return data.groupRecord;
     }, []);
 
     const deleteGroup = useCallback(async (groupId: string) => {
         const token = await loadToken();
-        const res = await fetch(`${API_URL}/api/groups/${groupId}`,{
+        const res = await fetch(`${API_URL}/api/groups/${groupId}`, {
             method: "DELETE",
-            headers:{Authorization: `Bearer ${token}`}
+            headers: { Authorization: `Bearer ${token}` }
         });
         if (!res.ok) {
             const err = await res.json();
             throw new Error(err.error ?? "delete_group_failed");
         }
         setMemberships((prev) => prev ? prev.filter((r) => r.groupId !== groupId) : prev);
-    },[setMemberships]);
-
-    const activeGroup = memberships?.find((m) => m.groupId == activeGroupId) || null;
+    }, [setMemberships]);
 
     return (
-        <Ctx.Provider value={{ memberships, loading, refetch, createGroup, activeGroupId, saveActiveGroup, activeGroup, joinGroup, activeMembership, updateGroup, deleteGroup }}>{children}</Ctx.Provider>
+        <Ctx.Provider value={{ memberships, loading, refetch, createGroup, activeGroupId, saveActiveGroup, joinGroup, activeMembership, updateGroup, deleteGroup }}>{children}</Ctx.Provider>
     )
 }
 

@@ -15,11 +15,11 @@ export type DashboardShopItemProps = {
 export default function DashboardShopItem({ rewardId, title, description, price }: DashboardShopItemProps) {
   const { styles, theme } = useTheme();
 
-  const { activeGroup } = useGroups();
+  const { activeMembership } = useGroups();
   const { redeemReward } = useRewards();
 
   const [error, setError] = useState<string | null>(null);
-  const isPet = activeGroup?.role == "pet";
+  const isPet = activeMembership?.role == "pet";
 
   async function redeemShopItem() {
     if (isPet) {

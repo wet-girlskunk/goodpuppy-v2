@@ -15,20 +15,20 @@ import { useGroups } from "../../src/groups";
 
 export default function ShopPage() {
   const { styles } = useTheme();
-  const { activeGroup } = useGroups();
+  const { activeMembership } = useGroups();
 
-  const isPet = activeGroup?.role == "pet";
+  const isPet = activeMembership?.role == "pet";
 
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView style={{ flex: 1, paddingTop: 20, paddingBottom: 60, }} contentContainerStyle={{ flexGrow: 1, alignItems: "center", }} showsVerticalScrollIndicator={false} >
         <View
-          style={ styles.content2}>
-           <Text style={styles.tits}>
-                shop
-              </Text>
+          style={styles.content2}>
+          <Text style={styles.tits}>
+            shop
+          </Text>
 
-          {!!activeGroup ? (
+          {!!activeMembership ? (
             isPet ? <PetShop /> : <OwnerShop />
           ) : (
             <Text style={styles.subh}>

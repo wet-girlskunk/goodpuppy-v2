@@ -28,7 +28,7 @@ export default function LedgerItem({
   givenByName,
 }: LedgerItemProps) {
   const { styles } = useTheme();
-  const { activeGroup } = useGroups();
+  const { activeMembership } = useGroups();
 
   const [showFull, setShowFull] = useState(false);
   const [latchShowFull, setLatchShowFull] = useState(false);
@@ -38,11 +38,11 @@ export default function LedgerItem({
     month: "short",
   });
   const createdAt = new Date(created).toLocaleString("en", {
-    hour:"numeric",
-    minute:"numeric"
+    hour: "numeric",
+    minute: "numeric"
   })
 
-  const role: Role | null = activeGroup && activeGroup.role;
+  const role: Role | null = activeMembership && activeMembership.role;
   const pointsText = role && role == "pet" ? // Only show "given to X" if you are an owner and thus possibly have multiple pets
     quant :
     `${quant} to ${givenToName}`
@@ -60,11 +60,11 @@ export default function LedgerItem({
       </View>
 
       <View>
-        <Pressable onHoverIn={()=>setShowFull(true)} onHoverOut={()=>setShowFull(false)} onPress={()=>(setLatchShowFull((v)=>!v))}>
-        <Text style={styles.ledgerItemDescription}>
-          {dateString}
-          {(showFull||latchShowFull)&&` ${createdAt}`}
-        </Text>
+        <Pressable onHoverIn={() => setShowFull(true)} onHoverOut={() => setShowFull(false)} onPress={() => (setLatchShowFull((v) => !v))}>
+          <Text style={styles.ledgerItemDescription}>
+            {dateString}
+            {(showFull || latchShowFull) && ` ${createdAt}`}
+          </Text>
         </Pressable>
         <Text style={styles.ledgerItemGivenBy}>
           {type == "given" ? "From" : "By"} {givenByName}

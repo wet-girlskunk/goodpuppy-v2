@@ -9,44 +9,44 @@ import Dashboard from "./components/dashboard";
 export default function Home() {
   const { theme, styles } = useTheme();
 
-  const { memberships, activeGroupId, saveActiveGroup, activeGroup, activeMembership } = useGroups(); // use this to query api for /ledger?groupid=${activeGroupId}
+  const { memberships, activeGroupId, saveActiveGroup, activeMembership } = useGroups(); // use this to query api for /ledger?groupid=${activeGroupId}
 
   // temp
-  const role: Role | null = activeGroup && activeGroup.role;
+  const role: Role | null = activeMembership && activeMembership.role;
   const roleSubString = role && (role === "owner" ? "owner " : "pet ") || "";
 
   return (
     <SafeAreaView style={[styles.safe, { flex: 1 }]}>
-  <ScrollView
-    style={{ flex: 1 }}
-    contentContainerStyle={styles.ajj}
-    showsVerticalScrollIndicator={false} >
-    <View style={styles.thebigwrap} >
-      <View>
-        <Text style={styles.h2}>
-          Hi, {`${activeMembership?.displayName}`}!
-        </Text>
+      <ScrollView
+        style={{ flex: 1 }}
+        contentContainerStyle={styles.ajj}
+        showsVerticalScrollIndicator={false} >
+        <View style={styles.thebigwrap} >
+          <View>
+            <Text style={styles.h2}>
+              Hi, {`${activeMembership?.displayName}`}!
+            </Text>
 
-        <Text style={[styles.h3, { textAlign: "center" }]}>
-          Welcome back to {`${activeGroup?.groupName}`}! Select, create or join a dynamic below!
-        </Text>
+            <Text style={[styles.h3, { textAlign: "center" }]}>
+              Welcome back to {`${activeMembership?.groupName}`}!
+            </Text>
 
-        <GroupSwitcher
-          memberships={memberships ?? []}
-          activeGroupId={activeGroupId}
-          onSelect={saveActiveGroup}
-        />
-      </View>
+            <GroupSwitcher
+              memberships={memberships ?? []}
+              activeGroupId={activeGroupId}
+              onSelect={saveActiveGroup}
+            />
+          </View>
 
-      {!!role && !!activeGroup ? (
-        <Dashboard role={role} />
-      ) : (
-        <Text style={styles.subh}>
-          Select a dynamic with the selector above! :3
-        </Text>
-      )}
-    </View>
-  </ScrollView>
-</SafeAreaView>
+          {!!role && !!activeMembership ? (
+            <Dashboard role={role} />
+          ) : (
+            <Text style={styles.subh}>
+              Select a dynamic with the selector above! :3
+            </Text>
+          )}
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }

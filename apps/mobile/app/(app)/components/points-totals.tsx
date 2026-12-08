@@ -5,11 +5,11 @@ import { useTheme } from "../../../src/theme";
 import { View } from "react-native";
 
 export default function PointsTotals() {
-  const { activeGroup } = useGroups();
+  const { activeMembership } = useGroups();
   const { totals } = useLedgers()
   const { styles } = useTheme();
 
-  const isPet = activeGroup?.role == "pet";
+  const isPet = activeMembership?.role == "pet";
 
   if (!totals) {
     return null; // or a loading placeholder — totals hasn't loaded yet

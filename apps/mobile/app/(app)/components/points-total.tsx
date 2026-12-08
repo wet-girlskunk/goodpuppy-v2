@@ -9,7 +9,7 @@ import PuppyModal from "./puppy-modal";
 
 export default function PointsTotal({ petId, title, points }: { petId: string; title: string; points: number; }) {
   const { styles } = useTheme();
-  const { activeGroup } = useGroups();
+  const { activeMembership } = useGroups();
   const { givePoints } = useLedgers();
 
   const [open, setOpen] = useState(false);
@@ -17,7 +17,7 @@ export default function PointsTotal({ petId, title, points }: { petId: string; t
   const [amount, setAmount] = useState("");
   const [error, setError] = useState<string | null>(null);
 
-  const isOwner = activeGroup?.role == "owner";
+  const isOwner = activeMembership?.role == "owner";
 
   // TODO: move all the modal code to a separate file and just do <GivePointsModal> here so its not so messy.
 
