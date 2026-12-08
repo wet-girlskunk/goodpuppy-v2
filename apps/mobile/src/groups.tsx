@@ -22,6 +22,7 @@ type GroupsCtx = {
     deleteGroup: (groupId: string) => Promise<void>;
     getInviteCode: (groupId: string, role: Role) => Promise<string>;
     getGroupMembers: (groupId: string) => Promise<GroupMembership[]>;
+    leaveGroup: (groupId:string) => Promise<void>;
 }
 
 const Ctx = createContext<GroupsCtx | null>(null);
@@ -215,7 +216,6 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
 
     const getInviteCode = useCallback(async (groupId: string, role: Role) => {
         const token = await loadToken();
-        console.log(role)
         const res = await fetch(`${API_URL}/api/groups/${groupId}/invite`, {
             method: "POST",
             headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
@@ -230,10 +230,23 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
         return data.code;
     }, [])
 
+    const leaveGroup = useCallback(async(groupId:string) =>{
+        const token = await loadToken();
+        const res = await fetch(`${API_URL}/api/groups/${groupId}/leave`,{
+            method: "POST",
+            headers: {Authorization:`Bearer ${token}`}
+        });
+        if (!res.ok) {
+            const err = await res.json();
+            throw new Error(err.error ?? "leave_group_failed");
+        }
+        setMemberships((prev)=> prev ? prev.filter((m)=> m.groupId !== groupId):prev);
+    },[])
+
     const activeGroup = memberships?.find((m) => m.groupId == activeGroupId) || null;
 
     return (
-        <Ctx.Provider value={{ memberships, loading, refetch, createGroup, activeGroupId, saveActiveGroupId, joinGroup, activeMembership, updateGroup, deleteGroup, getInviteCode, getGroupMembers }}>{children}</Ctx.Provider>
+        <Ctx.Provider value={{ memberships, loading, refetch, createGroup, activeGroupId, saveActiveGroupId, joinGroup, activeMembership, updateGroup, deleteGroup, getInviteCode, getGroupMembers, leaveGroup }}>{children}</Ctx.Provider>
     )
 }
 
