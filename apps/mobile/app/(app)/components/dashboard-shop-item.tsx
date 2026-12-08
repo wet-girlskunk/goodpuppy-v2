@@ -44,7 +44,7 @@ export default function DashboardShopItem({ rewardId, title, description, price 
       </View>
 
       <View>
-        <Pressable disabled={!isPet} style={{ ...styles.pointsTotalModifyButton, backgroundColor: theme.p5 }} onPress={redeemShopItem}>
+        <Pressable disabled={!isPet} style={({ pressed }) => [styles.pointsTotalModifyButton, { backgroundColor: theme.p5 }, pressed && styles.buttonPressed]} onPress={redeemShopItem}>
           <Text style={styles.pointsTotalModifyButtonText}>{price}</Text>
         </Pressable>
 
