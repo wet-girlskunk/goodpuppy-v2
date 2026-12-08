@@ -222,7 +222,7 @@ export default function createLoginStyles(theme: any) {
       alignItems: "center",
       justifyContent: "center",
       marginBottom: 16,
-       alignSelf: "center",
+      alignSelf: "center",
     },
 
     signupContainerAgain: {
@@ -548,7 +548,7 @@ export default function createLoginStyles(theme: any) {
       // width: "100%",
       // alignSelf: "flex-start",
       flexDirection: "row",
-      justifyContent: "space-between",
+      justifyContent: "flex-start",
       flexWrap: "wrap",
       rowGap: "2px",
     },
