@@ -1,18 +1,23 @@
-import { ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { useTheme } from "../../src/theme"
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Link } from "expo-router";
+import { useRouter } from "expo-router";
 
 export default function TermsOfService() {
+  const router = useRouter();
   const { styles } = useTheme();
+
+  function onBackPress() {
+    router.back();
+  }
 
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.thebigwrap}>
-          <View>
-            <Link style={styles.link} href="/home" >{"<- Home"}</Link>
-          </View>
+          <Pressable onPress={onBackPress}>
+            <Text style={styles.link} >{"<- Back"}</Text>
+          </Pressable>
 
           <View>
             <Text style={styles.h2}>Terms of Service</Text>

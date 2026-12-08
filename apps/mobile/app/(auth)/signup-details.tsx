@@ -38,7 +38,7 @@ export default function SignUpDetails() {
   const [passwordConfirm, setPasswordConfirm] = useState("");
   const [passwordConfirmError, setPasswordConfirmError] = useState("");
   const [isAdult, setIsAdult] = useState(false);
-  const [submitError, setSubmitError] = useState<string|null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const { signup } = useSession();
 
   const canTryContinue =
@@ -147,14 +147,22 @@ export default function SignUpDetails() {
     try {
       await signup(email, password, name);
     } catch (e) {
-      setSubmitError(e instanceof Error ? e.message:"unknown_signup_failure")
+      setSubmitError(e instanceof Error ? e.message : "unknown_signup_failure")
     }
+  }
+
+  function onBackPress() {
+    router.back();
   }
 
   return (
     <SafeAreaView style={styles.safe}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <ScrollView contentContainerStyle={styles.content}>
+          <Pressable onPress={onBackPress}>
+            <Text style={styles.link} >{"<- Back"}</Text>
+          </Pressable>
+
           <View style={styles.thebigwrap}>
             <View style={styles.content2} >
               <View>
@@ -207,7 +215,7 @@ export default function SignUpDetails() {
               </Pressable>
               <View>
                 <Text style={styles.error}>
-                  {submitError === "rate_limited" ? "too many attempts, please try again later!":""}
+                  {submitError === "rate_limited" ? "too many attempts, please try again later!" : ""}
                   {submitError === "email_in_use" && (
                     <>
                       email already in use, please use another or{" "}
@@ -215,7 +223,7 @@ export default function SignUpDetails() {
                       {" "}if you've forgotten it!
                     </>
                   )}
-                  {submitError === "validation_error" ? "something went wrong signing up, please check your details and try again":""}
+                  {submitError === "validation_error" ? "something went wrong signing up, please check your details and try again" : ""}
                 </Text>
               </View>
             </View>

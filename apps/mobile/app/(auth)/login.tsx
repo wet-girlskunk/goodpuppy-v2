@@ -13,7 +13,7 @@ export default function Login() {
 
   const [identity, setIdentity] = useState("");
   const [password, setPassword] = useState("");
-  const [loginError, setLoginErorr] = useState<string|null>(null);
+  const [loginError, setLoginErorr] = useState<string | null>(null);
   const router = useRouter();
 
   async function onLoginPress() {
@@ -28,12 +28,20 @@ export default function Login() {
     login("test@example.com", "password");
   }
 
+  function onBackPress() {
+    router.back();
+  }
+
   return (
     <SafeAreaView style={styles.safe}>
-          <View style={styles.thebigwrap} >
-      <View style={styles.content2}>
+      <View style={styles.thebigwrap} >
+        <Pressable onPress={onBackPress}>
+          <Text style={styles.link} >{"<- Back"}</Text>
+        </Pressable>
+
+        <View style={styles.content2}>
           <Text style={styles.tits}>login</Text>
-           <View style={styles.section}></View>
+          <View style={styles.section}></View>
           <TextInput style={styles.input} placeholder="email address" value={identity} onChangeText={setIdentity} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
           <View style={styles.loginc}>
             <TextInput style={[styles.input, styles.two]} placeholder="password" value={password} onChangeText={setPassword} secureTextEntry autoComplete="current-password" />
@@ -43,10 +51,10 @@ export default function Login() {
           </View>
           <View>
             <Text style={styles.error}>
-              {loginError === "rate_limited" ? "too many attempts, please try again later!":""}
-              {loginError === "invalid_credentials" ? "wrong email or password, please try again!":""}
-              {loginError === "invalid_request" ? "missing email or password!":""}
-              {loginError === "unknown_login_failure" ? "failed to login, please try again later!":""}
+              {loginError === "rate_limited" ? "too many attempts, please try again later!" : ""}
+              {loginError === "invalid_credentials" ? "wrong email or password, please try again!" : ""}
+              {loginError === "invalid_request" ? "missing email or password!" : ""}
+              {loginError === "unknown_login_failure" ? "failed to login, please try again later!" : ""}
             </Text>
           </View>
           <Link style={styles.link} href="/signup">

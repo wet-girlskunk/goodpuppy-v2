@@ -42,49 +42,57 @@ export default function SignUp() {
     });
   }
 
+  function onBackPress() {
+    router.back();
+  }
+
   return (
-        <SafeAreaView style={styles.safe}>
-          <View style={styles.thebigwrap} >
-      <View style={styles.content2}>
-        <View>
-          <Text style={styles.tits}>
-            create new account
-          </Text>
-        </View>
-
-        <View style={styles.section}>
-          <Text style={styles.label}>name</Text>
-
-          <TextInput style={styles.input} placeholder="enter name" value={name} onChangeText={setName} autoCapitalize="words" autoCorrect={false} returnKeyType="done" maxLength={30} />
-        </View>
-        {/* we add avatar stuff later prob */}
-
-        <View style={styles.section}>
-          <Text style={styles.label}>choose avatar</Text>
-
-          <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 12 }}>
-            {avatars.map((avatar) => {
-              const selected = selectedAvatar === avatar.id;
-
-              return (
-                <Pressable key={avatar.id} onPress={() => setSelectedAvatar(avatar.id)} style={{ borderWidth: selected ? 3 : 0, borderColor: theme.t, borderRadius: 50, padding: 3 }}>
-                  <Image source={avatar.image} style={styles.ava} resizeMode="contain" />
-                </Pressable>
-              );
-            })}
-          </View>
-        </View>
-        <Pressable onPress={onContinuePress} disabled={!canContinue} style={({ pressed }) => [styles.continueButton, !canContinue && styles.disabledButton, pressed && canContinue && styles.buttonPressed,]}>
-          <Text style={styles.CT}>
-            continue
-          </Text>
+    <SafeAreaView style={styles.safe}>
+      <View style={styles.thebigwrap} >
+        <Pressable onPress={onBackPress}>
+          <Text style={styles.link} >{"<- Back"}</Text>
         </Pressable>
 
-        <Text style={styles.footer}>
-          everything can be changed later on in the settings
-        </Text>
+        <View style={styles.content2}>
+          <View>
+            <Text style={styles.tits}>
+              create new account
+            </Text>
+          </View>
 
-      </View>
+          <View style={styles.section}>
+            <Text style={styles.label}>name</Text>
+
+            <TextInput style={styles.input} placeholder="enter name" value={name} onChangeText={setName} autoCapitalize="words" autoCorrect={false} returnKeyType="done" maxLength={30} />
+          </View>
+          {/* we add avatar stuff later prob */}
+
+          <View style={styles.section}>
+            <Text style={styles.label}>choose avatar</Text>
+
+            <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 12 }}>
+              {avatars.map((avatar) => {
+                const selected = selectedAvatar === avatar.id;
+
+                return (
+                  <Pressable key={avatar.id} onPress={() => setSelectedAvatar(avatar.id)} style={{ borderWidth: selected ? 3 : 0, borderColor: theme.t, borderRadius: 50, padding: 3 }}>
+                    <Image source={avatar.image} style={styles.ava} resizeMode="contain" />
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+          <Pressable onPress={onContinuePress} disabled={!canContinue} style={({ pressed }) => [styles.continueButton, !canContinue && styles.disabledButton, pressed && canContinue && styles.buttonPressed,]}>
+            <Text style={styles.CT}>
+              continue
+            </Text>
+          </Pressable>
+
+          <Text style={styles.footer}>
+            everything can be changed later on in the settings
+          </Text>
+
+        </View>
       </View>
     </SafeAreaView>
   );

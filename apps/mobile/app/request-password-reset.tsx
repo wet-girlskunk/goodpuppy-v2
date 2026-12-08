@@ -11,6 +11,7 @@ import {
   Alert,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useRouter } from "expo-router";
 import { useSession } from "../src/session";
 
 import { useTheme } from "../src/theme";
@@ -18,11 +19,12 @@ import { useTheme } from "../src/theme";
 export default function ResetPassword() {
   const { styles, theme } = useTheme();
 
-  const {requestPasswordReset} = useSession();
+  const { requestPasswordReset } = useSession();
+  const router = useRouter();
 
   const [emailError, setEmailError] = useState("");
   const [email, setEmail] = useState("");
-  const [submitError, setSubmitError] = useState<string|null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
 
@@ -53,14 +55,22 @@ export default function ResetPassword() {
       setSent(true);
     } catch (error) {
       const msg = error instanceof Error ? error.message : "request_password_reset_failed";
-      setSubmitError(msg === "rate_limited" ? "too many attempts":"something went wrong, please try again")
+      setSubmitError(msg === "rate_limited" ? "too many attempts" : "something went wrong, please try again")
     } finally {
       setSubmitting(false);
     }
   }
 
+  function onBackPress() {
+    router.back();
+  }
+
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg }} >
+      <Pressable onPress={onBackPress}>
+        <Text style={styles.link} >{"<- Back"}</Text>
+      </Pressable>
+
       <View style={styles.signupContainer}>
         <View>
           <Text style={styles.h2}>
@@ -76,7 +86,7 @@ export default function ResetPassword() {
           {(submitError != null) && <Text style={styles.formInputErrorMessage}>{submitError}</Text>}
           {sent && <Text style={styles.goodPoints}>we've got your request, please check your email!</Text>}
         </View>
-        
+
         <Pressable onPress={onSubmitPress} disabled={!canTryContinue}
           style={[
             styles.continueButton,
