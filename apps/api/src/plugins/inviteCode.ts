@@ -1,12 +1,12 @@
 import {db} from "../db/client";
 import {eq} from "drizzle-orm";
-import {groups, groupMemberships} from "@goodpuppy/shared/src/db/schema";
+import {groups, groupMemberships, groupInvites} from "@goodpuppy/shared/src/db/schema";
 
 async function checkUnique(code: string) {
     const [existing] = await db
         .select()
-        .from(groups)
-        .where(eq(groups.inviteCode, code))
+        .from(groupInvites)
+        .where(eq(groupInvites.code, code))
         .limit(1);
     return !existing;
 }
