@@ -11,7 +11,7 @@ export default function DashboardShop() {
 
   const { rewards, loading } = useRewards();
 
-  if (loading) return <Text>Loading shop...</Text>;
+  if (loading&&rewards===null) return <Text>Loading shop...</Text>;
   if (!rewards) {
     return (
       <View>

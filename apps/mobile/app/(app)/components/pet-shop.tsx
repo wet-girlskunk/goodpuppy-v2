@@ -14,7 +14,7 @@ export default function PetShop() {
   const { styles } = useTheme();
   const { rewards, loading, redeemReward } = useRewards();
 
-  if (loading) return <Text>loading shop...</Text>;
+  if (loading && rewards === null) return <Text>loading shop...</Text>;
   if (!rewards) {
     return (
       <View>
