@@ -27,7 +27,13 @@ export default function DashboardShop() {
       <View style={styles.dashboardShopItemContainer}>
         {rewardsToShow.length > 0 ?
           rewardsToShow.map((reward: ShopItemProps) =>
-            <DashboardShopItem rewardId={reward.rewardId} title={reward.title} description={reward.description} price={reward.price} />
+            <DashboardShopItem
+              key={reward.rewardId}
+              rewardId={reward.rewardId}
+              title={reward.title}
+              description={reward.description}
+              price={reward.price}
+            />
           ) :
           <Text style={styles.subh}>You don't have any rewards to buy yet.</Text>
         }

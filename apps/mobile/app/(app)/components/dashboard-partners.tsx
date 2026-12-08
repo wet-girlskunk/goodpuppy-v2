@@ -25,9 +25,15 @@ export default function DashboardPartners() {
     <View>
       {groupMembers && groupMembers.length > 0 ?
         groupMembers.map((groupMember: GroupMembership) => {
-          console.log(`${groupMember.membershipId} ${activeMembership?.membershipId}`)
           if (groupMember.membershipId != activeMembership?.membershipId) {
-            return <Text style={styles.tits2}>{groupMember.name} -- {groupMember.role}</Text>
+            return (
+              <Text
+                key={groupMember.membershipId}
+                style={styles.tits2}
+              >
+                {groupMember.name} -- {groupMember.role}
+              </Text>
+            )
           }
         }) :
         <Text style={styles.tits2}>You don't have any partners at the moment.</Text>
