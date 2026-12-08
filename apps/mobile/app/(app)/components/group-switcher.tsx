@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { View, Text, Pressable } from "react-native";
 import { useRouter } from "expo-router";
-import type { GroupMembershipSummary } from "@goodpuppy/shared";
+import type { GroupMembershipSummary, Role } from "@goodpuppy/shared";
 import { useGroups } from "../../../src/groups";
 
 import { useTheme } from "../../../src/theme";
@@ -22,10 +22,31 @@ export function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
   const active = memberships.find((m) => m.groupId === activeGroupId);
   const [editOpen, setEditOpen] = useState(false);
   const [editName, setEditName] = useState("");
-  const { updateGroup } = useGroups();
+  const { updateGroup, getInviteCode } = useGroups();
+  const [inviteCodeOpen, setInviteCodeOpen] = useState(false);
+  const [inviteRole, setInviteRole] = useState<Role>("pet");
+  const [inviteGenerated, setInviteGenerated] = useState(false);
+  const [inviteCode, setInviteCode] = useState<string|null>(null);
+  const [inviteCodeError, setInviteCodeError] = useState<string|null>(null);
 
   function closeModal() {
     setEditOpen(false);
+  }
+
+  async function getCode() {
+    try {
+      const code = await getInviteCode(activeGroupId!, inviteRole);
+      setInviteCode(code);
+      setInviteGenerated(true);
+    } catch (e) {
+      setInviteCodeError(e instanceof Error ? e.message : "unknown_generation_failure");
+    }
+  }
+
+  function closeInviteModal(){
+    setInviteCodeOpen(false);
+    setInviteCode(null);
+    setInviteGenerated(false);
   }
 
   return (
@@ -40,6 +61,28 @@ export function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
         </View>
       </Pressable>
 
+      <PuppyModal open={inviteCodeOpen} closeModal={closeInviteModal}>
+        <View style={styles.section}>
+            <Text style={styles.label}>New invite code</Text>
+            {(!inviteGenerated&&!inviteCodeError) && <View style={styles.roleContainer}>
+              <Pressable onPress={() => setInviteRole("pet")} style={({ pressed }) => [styles.roleOption, inviteRole === "pet" && styles.selectedRole, pressed && styles.buttonPressed,]} accessibilityRole="radio" accessibilityState={{ checked: inviteRole === "pet" }} >
+                <Text style={styles.roleEmoji}>🐶</Text>
+                <Text style={[styles.roleText, inviteRole === "pet" && styles.selectedRoleText]}>pet</Text>
+              </Pressable>
+
+              <Pressable onPress={() => setInviteRole("owner")} style={({ pressed }) => [styles.roleOption, inviteRole === "owner" && styles.selectedRole, pressed && styles.buttonPressed,]} accessibilityRole="radio" accessibilityState={{ checked: inviteRole === "owner" }} >
+                <Text style={styles.roleEmoji}>🐾</Text>
+                <Text style={[styles.roleText, inviteRole === "owner" && styles.selectedRoleText]}>owner</Text>
+              </Pressable>
+            </View>}
+            {(!inviteGenerated&&!inviteCodeError)&&<Pressable style={({ pressed }) => [styles.button, styles.login, pressed && styles.buttonPressed,]} onPress={getCode} accessibilityRole="button" >
+              <Text style={styles.buttonText}>get code</Text>
+            </Pressable>}
+            {inviteGenerated&& <Text>Invite code: {inviteCode}</Text>}
+            {inviteCodeError&&<Text style={styles.error}>{inviteCodeError}</Text>}
+        </View>
+      </PuppyModal>
+
       <PuppyModal open={open} closeModal={() => setOpen(false)}>
         {/* container for options */}
         {memberships.map((m) => (
@@ -48,7 +91,7 @@ export function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
               <Text style={styles.sheetText}>{m.groupName}</Text>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                 {m.role === "owner" && (
-                  <Pressable>
+                  <Pressable onPress={()=>{setOpen(false); setInviteCodeOpen(true)}}>
                     <Text style={styles.inviteCode}>get invite code</Text>
                   </Pressable>
                 )}
