@@ -66,7 +66,7 @@ router.post("/api/groups/join", requireAuth, sensitiveLimiter, async (req,res)=>
         return res.status(400).json({error: "validation_error", fields});
     }
 
-    const [groupToJoin] = await db.select({groupId: groups.groupId, name: groups.name, inviteCode: groups.inviteCode}).from(groups).where(eq(groups.inviteCode, parsed.data.inviteCode)).limit(1);
+    const [groupToJoin] = await db.select({groupId: groups.groupId, name: groups.name, inviteCode: groups.inviteCode}).from(groups).where(eq(groups.inviteCode, parsed.data.inviteCode.toLowerCase())).limit(1);
     if (!groupToJoin) {
         return res.status(422).json({error: "invalid_invite_code"});
     }
