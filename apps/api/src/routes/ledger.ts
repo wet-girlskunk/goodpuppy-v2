@@ -1,11 +1,11 @@
 import {Router} from "express";
-import {eq, and, asc, desc, sql} from "drizzle-orm";
+import {eq, and, asc, desc, sql, isNull} from "drizzle-orm";
 import {alias} from "drizzle-orm/pg-core";
 import {db} from "../db/client";
 import {ledger, groupMemberships} from "@goodpuppy/shared/src/db/schema";
 import {requireAuth} from "../middleware/auth";
 import {GivePointsSchema, LedgerEntrySchema} from "@goodpuppy/shared";
-import {getMembership} from "../plugins/getMembership"
+import {getMembership} from "../plugins/membershipUtils"
 import { authLimiter, userLimiter, sensitiveLimiter, getLimiter } from "../middleware/rateLimit";
 
 const router = Router();
@@ -16,11 +16,11 @@ const givenToMember = alias(groupMemberships, "givenToMember");
 router.get("/api/ledger", requireAuth, getLimiter, async(req, res) =>{
     const groupId = req.query.group as string | undefined;
     if (!groupId) return res.status(400).json({error:"missing_group"});
-    const [membership] = await db.select({membershipId: groupMemberships.membershipId, groupId: groupMemberships.groupId, role: groupMemberships.role}).from(groupMemberships).where(and(eq(groupMemberships.userId, req.userId!), eq(groupMemberships.groupId, groupId))).limit(1);
+    const membership = await getMembership(groupId, req.userId!)
     if (!membership) return res.status(403).json({error:"not_a_member"});
 
     const latest = req.query.latest ? Number(req.query.latest) : undefined; // amount not required, but sensible limit applied at query level
-    const where = membership.role === "pet" ? and(eq(ledger.groupId, membership.groupId), eq(ledger.givenTo, membership.membershipId)) : eq(ledger.groupId, membership.groupId); // display all members for owners, only pet for pet 
+    const where = membership.role === "pet" ? and(eq(ledger.groupId, groupId), eq(ledger.givenTo, membership.membershipId)) : eq(ledger.groupId, groupId); // display all members for owners, only pet for pet 
 
     const items = await db.select({id: ledger.id,groupId: ledger.groupId,givenBy: ledger.givenBy,givenByName: givenByMember.name,givenTo: ledger.givenTo,givenToName: givenToMember.name,quant: ledger.quant,type: ledger.type,reason: ledger.reason,created: ledger.created,updated: ledger.updated,}).from(ledger)
         .innerJoin(givenByMember, eq(ledger.givenBy, givenByMember.membershipId))
@@ -37,7 +37,7 @@ router.post("/api/ledger", requireAuth, userLimiter, async(req, res) =>{
         return res.status(400).json({error: "validation_error", fields});
     }
 
-    const [requesterMembership] = await db.select({ membershipId: groupMemberships.membershipId, role: groupMemberships.role, name: groupMemberships.name }).from(groupMemberships).where(and(eq(groupMemberships.userId, req.userId!), eq(groupMemberships.groupId, parsed.data.groupId))).limit(1)
+    const requesterMembership = await getMembership(parsed.data.groupId, req.userId!);
     if (!requesterMembership) return res.status(403).json({ error: "not_a_member" });
     // givenBy and givenTo within ledger table are membership id so we need to convert user id within req.userid to a member id for the revelant parsed.groupId
 
@@ -47,7 +47,7 @@ router.post("/api/ledger", requireAuth, userLimiter, async(req, res) =>{
     if (requesterMembership.role === "pet") return res.status(403).json({error:"error_insufficient_priviliges"});
     // puppy cant give other puppies points
 
-    const [targetMembership] = await db.select({memebrshipId: groupMemberships.membershipId, name: groupMemberships.name, role: groupMemberships.role}).from(groupMemberships).where(and(eq(groupMemberships.membershipId, parsed.data.givenTo), eq(groupMemberships.groupId, parsed.data.groupId))).limit(1);
+    const [targetMembership] = await db.select({memebrshipId: groupMemberships.membershipId, name: groupMemberships.name, role: groupMemberships.role}).from(groupMemberships).where(and(eq(groupMemberships.membershipId, parsed.data.givenTo), eq(groupMemberships.groupId, parsed.data.groupId), isNull(groupMemberships.leftAt))).limit(1);
     if (!targetMembership) return res.status(400).json({error:"target_not_found"});
     if (targetMembership.role !== "pet") return res.status(422).json({error:"can_only_give_to_pet"});
 
