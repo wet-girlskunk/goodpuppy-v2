@@ -15,7 +15,7 @@ type GroupsCtx = {
     refetch: () => Promise<void>;
     createGroup: (name: string, displayName: string, role: Role, petLabel: PetLabel) => Promise<Group>;
     activeGroupId: string;
-    saveActiveGroup: (groupId: string) => void;
+    saveActiveGroupId: (groupId: string) => void;
     joinGroup: (inviteCode: string, displayName: string, role: Role, petLabel: PetLabel) => Promise<Group>;
     activeMembership: GroupMembershipSummary | null;
     updateGroup: (groupId: string, name: string) => Promise<Group>;
@@ -29,7 +29,7 @@ export async function loadActiveGroupFromStorage() {
     return SecureStore.getItemAsync(ACTIVE_GROUP_KEY);
 }
 
-export async function saveActiveGroupToStorage(groupId: string) {
+export async function saveActiveGroupIdToStorage(groupId: string) {
     if (Platform.OS === "web") {
         localStorage.setItem(ACTIVE_GROUP_KEY, groupId);
     } else {
@@ -60,15 +60,15 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
         if (possibleActiveGroups?.find((g) => g == storedActiveGroup)) {
             setActiveGroupId(storedActiveGroup || "");
         } else if (memberships && memberships.length > 0) {
-            saveActiveGroup(memberships[0].groupId); //fallback to first if group never selected
+            saveActiveGroupId(memberships[0].groupId); //fallback to first if group never selected
         } else {
             setActiveGroupId("");
         }
     }, [memberships]);
 
-    const saveActiveGroup = (groupId: string) => {
+    const saveActiveGroupId = (groupId: string) => {
         setActiveGroupId(groupId);
-        saveActiveGroupToStorage(groupId);
+        saveActiveGroupIdToStorage(groupId);
     }
 
     useEffect(() => {
@@ -134,7 +134,7 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
             displayName: data.newMembership.name,
             inviteCode: data.groupRecord.inviteCode
         }] : []);
-        saveActiveGroup(data.groupRecord.groupId);
+        saveActiveGroupId(data.groupRecord.groupId);
         return data.groupRecord;
     }, []);
 
@@ -162,7 +162,7 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
             displayName: data.newMembership.name,
             inviteCode: data.groupToJoin.inviteCode
         }] : []);
-        saveActiveGroup(data.groupToJoin.groupId);
+        saveActiveGroupId(data.groupToJoin.groupId);
         return data.groupToJoin;
     }, []);
 
@@ -199,7 +199,7 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
     }, [setMemberships]);
 
     return (
-        <Ctx.Provider value={{ memberships, loading, refetch, createGroup, activeGroupId, saveActiveGroup, joinGroup, activeMembership, updateGroup, deleteGroup }}>{children}</Ctx.Provider>
+        <Ctx.Provider value={{ memberships, loading, refetch, createGroup, activeGroupId, saveActiveGroupId, joinGroup, activeMembership, updateGroup, deleteGroup }}>{children}</Ctx.Provider>
     )
 }
 

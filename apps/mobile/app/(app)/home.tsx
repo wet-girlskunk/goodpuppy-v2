@@ -9,7 +9,7 @@ import Dashboard from "./components/dashboard";
 export default function Home() {
   const { theme, styles } = useTheme();
 
-  const { memberships, activeGroupId, saveActiveGroup, activeMembership } = useGroups(); // use this to query api for /ledger?groupid=${activeGroupId}
+  const { memberships, activeGroupId, saveActiveGroupId, activeMembership } = useGroups(); // use this to query api for /ledger?groupid=${activeGroupId}
 
   // temp
   const role: Role | null = activeMembership && activeMembership.role;
@@ -34,7 +34,7 @@ export default function Home() {
             <GroupSwitcher
               memberships={memberships ?? []}
               activeGroupId={activeGroupId}
-              onSelect={saveActiveGroup}
+              onSelect={saveActiveGroupId}
             />
           </View>
 
