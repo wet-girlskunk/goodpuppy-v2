@@ -67,7 +67,7 @@ router.post("/api/ledger", requireAuth, userLimiter, async(req, res) =>{
 })
 
 router.get("/api/ledger/totals", requireAuth, getLimiter, async (req, res) => {
-    const groupId = param(req, "group")
+    const groupId = queryUuid(req, "group")
     if (!groupId) return res.status(400).json({error: "missing_group"});
 
     const membership = await getMembership(groupId, req.userId!);
