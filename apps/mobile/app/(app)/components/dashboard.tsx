@@ -1,7 +1,4 @@
-import {
-  Text,
-  View
-} from "react-native";
+import { View } from "react-native";
 
 import { Role } from "@goodpuppy/shared";
 
@@ -10,11 +7,13 @@ import PointsTotals from "./points-totals";
 import DashboardSection from "./dashboard-section";
 import Ledger from "./ledger";
 import DashboardShop from "./dashboard-shop";
+import DashboardPartners from "./dashboard-partners";
 
 export const LEDGER_ITEMS_SHOWN_ON_DASHBOARD = 3;
 
 export default function Dashboard({ role }: { role: Role }) {
   const { styles } = useTheme();
+
   return (
     <View style={{ width: "100%", alignItems: "center", paddingVertical: 20, paddingBottom: 100, }} >
 
@@ -29,7 +28,7 @@ export default function Dashboard({ role }: { role: Role }) {
       </DashboardSection>
 
       <DashboardSection title={"Your partners"} >
-        <Text style={styles.tits2}>This will have your lovely partners at some point. :3</Text>
+        <DashboardPartners />
       </DashboardSection>
     </View>
   );

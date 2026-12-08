@@ -21,6 +21,7 @@ type GroupsCtx = {
     updateGroup: (groupId: string, name: string) => Promise<Group>;
     deleteGroup: (groupId: string) => Promise<void>;
     getInviteCode: (groupId: string, role: Role) => Promise<string>;
+    getGroupMembers: (groupId: string) => Promise<GroupMembership[]>;
 }
 
 const Ctx = createContext<GroupsCtx | null>(null);
@@ -94,6 +95,19 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
             setLoading(false);
         }
     }, [status]);
+
+    const getGroupMembers = useCallback(async (groupId: string) => {
+        const token = await loadToken();
+        const res = await fetch(`${API_URL}/api/groups/members?group=${groupId}`, {
+            headers: { Authorization: `Bearer ${token}` }
+        })
+        if (!res.ok) {
+            const err = await res.json();
+            throw new Error(err.error ?? "get_group_members_failed");
+        }
+        const data = await res.json();
+        return data.members;
+    }, [activeGroupId])
 
     useEffect(() => {
         if (status === "signed_in") refetch();
@@ -197,15 +211,15 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
             throw new Error(err.error ?? "delete_group_failed");
         }
         setMemberships((prev) => prev ? prev.filter((r) => r.groupId !== groupId) : prev);
-    },[setMemberships]);
+    }, [setMemberships]);
 
-    const getInviteCode = useCallback(async(groupId:string, role: Role)=> {
+    const getInviteCode = useCallback(async (groupId: string, role: Role) => {
         const token = await loadToken();
         console.log(role)
-        const res = await fetch(`${API_URL}/api/groups/${groupId}/invite`,{
+        const res = await fetch(`${API_URL}/api/groups/${groupId}/invite`, {
             method: "POST",
-            headers: { Authorization: `Bearer ${token}`, "Content-Type":"application/json"},
-            body: JSON.stringify({role:role})
+            headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+            body: JSON.stringify({ role: role })
         });
         if (!res.ok) {
             const err = await res.json();
@@ -214,12 +228,12 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
         const data = await res.json();
         console.log(data)
         return data.code;
-    },[])
+    }, [])
 
     const activeGroup = memberships?.find((m) => m.groupId == activeGroupId) || null;
 
     return (
-        <Ctx.Provider value={{ memberships, loading, refetch, createGroup, activeGroupId, saveActiveGroupId, joinGroup, activeMembership, updateGroup, deleteGroup, getInviteCode }}>{children}</Ctx.Provider>
+        <Ctx.Provider value={{ memberships, loading, refetch, createGroup, activeGroupId, saveActiveGroupId, joinGroup, activeMembership, updateGroup, deleteGroup, getInviteCode, getGroupMembers }}>{children}</Ctx.Provider>
     )
 }
 
