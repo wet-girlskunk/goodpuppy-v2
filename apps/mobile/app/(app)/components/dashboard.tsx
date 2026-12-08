@@ -11,6 +11,8 @@ import DashboardSection from "./dashboard-section";
 import Ledger from "./ledger";
 import DashboardShop from "./dashboard-shop";
 
+export const LEDGER_ITEMS_SHOWN_ON_DASHBOARD = 3;
+
 export default function Dashboard({ role }: { role: Role }) {
   const { styles } = useTheme();
   return (
@@ -19,7 +21,7 @@ export default function Dashboard({ role }: { role: Role }) {
       <PointsTotals />
 
       <DashboardSection title={"Latest Activity"} >
-        <Ledger max={3} />
+        <Ledger max={LEDGER_ITEMS_SHOWN_ON_DASHBOARD} />
       </DashboardSection>
 
       <DashboardSection title={"Shop"} >

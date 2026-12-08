@@ -1,20 +1,34 @@
+import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
+
 import { useTheme } from "../../../src/theme";
 import { useGroups } from "../../../src/groups";
+import { useRewards } from "../../../src/rewards";
 
 export type DashboardShopItemProps = {
+  rewardId: string;
   title: string;
-  description: string;
+  description?: string;
   price: string;
 }
 
-export default function DashboardShopItem({ title, description, price }: DashboardShopItemProps) {
+export default function DashboardShopItem({ rewardId, title, description, price }: DashboardShopItemProps) {
   const { styles, theme } = useTheme();
 
   const { activeGroup } = useGroups();
+  const { redeemReward } = useRewards();
 
-  function redeemShopItem() {
-    console.log("meow"); // todo: make this actually work.
+  const [error, setError] = useState<string | null>(null);
+  const isPet = activeGroup?.role == "pet";
+
+  async function redeemShopItem() {
+    if (isPet) {
+      try {
+        await redeemReward(rewardId);
+      } catch (e) {
+        setError(e instanceof Error ? e.message : "redeem_failed");
+      }
+    }
   }
 
   return (
@@ -29,9 +43,13 @@ export default function DashboardShopItem({ title, description, price }: Dashboa
         </Text>
       </View>
 
-      <Pressable disabled={activeGroup?.role == "owner"} style={{ ...styles.pointsTotalModifyButton, backgroundColor: theme.p5 }} onPress={redeemShopItem}>
-        <Text style={styles.pointsTotalModifyButtonText}>{price}</Text>
-      </Pressable>
+      <View>
+        <Pressable disabled={!isPet} style={{ ...styles.pointsTotalModifyButton, backgroundColor: theme.p5 }} onPress={redeemShopItem}>
+          <Text style={styles.pointsTotalModifyButtonText}>{price}</Text>
+        </Pressable>
+
+        {error && <Text style={styles.subh}>{error}</Text>}
+      </View>
     </View>
   );
 };

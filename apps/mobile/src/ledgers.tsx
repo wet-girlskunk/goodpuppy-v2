@@ -9,7 +9,7 @@ const API_URL = "http://172.27.17.147:3000"; //we still need to move this to a .
 type LedgersCtx = {
     entries: LedgerEntry[] | null;
     loading: boolean;
-    refetch: (latest?: number) => Promise<void>;
+    refetchLedger: (latest?: number) => Promise<void>;
     refetchTotals: () => Promise<void>;
     givePoints: (givenTo: string, amount: number, reason: string) => Promise<LedgerEntry>;
     totals: LedgerTotal[] | null;
@@ -26,7 +26,7 @@ export function LedgersProvider({ children }: { children: React.ReactNode }) {
 
     const POLL_INTERVAL = __DEV__ ? 15 * 1000 : 60 * 1000;
 
-    const refetch = useCallback(async (latest?: number) => {
+    const refetchLedger = useCallback(async (latest?: number) => {
         if (status !== "signed_in" || !activeGroupId) {
             setEntries(null);
             return;
@@ -85,25 +85,25 @@ export function LedgersProvider({ children }: { children: React.ReactNode }) {
         }
     }*/
 
-    
+
 
     /*const redeemReward = useCallback(async(rewardId: string)=>{*/
     useEffect(() => {
         let totalsInterval: ReturnType<typeof setInterval>;
         let ledgerInterval: ReturnType<typeof setInterval>;
-        refetch();
+        refetchLedger();
         refetchTotals();
         totalsInterval = setInterval(refetchTotals, POLL_INTERVAL);
-        ledgerInterval = setInterval(refetch, POLL_INTERVAL);
+        ledgerInterval = setInterval(refetchLedger, POLL_INTERVAL);
 
         return () => {
             clearInterval(totalsInterval);
             clearInterval(ledgerInterval);
             //must clear on each return, otherwise activeGroupId ends up unset and clears whole page
         }
-    }, [refetch, refetchTotals]);
+    }, [refetchLedger, refetchTotals]);
 
-    return (<Ctx.Provider value={{ entries, refetch, givePoints, loading, refetchTotals, totals }}>{children}</Ctx.Provider>)
+    return (<Ctx.Provider value={{ entries, refetchLedger, givePoints, loading, refetchTotals, totals }}>{children}</Ctx.Provider>)
 }
 export function useLedgers() {
     const ctx = useContext(Ctx);

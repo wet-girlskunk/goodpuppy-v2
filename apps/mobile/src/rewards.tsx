@@ -3,13 +3,14 @@ import { loadToken, useSession } from "./session";
 import { LedgerEntry, Redemption, RewardSummary } from "@goodpuppy/shared";
 import { useGroups } from "./groups";
 import { useLedgers } from "./ledgers";
+import { LEDGER_ITEMS_SHOWN_ON_DASHBOARD } from "../app/(app)/components/dashboard";
 
 const API_URL = "http://172.27.17.147:3000";
 
 type RewardsCtx = {
     rewards: RewardSummary[] | null;
     loading: boolean;
-    refetch: () => Promise<void>;
+    refetchRewards: () => Promise<void>;
     createReward: (title: string, description: string, price: number) => Promise<RewardSummary>;
     redeemReward: (rewardId: string) => Promise<{ ledgerEntry: LedgerEntry, redemption: Redemption }>;
     updateReward: (rewardId: string, title: string, description: string, price: number) => Promise<RewardSummary>;
@@ -23,10 +24,10 @@ export function RewardsProvider({ children }: { children: React.ReactNode }) {
     const { activeGroupId, activeMembership } = useGroups();
     const [rewards, setRewards] = useState<RewardSummary[] | null>(null);
     const [loading, setLoading] = useState(false);
-    const { refetchTotals } = useLedgers();
+    const { refetchLedger, refetchTotals } = useLedgers();
     const POLL_INTERVAL = __DEV__ ? 15 * 1000 : 60 * 1000;
 
-    const refetch = useCallback(async () => {
+    const refetchRewards = useCallback(async () => {
         if (status !== "signed_in" || !activeGroupId) {
             setRewards(null);
             return
@@ -64,12 +65,12 @@ export function RewardsProvider({ children }: { children: React.ReactNode }) {
     }, [activeGroupId, activeMembership]);
 
     useEffect(() => {
-        refetch();
+        refetchRewards();
         let interval: ReturnType<typeof setInterval>;
 
-        interval = setInterval(refetch, POLL_INTERVAL);
+        interval = setInterval(refetchRewards, POLL_INTERVAL);
         return () => { clearInterval(interval) }
-    }, [refetch]);
+    }, [refetchRewards]);
 
     const redeemReward = useCallback(async (rewardId: string) => {
         const token = await loadToken();
@@ -82,6 +83,7 @@ export function RewardsProvider({ children }: { children: React.ReactNode }) {
             throw new Error(err.error ?? "redeem_failed");
         }
         await refetchTotals();
+        await refetchLedger(LEDGER_ITEMS_SHOWN_ON_DASHBOARD)
         return res.json();
     }, [refetchTotals]);
 
@@ -117,7 +119,7 @@ export function RewardsProvider({ children }: { children: React.ReactNode }) {
         setRewards((prev) => prev ? prev.filter((r) => r.rewardId !== rewardId) : prev);
     }, [])
 
-    return (<Ctx.Provider value={{ refetch, rewards, loading, createReward, redeemReward, updateReward, deleteReward }}>{children}</Ctx.Provider>)
+    return (<Ctx.Provider value={{ refetchRewards, rewards, loading, createReward, redeemReward, updateReward, deleteReward }}>{children}</Ctx.Provider>)
 }
 
 export function useRewards() {
