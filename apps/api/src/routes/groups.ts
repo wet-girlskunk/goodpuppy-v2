@@ -84,7 +84,7 @@ router.get("/api/groups/members", requireAuth, getLimiter, async(req,res)=> {
     const membership = await getMembership(groupId, req.userId!);
     if (!membership) return res.status(403).json({error:"not_a_member"});
 
-    const members = await db.select({membershipId: groupMemberships.membershipId, name: groupMemberships.name, role:groupMemberships.role, petLabel:groupMemberships.petLabel}).from(groupMemberships).where(and(eq(groupMemberships.groupId, groupId), isNull(groupMemberships.leftAt)));
+    const members = await db.select({membershipId: groupMemberships.membershipId, name: groupMemberships.name, role:groupMemberships.role, petLabel:groupMemberships.petLabel}).from(groupMemberships).where(and(eq(groupMemberships.groupId, groupId)));
     res.json({members});
 })
 
@@ -97,7 +97,7 @@ router.post("/api/groups/join", requireAuth, sensitiveLimiter, async (req,res)=>
     }
     const code = parsed.data.inviteCode.toLowerCase();
 
-    const [invite] = await db.select({inviteId: groupInvites.id, groupId: groupInvites.groupId, role: groupInvites.role, groupName: groups.name}).from(groupInvites).innerJoin(groups, eq(groups.groupId, groupInvites.groupId)).where(and(eq(groupInvites.code, code), isNull(groupInvites.usedAt), gt(groupInvites.expiresAt, new Date()))).limit(1);
+    const [invite] = await db.select({inviteId: groupInvites.id, groupId: groupInvites.groupId, role: groupInvites.role, groupName: groups.name}).from(groupInvites).innerJoin(groups, eq(groups.groupId, groupInvites.groupId)).where(and(eq(groupInvites.code, code), gt(groupInvites.expiresAt, new Date()))).limit(1);
     if (!invite) return res.status(422).json({error:"invalid_invite_code"})
 
     const existing = await getMembership(invite.groupId, req.userId!);
