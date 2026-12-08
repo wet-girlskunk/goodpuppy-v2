@@ -48,7 +48,9 @@ export function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
               <Text style={styles.sheetText}>{m.groupName}</Text>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                 {m.role === "owner" && (
-                  <Text style={styles.inviteCode}>{m.inviteCode.toUpperCase()}</Text> // this *technically* exists but adding it to schema seems to break things
+                  <Pressable>
+                    <Text style={styles.inviteCode}>get invite code</Text>
+                  </Pressable>
                 )}
                 {m.groupId === activeGroupId && <Text style={styles.sheetText}>✓</Text>}
               </View>
