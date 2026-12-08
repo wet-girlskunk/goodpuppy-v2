@@ -19,6 +19,9 @@ export default function Welcome() {
   function onLoginPress() {
     router.navigate("/login");
   }
+  function onSignupPress(){
+    router.navigate("/signup")
+  }
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -34,6 +37,11 @@ export default function Welcome() {
             <Pressable onPress={onLoginPress} accessibilityRole="button">
               <Text style={styles.link}>
                 already have an account?
+              </Text>
+            </Pressable>
+            <Pressable onPress={onSignupPress} accessibilityRole="button">
+              <Text style={styles.link}>
+                need an account?
               </Text>
             </Pressable>
 
