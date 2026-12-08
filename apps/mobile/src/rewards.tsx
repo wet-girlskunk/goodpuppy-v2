@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useCallback, useEffect } from "react";
-import {loadToken, useSession} from "./session";
+import { loadToken, useSession } from "./session";
 import { LedgerEntry, Redemption, RewardSummary } from "@goodpuppy/shared";
 import { useGroups } from "./groups";
 import { useLedgers } from "./ledgers";
@@ -7,26 +7,26 @@ import { useLedgers } from "./ledgers";
 const API_URL = "http://172.27.17.147:3000";
 
 type RewardsCtx = {
-    rewards: RewardSummary[]|null;
+    rewards: RewardSummary[] | null;
     loading: boolean;
-    refetch: ()=> Promise<void>;
-    createReward: (title:string, description:string, price:number) => Promise<RewardSummary>;
-    redeemReward: (rewardId: string) => Promise<{ledgerEntry: LedgerEntry, redemption: Redemption}>;
-    updateReward: (rewardId: string, title: string, description:string, price: number) => Promise<RewardSummary>;
+    refetch: () => Promise<void>;
+    createReward: (title: string, description: string, price: number) => Promise<RewardSummary>;
+    redeemReward: (rewardId: string) => Promise<{ ledgerEntry: LedgerEntry, redemption: Redemption }>;
+    updateReward: (rewardId: string, title: string, description: string, price: number) => Promise<RewardSummary>;
     deleteReward: (rewardId: string) => Promise<void>;
 }
 
-const Ctx = createContext<RewardsCtx|null>(null);
+const Ctx = createContext<RewardsCtx | null>(null);
 
-export function RewardsProvider({children}: {children: React.ReactNode}) {
-    const {status} = useSession();
-    const {activeGroupId, activeMembership} = useGroups();
-    const [rewards, setRewards] = useState<RewardSummary[]|null>(null);
+export function RewardsProvider({ children }: { children: React.ReactNode }) {
+    const { status } = useSession();
+    const { activeGroupId, activeMembership } = useGroups();
+    const [rewards, setRewards] = useState<RewardSummary[] | null>(null);
     const [loading, setLoading] = useState(false);
-    const {refetchTotals} = useLedgers();
+    const { refetchTotals } = useLedgers();
     const POLL_INTERVAL = __DEV__ ? 15 * 1000 : 60 * 1000;
 
-    const refetch = useCallback(async()=>{
+    const refetch = useCallback(async () => {
         if (status !== "signed_in" || !activeGroupId) {
             setRewards(null);
             return
@@ -36,30 +36,30 @@ export function RewardsProvider({children}: {children: React.ReactNode}) {
         try {
             const token = await loadToken();
             const res = await fetch(`${API_URL}/api/rewards?group=${activeGroupId}`, {
-                headers:{Authorization: `Bearer ${token}`}
+                headers: { Authorization: `Bearer ${token}` }
             });
             if (!res.ok) throw new Error("fetch_rewards_failed");
             const data = await res.json();
             setRewards(data.rewards);
-        } finally{setLoading(false);}
+        } finally { setLoading(false); }
     }, [status, activeGroupId]);
 
-    const createReward = useCallback(async(title: string, description: string, price:number)=>{
+    const createReward = useCallback(async (title: string, description: string, price: number) => {
         const token = await loadToken();
         const res = await fetch(`${API_URL}/api/rewards`, {
             method: "POST",
-            headers:{
-                "Content-Type":"application/json",
+            headers: {
+                "Content-Type": "application/json",
                 Authorization: `Bearer ${token}`
             },
-            body:JSON.stringify({groupId: activeGroupId, title, description, price})
+            body: JSON.stringify({ groupId: activeGroupId, title, description, price })
         });
         if (!res.ok) {
             const err = await res.json();
             throw new Error(err.error ?? "create_reward_failed")
         }
         const data = await res.json();
-        setRewards((prev) => prev ? [data.reward, ...prev]:[data.reward]);
+        setRewards((prev) => prev ? [data.reward, ...prev] : [data.reward]);
         return data.reward;
     }, [activeGroupId, activeMembership]);
 
@@ -68,59 +68,59 @@ export function RewardsProvider({children}: {children: React.ReactNode}) {
         let interval: ReturnType<typeof setInterval>;
 
         interval = setInterval(refetch, POLL_INTERVAL);
-        return () => {clearInterval(interval)}
+        return () => { clearInterval(interval) }
     }, [refetch]);
 
-    const redeemReward = useCallback(async(rewardId: string)=>{
+    const redeemReward = useCallback(async (rewardId: string) => {
         const token = await loadToken();
         const res = await fetch(`${API_URL}/api/rewards/${rewardId}/redeem`, {
             method: "POST",
-            headers:{Authorization: `Bearer ${token}`}
+            headers: { Authorization: `Bearer ${token}` }
         });
         if (!res.ok) {
             const err = await res.json();
-            throw new Error (err.error ?? "redeem_failed");
+            throw new Error(err.error ?? "redeem_failed");
         }
         await refetchTotals();
         return res.json();
-    },[refetchTotals]);
+    }, [refetchTotals]);
 
-    const updateReward = useCallback(async(rewardId: string, title: string, description:string, price: number)=>{
+    const updateReward = useCallback(async (rewardId: string, title: string, description: string, price: number) => {
         const token = await loadToken();
         const res = await fetch(`${API_URL}/api/rewards/${rewardId}`, {
             method: "PATCH",
-            headers:{
-                "Content-Type":"application/json",
+            headers: {
+                "Content-Type": "application/json",
                 Authorization: `Bearer ${token}`
             },
-            body:JSON.stringify({title: title, description: description, price:price})
+            body: JSON.stringify({ title: title, description: description, price: price })
         });
         if (!res.ok) {
             const err = await res.json();
-            throw new Error (err.error ?? "update_reward_failed");
+            throw new Error(err.error ?? "update_reward_failed");
         }
-        const data=await res.json();
+        const data = await res.json();
         setRewards((prev) => prev ? prev.map((r) => r.rewardId === rewardId ? { ...r, ...data.reward } : r) : prev);
         return data.reward;
-    },[]);
+    }, []);
 
-    const deleteReward = useCallback(async(rewardId: string)=>{
+    const deleteReward = useCallback(async (rewardId: string) => {
         const token = await loadToken();
-        const res = await fetch(`${API_URL}/api/rewards/${rewardId}`,{
+        const res = await fetch(`${API_URL}/api/rewards/${rewardId}`, {
             method: "DELETE",
-            headers:{Authorization: `Bearer ${token}`}
+            headers: { Authorization: `Bearer ${token}` }
         });
         if (!res.ok) {
             const err = await res.json();
             throw new Error(err.error ?? "delete_reward_failed");
         }
         setRewards((prev) => prev ? prev.filter((r) => r.rewardId !== rewardId) : prev);
-    },[])
+    }, [])
 
-    return (<Ctx.Provider value={{refetch, rewards, loading, createReward, redeemReward, updateReward, deleteReward}}>{children}</Ctx.Provider>)
+    return (<Ctx.Provider value={{ refetch, rewards, loading, createReward, redeemReward, updateReward, deleteReward }}>{children}</Ctx.Provider>)
 }
 
-export function useRewards(){
+export function useRewards() {
     const ctx = useContext(Ctx);
     if (!ctx) throw new Error("userewards must be used inside rewardsprovider");
     return ctx;
