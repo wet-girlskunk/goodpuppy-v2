@@ -7,6 +7,7 @@ import {requireAuth} from "../middleware/auth";
 import {GivePointsSchema, LedgerEntrySchema} from "@goodpuppy/shared";
 import {getMembership} from "../plugins/membershipUtils"
 import { authLimiter, userLimiter, sensitiveLimiter, getLimiter } from "../middleware/rateLimit";
+import { param, queryUuid } from "../middleware/params";
 
 const router = Router();
 
@@ -14,7 +15,7 @@ const givenByMember = alias(groupMemberships, "givenByMember");
 const givenToMember = alias(groupMemberships, "givenToMember");
 
 router.get("/api/ledger", requireAuth, getLimiter, async(req, res) =>{
-    const groupId = req.query.group as string | undefined;
+    const groupId = queryUuid(req, "group")
     if (!groupId) return res.status(400).json({error:"missing_group"});
     const membership = await getMembership(groupId, req.userId!)
     if (!membership) return res.status(403).json({error:"not_a_member"});
@@ -66,7 +67,7 @@ router.post("/api/ledger", requireAuth, userLimiter, async(req, res) =>{
 })
 
 router.get("/api/ledger/totals", requireAuth, getLimiter, async (req, res) => {
-    const groupId = req.query.group as string | undefined;
+    const groupId = param(req, "group")
     if (!groupId) return res.status(400).json({error: "missing_group"});
 
     const membership = await getMembership(groupId, req.userId!);

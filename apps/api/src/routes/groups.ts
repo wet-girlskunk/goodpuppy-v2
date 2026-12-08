@@ -9,6 +9,7 @@ import { generateInvite } from "../plugins/inviteCode";
 import {getMembership, hasNoOwner} from "../plugins/membershipUtils";
 import { authLimiter, userLimiter, sensitiveLimiter, getLimiter } from "../middleware/rateLimit";
 import { validateUuidParams } from "../middleware/validateUuidParams";
+import { param, queryUuid } from "../middleware/params";
 
 
 const router = Router();
@@ -30,7 +31,7 @@ router.get("/api/groups", requireAuth, getLimiter, async (req,res) => {
 })
 
 router.get("/api/groups/:groupId/invites", requireAuth, validateUuidParams("groupId"), getLimiter, async (req,res) => {
-    const {groupId} = req.params;
+    const groupId = param(req, "groupId");
     if (!groupId) return res.status(400).json({error:"missing_group"});
     const membership = await getMembership(groupId, req.userId!);
     if (!membership) return res.status(403).json({error:"not_a_member"});
@@ -41,7 +42,7 @@ router.get("/api/groups/:groupId/invites", requireAuth, validateUuidParams("grou
 })
 
 router.post("/api/groups/:groupId/invite", requireAuth, validateUuidParams("groupId"), sensitiveLimiter, async(req,res)=>{
-    const {groupId} = req.params;
+    const groupId = param(req, "groupId");
     const parsed = CreateInviteSchema.safeParse(req.body);
     if (!parsed.success) {
         const fields: Record<string, string> = {};
@@ -77,7 +78,7 @@ router.post("/api/groups", requireAuth, sensitiveLimiter, async (req,res) => {
 })
 
 router.get("/api/groups/members", requireAuth, getLimiter, async(req,res)=> {
-    const groupId = req.query.group as string | undefined;
+    const groupId = queryUuid(req, "group")
     if (!groupId) return res.status(400).json({error:"missing_group"});
 
     const membership = await getMembership(groupId, req.userId!);
@@ -113,7 +114,7 @@ router.post("/api/groups/join", requireAuth, sensitiveLimiter, async (req,res)=>
 })
 
 router.patch("/api/groups/:groupId", requireAuth, validateUuidParams("groupId"), sensitiveLimiter, async (req, res) => {
-    const {groupId} = req.params;
+    const groupId = param(req, "groupId");
     const parsed = UpdateGroupSchema.safeParse(req.body);
     if(!parsed.success) {
         const fields: Record<string, string> = {};
@@ -131,7 +132,7 @@ router.patch("/api/groups/:groupId", requireAuth, validateUuidParams("groupId"),
 })
 
 router.post("/api/groups/:groupId/leave", requireAuth, validateUuidParams("groupId"), sensitiveLimiter, async(req,res)=> {
-    const {groupId} = req.params;
+    const groupId = param(req, "groupId");
     const membership = await getMembership(groupId, req.userId!);
     if(!membership) return res.status(403).json({error:"not_a_member"});
 
@@ -140,7 +141,7 @@ router.post("/api/groups/:groupId/leave", requireAuth, validateUuidParams("group
 });
 
 router.delete("/api/groups/:groupId", requireAuth, validateUuidParams("groupId"), sensitiveLimiter, async(req,res)=>{
-    const {groupId} = req.params;
+    const groupId = param(req, "groupId");
     const [existingGroup] = await db.select({groupId: groups.groupId}).from(groups).where(eq(groups.groupId, groupId)).limit(1);
     if (!existingGroup) return res.status(404).json({error:"group_not_found"});
 

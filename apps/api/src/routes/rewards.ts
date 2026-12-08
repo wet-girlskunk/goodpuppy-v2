@@ -6,11 +6,12 @@ import { requireAuth } from "../middleware/auth";
 import { getMembership } from "../plugins/membershipUtils";
 import { CreateRewardSchema, GivePointsSchema, LedgerEntrySchema, UpdateRewardSchema } from "@goodpuppy/shared";
 import { authLimiter, userLimiter, sensitiveLimiter, getLimiter } from "../middleware/rateLimit";
+import { queryUuid, param } from "../middleware/params";
 
 const router = Router();
 
 router.get("/api/rewards", requireAuth, getLimiter, async (req, res) => {
-    const groupId = req.query.group as string | undefined;
+    const groupId = queryUuid(req, "group")
     if (!groupId) return res.status(400).json({ error: "missing_group" });
     const membership = await getMembership(groupId, req.userId!);
     if (!membership) return res.status(403).json({ error: "not_a_member" });
@@ -43,7 +44,7 @@ router.post("/api/rewards", requireAuth, sensitiveLimiter, async (req, res) => {
 })
 
 router.post("/api/rewards/:rewardId/redeem", requireAuth, userLimiter, async (req, res) => {
-    const { rewardId } = req.params;
+    const rewardId = param(req, "rewardId");
     const [reward] = await db.select({ groupId: rewards.groupId, price: rewards.price, title: rewards.title }).from(rewards).where(eq(rewards.rewardId, rewardId)).limit(1);
     if (!reward) return res.status(404).json({ error: "reward_not_found" });
     const membership = await getMembership(reward.groupId, req.userId!);
@@ -65,7 +66,7 @@ router.post("/api/rewards/:rewardId/redeem", requireAuth, userLimiter, async (re
 })
 
 router.patch("/api/rewards/:rewardId", requireAuth, sensitiveLimiter, async (req, res) => {
-    const { rewardId } = req.params;
+    const rewardId = param(req, "rewardId");
     const parsed = UpdateRewardSchema.safeParse(req.body);
     if (!parsed.success) {
         const fields: Record<string, string> = {};
@@ -92,7 +93,7 @@ router.patch("/api/rewards/:rewardId", requireAuth, sensitiveLimiter, async (req
 })
 
 router.delete("/api/rewards/:rewardId", requireAuth, sensitiveLimiter, async (req, res) => {
-    const { rewardId } = req.params;
+    const rewardId = param(req, "rewardId");
     const [existingReward] = await db.select({ groupId: rewards.groupId }).from(rewards).where(eq(rewards.rewardId, rewardId)).limit(1);
     if (!existingReward) return res.status(404).json({ error: "reward_not_found" });
 
