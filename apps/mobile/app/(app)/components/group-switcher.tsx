@@ -78,7 +78,7 @@ export function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
             {(!inviteGenerated&&!inviteCodeError)&&<Pressable style={({ pressed }) => [styles.button, styles.login, pressed && styles.buttonPressed,]} onPress={getCode} accessibilityRole="button" >
               <Text style={styles.buttonText}>get code</Text>
             </Pressable>}
-            {inviteGenerated&& <Text>Invite code: {inviteCode}</Text>}
+            {inviteGenerated&& <Text style={styles.label}>Invite code: {inviteCode}</Text>}
             {inviteCodeError&&<Text style={styles.error}>{inviteCodeError}</Text>}
         </View>
       </PuppyModal>
