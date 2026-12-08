@@ -11,7 +11,7 @@ export default function DashboardShop() {
 
   const { rewards, loading } = useRewards();
 
-  if (loading&&rewards===null) return <Text>Loading shop...</Text>;
+  if (loading && rewards === null) return <Text>Loading shop...</Text>;
   if (!rewards) {
     return (
       <View>
@@ -27,7 +27,7 @@ export default function DashboardShop() {
       <View style={styles.dashboardShopItemContainer}>
         {rewardsToShow.length > 0 ?
           rewardsToShow.map((reward: ShopItemProps) =>
-            <DashboardShopItem title={reward.title} description={reward.description} price={reward.price} />
+            <DashboardShopItem rewardId={reward.rewardId} title={reward.title} description={reward.description} price={reward.price} />
           ) :
           <Text style={styles.subh}>You don't have any rewards to buy yet.</Text>
         }
