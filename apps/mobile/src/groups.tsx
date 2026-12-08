@@ -163,7 +163,7 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
             displayName: data.newMembership.name,
             inviteCode: data.groupToJoin.inviteCode
         }] : []);
-        saveActiveGroup(data.groupRecord.groupId);
+        saveActiveGroup(data.groupToJoin.groupId);
         return data.groupToJoin;
     }, []);
 
