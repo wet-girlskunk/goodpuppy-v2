@@ -24,6 +24,7 @@ export function RewardsProvider({children}: {children: React.ReactNode}) {
     const [rewards, setRewards] = useState<RewardSummary[]|null>(null);
     const [loading, setLoading] = useState(false);
     const {refetchTotals} = useLedgers();
+    const POLL_INTERVAL = __DEV__ ? 15 * 1000 : 60 * 1000;
 
     const refetch = useCallback(async()=>{
         if (status !== "signed_in" || !activeGroupId) {
@@ -64,6 +65,10 @@ export function RewardsProvider({children}: {children: React.ReactNode}) {
 
     useEffect(() => {
         refetch();
+        let interval: ReturnType<typeof setInterval>;
+
+        interval = setInterval(refetch, POLL_INTERVAL);
+        return () => {clearInterval(interval)}
     }, [refetch]);
 
     const redeemReward = useCallback(async(rewardId: string)=>{
