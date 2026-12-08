@@ -8,8 +8,7 @@ import {
 } from "react-native";
 
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useState } from "react";
-import { useRouter } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import { useTheme } from "../../src/theme";
 
 
@@ -19,14 +18,6 @@ export default function Welcome() {
 
   function onLoginPress() {
     router.navigate("/login");
-  }
-
-  function tos() {
-    router.navigate("/tos");
-  }
-
-  function pp() {
-    router.navigate("/privacy-policy");
   }
 
   return (
@@ -47,19 +38,9 @@ export default function Welcome() {
             </Pressable>
 
 
-            <View style={{ flex: 1, flexDirection:"row", columnGap: 20, maxHeight:10}}>
-            <Pressable onPress={tos} accessibilityRole="button">
-              <Text style={styles.link}>
-                terms of service
-              </Text>
-              </Pressable>
-
-
-               <Pressable onPress={pp} accessibilityRole="button">
-              <Text style={styles.link}>
-                privacy policy
-              </Text>
-              </Pressable>
+            <View style={{ flex: 1, flexDirection: "row", columnGap: 20, maxHeight: 10 }}>
+              <Link href="/terms" style={styles.link}>terms of service</Link>
+              <Link href="/privacy" style={styles.link}>privacy policy</Link>
             </View>
           </View>
         </View>
