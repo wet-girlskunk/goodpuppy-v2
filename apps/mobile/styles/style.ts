@@ -608,6 +608,15 @@ export default function createLoginStyles(theme: any) {
       justifyContent: "center",
     },
 
+    navItemMobile: {
+      flex: 1,
+      paddingVertical: 12,
+      paddingHorizontal: 11,
+      borderRadius: 6,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+
     // ik it Looks Grey but its 50% opacity white :)
     navActive: {
       backgroundColor: "#f0eeee69",

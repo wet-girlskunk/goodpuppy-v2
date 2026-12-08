@@ -13,7 +13,7 @@ export default function Navbar() {
     { name: "home", href: "/home", icon: <HomeIcon verticalAlign="middle" size={styles.navh.fontSize} /> },
     { name: "shop", href: "/shop-page", icon: <HeartIcon verticalAlign="middle" size={styles.navh.fontSize} /> },
     { name: "ledger", href: "/ledger-page", icon: <ArrowSwitchIcon verticalAlign="middle" size={styles.navh.fontSize} /> },
-    { name: "settings", href: "/settings", icon: <GearIcon verticalAlign="middle" size={styles.navh.fontSize} /> },
+    { name: "options", href: "/settings", icon: <GearIcon verticalAlign="middle" size={styles.navh.fontSize} /> },
   ] as const;
 
   return (
