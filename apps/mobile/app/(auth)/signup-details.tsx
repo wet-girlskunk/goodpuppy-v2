@@ -52,7 +52,7 @@ export default function SignUpDetails() {
 
   // ----- Email -----
   function isEmailValid(email: string) {
-    return email.match(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/); // regex yoinked from the first google result I found
+    return email.match(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/);
   }
 
   function validateEmail(email: string) {
