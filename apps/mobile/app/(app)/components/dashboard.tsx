@@ -17,7 +17,9 @@ export default function Dashboard({ role }: { role: Role }) {
   return (
     <View style={{ width: "100%", alignItems: "center", paddingVertical: 20, paddingBottom: 100, }} >
 
-      <PointsTotals />
+      <DashboardSection>
+        <PointsTotals />
+      </DashboardSection>
 
       <DashboardSection title={"Latest Activity"} >
         <Ledger max={LEDGER_ITEMS_SHOWN_ON_DASHBOARD} />

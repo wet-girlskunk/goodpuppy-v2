@@ -145,7 +145,6 @@ export default function createLoginStyles(theme: any) {
       justifyContent: "space-between",
       alignItems: "flex-start",
       padding: 20,
-      marginBottom: 16,
       borderWidth: 1.5,
       borderColor: theme.p,
       borderRadius: 6,
@@ -184,7 +183,6 @@ export default function createLoginStyles(theme: any) {
       fontWeight: "bold",
       color: theme.t,
       textAlign: 'left',
-
     },
 
     tits2: {
@@ -542,6 +540,21 @@ export default function createLoginStyles(theme: any) {
     shopItemOfferedByText: {
       color: theme.t,
       fontFamily: "ComicRelief_400Regular",
+    },
+
+    dashboardElement: {
+      width: "100%",
+      marginBottom: 12,
+      marginTop: 16,
+    },
+
+    dashboardElementTitle: {
+      fontFamily: "ComicRelief_400Regular",
+      fontSize: 18,
+      fontWeight: "bold",
+      color: theme.t,
+      textAlign: 'left',
+      marginBottom: 10,
     },
 
     dashboardShopItemContainer: {
