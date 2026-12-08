@@ -5,7 +5,7 @@ import { useGroups } from "./groups";
 import { useLedgers } from "./ledgers";
 import { LEDGER_ITEMS_SHOWN_ON_DASHBOARD } from "../app/(app)/components/dashboard";
 
-const API_URL = "http://172.27.17.147:3000";
+const API_URL = __DEV__? "http://172.27.17.147:3000":"";
 
 type RewardsCtx = {
     rewards: RewardSummary[] | null;

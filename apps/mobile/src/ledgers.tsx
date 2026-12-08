@@ -4,7 +4,7 @@ import { LedgerEntry, LedgerType, LedgerTotal, ledger } from "@goodpuppy/shared"
 import { loadToken } from "./session";
 import { useGroups } from "./groups";
 //172.27.17.147
-const API_URL = "http://172.27.17.147:3000"; //we still need to move this to a .env or smth
+const API_URL = __DEV__? "http://172.27.17.147:3000":"";
 
 type LedgersCtx = {
     entries: LedgerEntry[] | null;

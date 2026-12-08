@@ -17,7 +17,7 @@ type SessionCtx = {
 };
 
 const TOKEN_KEY = "gp_token";
-const API_URL = "http://172.27.17.147:3000" // eventually pull from a file
+const API_URL = __DEV__? "http://172.27.17.147:3000":"";
 // api.goodpuppy.app vs goodpuppy.app/api ? 
 
 export async function saveToken(token: string) {
