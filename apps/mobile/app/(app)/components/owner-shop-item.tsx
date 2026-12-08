@@ -5,7 +5,9 @@ import {
   Pressable,
 } from "react-native";
 
+import { PencilIcon } from "@primer/octicons-react";
 import { useTheme } from "../../../src/theme";
+
 import ShopItem from "./shop-item";
 import { ShopItemPropsWithoutButton } from "./shop-item";
 import EditRewardModal from "./edit-reward-modal";
@@ -25,7 +27,7 @@ export default function OwnerShopItem({
     return (
       <Pressable onPress={() => setOpen(true)} style={({ pressed }) => [styles.button, pressed && styles.buttonPressed,]} accessibilityRole="button">
         <Text style={styles.buttonText}>
-          🖉
+          <PencilIcon verticalAlign="middle" size={styles.buttonText.fontSize} />
         </Text>
       </Pressable>
     );

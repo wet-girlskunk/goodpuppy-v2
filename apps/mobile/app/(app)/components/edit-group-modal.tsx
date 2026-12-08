@@ -1,5 +1,6 @@
 import { Dispatch, SetStateAction } from "react";
 import { Pressable, View, Text, TextInput } from "react-native";
+import { PencilIcon } from "@primer/octicons-react";
 import { useTheme } from "../../../src/theme";
 import { useGroups } from "../../../src/groups";
 
@@ -22,7 +23,11 @@ export default function EditGroupModal({ activeGroupId, editOpen, closeModal, ed
   }
 
   return (
-    <PuppyModal open={editOpen} closeModal={closeModal} title={"🖉 edit group"}>
+    <PuppyModal
+      open={editOpen}
+      closeModal={closeModal}
+      title={[<PencilIcon size={styles.tits.fontSize} verticalAlign="middle" />, " edit group"]}
+    >
       <View style={styles.section}>
         <Text style={styles.label}>group name</Text>
         <TextInput style={styles.input} placeholder="enter group name" value={editName} onChangeText={setEditName} />

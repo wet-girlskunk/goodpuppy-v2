@@ -6,7 +6,7 @@ import { useTheme } from "../../../src/theme";
 type Props = {
   open: boolean,
   closeModal: () => void;
-  title?: string;
+  title?: string | ReactNode | ReactNode[];
   children: ReactNode | ReactNode[]
 }
 

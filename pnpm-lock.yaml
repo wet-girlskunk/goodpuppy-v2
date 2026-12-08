@@ -173,6 +173,9 @@ importers:
       '@goodpuppy/shared':
         specifier: workspace:*
         version: link:../../packages/shared
+      '@primer/octicons-react':
+        specifier: ^19.43.0
+        version: 19.43.0(react@19.3.0)
       '@react-native-picker/picker':
         specifier: ^2.13.1
         version: 2.13.1(react-native@0.88.1(@babel/core@7.29.16(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.16(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
@@ -1418,6 +1421,11 @@ packages:
 
   '@oxc-project/types@0.160.0':
     resolution: {integrity: sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==}
+
+  '@primer/octicons-react@19.43.0':
+    resolution: {integrity: sha512-mzT4wWv69iNIyQ7ldoZlVW0SW8HwjsmghZQIhYR9Wt8u5R+35/f+Z276h8yfSL4AmWca6/zuzM+1wrcTEtW7OQ==}
+    peerDependencies:
+      react: '>=16.3'
 
   '@radix-ui/primitive@1.2.0':
     resolution: {integrity: sha512-KABY+VMIRPJL+Vyzv/335FEhXXD/xDv8BMb1kl48/aXJZMH0LtHCTx5ga5RnxaEP3nZHtmTLf1P9vanmFX46bw==}
@@ -5542,6 +5550,10 @@ snapshots:
   '@oxc-project/types@0.154.0': {}
 
   '@oxc-project/types@0.160.0': {}
+
+  '@primer/octicons-react@19.43.0(react@19.3.0)':
+    dependencies:
+      react: 19.3.0
 
   '@radix-ui/primitive@1.2.0': {}
 

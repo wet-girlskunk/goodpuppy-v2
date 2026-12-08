@@ -4,6 +4,7 @@ import { useRouter } from "expo-router";
 import type { GroupMembershipSummary, Role } from "@goodpuppy/shared";
 import { useGroups } from "../../../src/groups";
 
+import { PencilIcon } from "@primer/octicons-react";
 import { useTheme } from "../../../src/theme";
 
 import PuppyModal from "./puppy-modal";
@@ -56,7 +57,9 @@ export function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
           <Text style={styles.link}>{active?.groupName ?? "no group yet"}</Text>
           {active?.role === "owner" &&
             <Pressable style={styles.tinyButton} onPress={() => { setEditOpen(true); setEditName(active?.groupName); }}>
-              <Text style={styles.inviteCode}>🖉 edit</Text>
+              <Text style={styles.inviteCode}>
+                <PencilIcon verticalAlign="middle" size={styles.inviteCode.fontSize} /> edit
+              </Text>
             </Pressable>}
         </View>
       </Pressable>
