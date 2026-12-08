@@ -22,7 +22,6 @@ export const users = pgTable("users", {
 export const groups = pgTable("groups", {
   groupId: uuid("groupId").primaryKey().defaultRandom(),
   name: text("name").notNull(),
-  inviteCode: text("inviteCode").notNull(),
   currency: text("currency").notNull().default(""),
   createdAt: timestamp("createdAt", {withTimezone: true}).notNull().defaultNow(),
   updatedAt: timestamp("updatedAt", {withTimezone: true}).notNull().defaultNow(),
@@ -86,4 +85,17 @@ export const passwordResets = pgTable("password_resets", {
   expiresAt: timestamp("expiresAt", {withTimezone:true}).notNull(),
   used: boolean("used").notNull().default(false),
   created: timestamp("created",{withTimezone:true}).notNull().defaultNow()
+})
+
+export const groupInvites = pgTable("group_invites", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  groupId: uuid("groupId").notNull().references(()=>groups.groupId, {onDelete:"cascade"}),
+  code: text("code").notNull().unique(),
+  role: text("role").notNull(),
+  createdBy: uuid("createdBy").notNull(),//membershipid
+  expiresAt: timestamp("expiresAt").notNull(),
+  usedAt: timestamp("usedAt"),
+  usedBy: uuid("usedBy"),
+  revokedAt: timestamp("revokedAt"),
+  created: timestamp("created").notNull().defaultNow(),
 })

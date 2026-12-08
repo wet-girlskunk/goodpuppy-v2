@@ -186,3 +186,7 @@ export const ConfirmResetSchema = z.object({
   password: z.string().min(8),
   passwordConfirm: z.string().min(8),
 })
+
+export const CreateInviteSchema = z.object({
+  role: RoleSchema,
+})
