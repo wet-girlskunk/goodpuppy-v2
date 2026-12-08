@@ -96,14 +96,14 @@ router.post("/api/groups/join", requireAuth, sensitiveLimiter, async (req,res)=>
     }
     const code = parsed.data.inviteCode.toLowerCase();
 
-    const [invite] = await db.select({inviteId: groupInvites.id, groupId: groupInvites.groupId, role: groupInvites.role, groupName: groups.name}).from(groupInvites).innerJoin(groups, eq(groups.groupId, groupInvites.groupId)).where(and(eq(groupInvites.code, code), isNull(groupInvites.usedAt), isNull(groupInvites.revokedAt), gt(groupInvites.expiresAt, new Date()))).limit(1);
+    const [invite] = await db.select({inviteId: groupInvites.id, groupId: groupInvites.groupId, role: groupInvites.role, groupName: groups.name}).from(groupInvites).innerJoin(groups, eq(groups.groupId, groupInvites.groupId)).where(and(eq(groupInvites.code, code), isNull(groupInvites.usedAt), gt(groupInvites.expiresAt, new Date()))).limit(1);
     if (!invite) return res.status(422).json({error:"invalid_invite_code"})
 
     const existing = await getMembership(invite.groupId, req.userId!);
     if (existing) return res.status(409).json({error:"already_a_member"})
 
     const newMembership = await db.transaction(async(tx) =>{
-        const [claimed] = await tx.update(groupInvites).set({usedAt: new Date(), usedBy: req.userId!}).where(and(eq(groupInvites.id, invite.inviteId), isNull(groupInvites.usedAt))).returning({id: groupInvites.id});
+        const [claimed] = await tx.update(groupInvites).set({usedAt: new Date(), usedBy: req.userId!}).where(eq(groupInvites.id, invite.inviteId)).returning({id: groupInvites.id});
         if (!claimed) return null;
         const [membership] = await tx.insert(groupMemberships).values({userId:req.userId!, groupId: invite.groupId, role: invite.role, name: parsed.data.displayName, petLabel: parsed.data.petLabel}).returning();
         return membership;
