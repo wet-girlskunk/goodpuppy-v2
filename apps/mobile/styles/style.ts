@@ -29,15 +29,14 @@ export default function createLoginStyles(theme: any) {
       elevation: 4,
     },
 
-    tinyButton: { // TODO: make this prettier
+    // is fine and looks good, ur overthinking it
+
+    tinyButton: { 
       borderWidth: 1,
       borderColor: "#fcfcfc69",
       borderRadius: 5,
-      width: "100%",
-      flexGrow: 1,
       backgroundColor: "#ffffff",
-      opacity: 0.4, // Opacity should probably not be on the entire button but on the background.
-      // backgroundColor: "rgba(255, 255, 255, 0.7)" // this looks kinda bad though cuz the button is way too present
+      opacity: 0.4,
     },
 
     buttonPressed: {
@@ -728,6 +727,17 @@ export default function createLoginStyles(theme: any) {
       color: theme.t,
       fontSize: 14,
       marginBottom: 10,
+    },
+
+    font: {
+      fontFamily: "ComicRelief_400Regular",
+    },
+
+    edit1 : {
+      flex:1,
+      flexDirection:"row",
+      alignItems:"flex-end",
+      justifyContent:"space-between"
     },
   });
 }

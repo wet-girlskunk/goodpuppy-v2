@@ -52,17 +52,19 @@ export default function GroupSwitcher({ memberships, activeGroupId, onSelect }: 
 
   return (
     <>
-      <Pressable onPress={() => setOpen(true)} accessibilityRole="button" accessibilityLabel={`current group ${active?.groupName ?? ""}, tap to change`} style={[styles.button, { backgroundColor: theme.p5 }]}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+    <View>
+      <Pressable onPress={() => setOpen(true)} accessibilityRole="button" accessibilityLabel={`current group ${active?.groupName ?? ""}, tap to change`} style={[styles.button, styles.width, { backgroundColor: theme.p5 }]}>
+        <View style={styles.edit1}>
           <Text style={styles.link}>{active?.groupName ?? "no group yet"}</Text>
           {active?.role === "owner" &&
             <Pressable style={styles.tinyButton} onPress={() => { setEditOpen(true); setEditName(active?.groupName); }}>
-              <Text style={styles.inviteCode}>
-                <PencilIcon verticalAlign="middle" size={styles.inviteCode.fontSize} /> edit
+              <Text style={styles.font}>
+                <PencilIcon verticalAlign="middle" size={styles.edit2} /> edit
               </Text>
             </Pressable>}
         </View>
       </Pressable>
+    </View>
 
       <PuppyModal open={inviteCodeOpen} closeModal={closeInviteModal}>
         <View style={styles.section}>

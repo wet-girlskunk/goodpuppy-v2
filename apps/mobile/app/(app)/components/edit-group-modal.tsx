@@ -23,11 +23,12 @@ export default function EditGroupModal({ activeGroupId, editOpen, closeModal, ed
   }
 
   return (
+    
+    
     <PuppyModal
       open={editOpen}
       closeModal={closeModal}
-      title={[<PencilIcon size={styles.tits.fontSize} verticalAlign="middle" />, " edit group"]}
-    >
+      title={[<PencilIcon key="pencil-icon" size={20} verticalAlign="middle" />, " edit group"]} >
       <View style={styles.section}>
         <Text style={styles.label}>group name</Text>
         <TextInput style={styles.input} placeholder="enter group name" value={editName} onChangeText={setEditName} />
