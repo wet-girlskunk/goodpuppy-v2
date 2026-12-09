@@ -739,5 +739,10 @@ export default function createLoginStyles(theme: any) {
       alignItems:"flex-end",
       justifyContent:"space-between"
     },
+
+    petIcon:{
+      width: 56,
+      height: 56,
+    }
   });
 }
