@@ -2,7 +2,7 @@ import { View, Text, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "../../src/theme";
 import { Role } from "@goodpuppy/shared";
-import { GroupSwitcher } from "./components/group-switcher";
+import GroupSwitcher from "./components/group-switcher";
 import { useGroups } from "../../src/groups";
 import Dashboard from "./components/dashboard";
 

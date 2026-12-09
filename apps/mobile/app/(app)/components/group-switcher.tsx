@@ -16,7 +16,7 @@ type Props = {
   onSelect: (groupId: string) => void;
 };
 
-export function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
+export default function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
   const { theme, styles } = useTheme();
   const router = useRouter();
   const [open, setOpen] = useState(false);
