@@ -29,13 +29,13 @@ import { useGroups } from "../../src/groups";
 import SettingsSection from "./components/settings-section";
 import PuppyModal from "./components/puppy-modal";
 import ThemeSelector from "./components/theme-selector";
+import AccountDeletor from "./components/account-deletor";
 
 export default function NoGroup() {
   const { theme, styles } = useTheme();
 
   const {
     signOut,
-    deleteAccount,
     requestPasswordReset,
   } = useSession();
 
@@ -47,21 +47,13 @@ export default function NoGroup() {
   const [resetPasswordModalOpen, setResetPasswordModalOpen] =
     useState(false);
 
-  const [deleteModalOpen, setDeleteModalOpen] =
-    useState(false);
-
   const [resetPasswordError, setResetPasswordError] =
     useState<string | null>(null);
 
   const [resetPasswordLoading, setResetPasswordLoading] =
     useState(false);
 
-  const [deleting, setDeleting] = useState(false);
-  const [deleteError, setDeleteError] =
-    useState<string | null>(null);
-
   const [confirmEmail, setConfirmEmail] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
 
   const [resetPasswordRequested, setResetPasswordRequested] =
     useState(false);
@@ -93,28 +85,6 @@ export default function NoGroup() {
       );
     } finally {
       setResetPasswordLoading(false);
-    }
-  }
-
-  async function onConfirmDelete() {
-    if (!confirmPassword) {
-      setDeleteError("please enter your password");
-      return;
-    }
-
-    setDeleting(true);
-    setDeleteError(null);
-
-    try {
-      await deleteAccount(confirmPassword);
-    } catch (e) {
-      setDeleteError(
-        e instanceof Error
-          ? e.message
-          : "delete_account_failed"
-      );
-
-      setDeleting(false);
     }
   }
 
@@ -262,25 +232,7 @@ export default function NoGroup() {
 
 
             <SettingsSection title="double danger zone" >
-              <View style={styles.signupContainerFuck}>
-                <Pressable
-                  style={({ pressed }) => [
-                    styles.button,
-                    styles.HORRIFICDANGER,
-                    pressed && styles.buttonPressed,
-                  ]}
-                  accessibilityRole="button"
-                  onPress={() => {
-                    setDeleteError(null);
-                    setConfirmPassword("");
-                    setDeleteModalOpen(true);
-                  }}
-                >
-                  <Text style={styles.buttonText}>
-                    delete account
-                  </Text>
-                </Pressable>
-              </View>
+              <AccountDeletor />
             </SettingsSection>
           </ScrollView>
         </View>
@@ -316,36 +268,6 @@ export default function NoGroup() {
             {resetPasswordLoading
               ? "requesting..."
               : "yes please"}
-          </Text>
-        </Pressable>
-      </PuppyModal>
-
-      <PuppyModal open={deleteModalOpen} closeModal={() => setDeleteModalOpen(false)} title={"delete account?"} >
-        <Text style={styles.label}>
-          this can't be undone, and you will be removed
-          from all dynamics and signed out!!!!
-        </Text>
-
-        {deleteError && (
-          <Text style={styles.error}>
-            {deleteError}
-          </Text>
-        )}
-
-        <TextInput
-          style={styles.input}
-          placeholder="confirm your password"
-          placeholderTextColor={theme.t}
-          value={confirmPassword}
-          onChangeText={setConfirmPassword}
-          secureTextEntry
-        />
-
-        <Pressable style={({ pressed }) => [styles.button, styles.HORRIFICDANGER, pressed && styles.buttonPressed,]} onPress={onConfirmDelete} disabled={deleting} >
-          <Text style={styles.buttonText}>
-            {deleting
-              ? "deleting..."
-              : "yes, delete my account"}
           </Text>
         </Pressable>
       </PuppyModal>
