@@ -169,7 +169,7 @@ router.patch("/api/displayName/:groupId", requireAuth, validateUuidParams("group
     const existingMembership = await getMembership(groupId, req.userId!);
     if (!existingMembership) return res.status(304).json({error:"not_a_member"});
 
-    const updatedMembership = await db.update(groupMemberships).set({name: parsed.data.displayName}).where(eq(groupMemberships.membershipId, existingMembership.membershipId)).returning();
+    const [updatedMembership] = await db.update(groupMemberships).set({name: parsed.data.displayName}).where(eq(groupMemberships.membershipId, existingMembership.membershipId)).returning();
     res.status(200).json({groupMembership: updatedMembership});
 })
 
