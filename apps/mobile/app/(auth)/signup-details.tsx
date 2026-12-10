@@ -20,6 +20,9 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "../../src/theme";
 import { useSession } from "../../src/session";
 
+// should be identical to backend email regex -- https://zod.dev/api?id=emails#emails
+export const ZOD_EMAIL_REGEX = /^(?!\.)(?!.*\.\.)([a-z0-9_'+\-\.]*)[a-z0-9_+-]@([a-z0-9][a-z0-9\-]*\.)+[a-z]{2,}$/i
+
 export default function SignUpDetails() {
   const { theme, styles } = useTheme();
 
@@ -52,8 +55,7 @@ export default function SignUpDetails() {
 
   // ----- Email -----
   function isEmailValid(email: string) {
-    const ZOD_EMAIL_REGEX = /^(?!\.)(?!.*\.\.)([a-z0-9_'+\-\.]*)[a-z0-9_+-]@([a-z0-9][a-z0-9\-]*\.)+[a-z]{2,}$/i // should be identical to backend email regex
-    return email.match(ZOD_EMAIL_REGEX); // https://zod.dev/api?id=emails#emails
+    return email.match(ZOD_EMAIL_REGEX);
   }
 
   function validateEmail(email: string) {

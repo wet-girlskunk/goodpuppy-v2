@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Pressable, View, Text, TextInput } from "react-native";
 
+import { ZOD_EMAIL_REGEX } from "../../(auth)/signup-details";
 import { useSession } from "../../../src/session";
 import { useTheme } from "../../../src/theme";
 
@@ -17,7 +18,7 @@ export default function DangerZone() {
   const [resetPasswordModalOpen, setResetPasswordModalOpen] = useState(false);
 
   async function onConfirmPasswordReset() {
-    if (!confirmEmail.trim()) {
+    if (!confirmEmail.trim() || !confirmEmail.match(ZOD_EMAIL_REGEX)) {
       setResetPasswordError("please enter your email");
       return;
     }
