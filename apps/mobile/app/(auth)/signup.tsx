@@ -18,13 +18,13 @@ export default function SignUp() {
   const { theme, styles } = useTheme();
   const router = useRouter();
   const [name, setName] = useState("");
-  const [selectedAvatar, setSelectedAvatar] = useState(1);
+  const [selectedAvatar, setSelectedAvatar] = useState("puppy");
   const canContinue = name.trim().length > 0;
 
   const avatars = [
-    { id: 1, image: require("../../assets/images/avatars/avatar1.webp") },
-    { id: 2, image: require("../../assets/images/avatars/avatar1.webp") },
-    { id: 3, image: require("../../assets/images/avatars/avatar1.webp") },
+    { id: "puppy", image: require("../../assets/images/petIcons/puppy.png") },
+    { id: "kitty", image: require("../../assets/images/petIcons/kitty.png") },
+    { id: "bunny", image: require("../../assets/images/petIcons/bunny.png") },
   ];
 
   function onContinuePress() {
