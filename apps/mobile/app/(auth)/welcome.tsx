@@ -36,7 +36,7 @@ export default function Welcome() {
             <Text style={styles.subh}>a place to take care of your pets! 18+</Text>
              <View style={{ flex: 1, flexDirection: "column", columnGap: 20, maxHeight: 10, alignItems:"center"}}>
               <View style={{ alignItems:"center"}}>
-                <Link href="/terms" style={styles.link}>already have an account?</Link>
+                <Link href="/login" style={styles.link}>already have an account?</Link>
                 <Link href="/signup" style={styles.link}>need an account?</Link>
               </View>
               <View style={{ alignItems:"center"}}>
