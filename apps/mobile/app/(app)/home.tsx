@@ -21,13 +21,13 @@ export default function Home() {
         style={{ flex: 1 }}
         contentContainerStyle={styles.ajj}
         showsVerticalScrollIndicator={false} >
-        <View style={styles.thebigwrap} >
-          <View>
+        <View style={styles.thebigwrap2} >
+          <View style={styles.fuckk}>
             <Text style={styles.h2}>
               Hi, {`${activeMembership?.displayName}`}!
             </Text>
 
-            <Text style={[styles.h3, { textAlign: "center" }]}>
+            <Text style={styles.h3}>
               Welcome back to {`${activeMembership?.groupName}`}!
             </Text>
 

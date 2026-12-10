@@ -64,11 +64,11 @@ export default function OwnerShop() {
       </View>
 
       <PuppyModal open={open} closeModal={() => setOpen(false)} title={"create reward"}>
-        <TextInput style={styles.input2} placeholder="reward name" value={title} onChangeText={setTitle} />
-        <TextInput style={styles.input2} placeholder="description" multiline value={description} onChangeText={setDescription} />
-        <TextInput style={styles.input2} placeholder="price" keyboardType="numeric" value={price} onChangeText={setPrice} />
+        <TextInput style={styles.input} placeholder="reward name" value={title} onChangeText={setTitle} />
+        <TextInput style={styles.input} placeholder="description" value={description} onChangeText={setDescription} />
+        <TextInput style={styles.input} placeholder="price" keyboardType="numeric" value={price} onChangeText={setPrice} />
         {error && <Text style={styles.subh}>{error}</Text>}
-        <Pressable style={styles.sheetRow} onPress={onCreatePress}>
+        <Pressable style={styles.button} onPress={onCreatePress}>
           <Text style={styles.sheetText}>create reward</Text>
         </Pressable>
       </PuppyModal>

@@ -59,12 +59,12 @@ export default function PointsTotal({ petId, title, points }: { petId: string; t
 
       {
         isOwner &&
-        <PuppyModal open={open} closeModal={() => setOpen(false)} title={"Give yer pet points :3"}>
+        <PuppyModal open={open} closeModal={() => setOpen(false)} title={"give yr pet points"}>
           <TextInput style={styles.input2} placeholder="why" value={pointsReason} onChangeText={setPointsReason} />
           <TextInput style={styles.input2} placeholder="amount" keyboardType="numeric" value={amount} onChangeText={setAmount} />
           {error && <Text style={styles.subh}>{error}</Text>}
           <Pressable style={styles.sheetRow} onPress={onCreatePress}>
-            <Text style={styles.sheetText}>Give points :3</Text>
+            <Text style={styles.sheetText}>give points</Text>
           </Pressable>
         </PuppyModal>
       }

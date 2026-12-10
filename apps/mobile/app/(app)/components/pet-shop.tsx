@@ -14,11 +14,11 @@ export default function PetShop() {
   const { styles } = useTheme();
   const { rewards, loading, redeemReward } = useRewards();
 
-  if (loading && rewards === null) return <Text>loading shop...</Text>;
+  if (loading && rewards === null) return <Text style={styles.subh}>loading shop...</Text>;
   if (!rewards) {
     return (
       <View>
-        <Text style={styles.subh}>Something went wrong loading the shop</Text>
+        <Text style={styles.subh}>something went wrong loading the shop!</Text>
       </View>
     );
   }
@@ -29,7 +29,7 @@ export default function PetShop() {
         rewards.map((reward: ShopItemPropsWithoutButton) => (
           <PetShopItem key={reward.rewardId} rewardId={reward.rewardId} title={reward.title} description={reward.description} price={reward.price} offeredByName={reward.offeredByName} />
         )) :
-        <Text style={styles.subh}>You don't have any rewards to buy yet.</Text>
+        <Text style={styles.subh}>you don't have any rewards to buy yet!</Text>
       }
     </View>
   );

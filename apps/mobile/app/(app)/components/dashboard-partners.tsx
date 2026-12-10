@@ -28,26 +28,23 @@ export default function DashboardPartners() {
     fetchGroupMembers();
   }, [fetchGroupMembers])
 
-  return (
-    <View>
-      {groupMembers && groupMembers.length > 0 ?
-        groupMembers.map((groupMember: GroupMembership) => {
-          if (groupMember.membershipId != activeMembership?.membershipId) {
-            return (
-              <View style={styles.contain3}>
-              <Image source={ROLE_ICONS[groupMember.petLabel] ?? ROLE_ICONS["puppy"]} style={styles.petIcon}></Image>
-              <Text
-                key={groupMember.membershipId}
-                style={styles.tits2}
-              >
-                {groupMember.name} -- {groupMember.role}
-              </Text>
-              </View>
-            )
-          }
-        }) :
-        <Text style={styles.tits2}>You don't have any partners at the moment.</Text>
-      }
-    </View>
-  );
+   return (
+   <View>
+     {groupMembers && groupMembers.length > 0 ?
+       groupMembers.map((groupMember: GroupMembership) => {
+         if (groupMember.membershipId != activeMembership?.membershipId) {
+           return (
+             <View key={groupMember.membershipId} style={[styles.contain4]}>
+             <Image source={ROLE_ICONS[groupMember.petLabel] ?? ROLE_ICONS["puppy"]} style={styles.petIcon}></Image>
+             <Text style={styles.tits2}>
+               {groupMember.name} -- {groupMember.role}
+             </Text>
+             </View>
+           )
+         }
+       }) :
+       <Text style={styles.tits2}>You don't have any partners at the moment!</Text>
+     }
+   </View>
+ );
 }

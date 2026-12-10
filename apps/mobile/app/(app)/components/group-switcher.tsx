@@ -68,25 +68,35 @@ export default function GroupSwitcher({ memberships, activeGroupId, onSelect }: 
 
       <PuppyModal open={inviteCodeOpen} closeModal={closeInviteModal}>
         <View style={styles.section}>
-          <Text style={styles.label}>New invite code</Text>
-          {(!inviteGenerated && !inviteCodeError) && <View style={styles.roleContainer}>
-            <Pressable onPress={() => setInviteRole("pet")} style={({ pressed }) => [styles.roleOption, inviteRole === "pet" && styles.selectedRole, pressed && styles.buttonPressed,]} accessibilityRole="radio" accessibilityState={{ checked: inviteRole === "pet" }} >
-              <Text style={styles.roleEmoji}>🐶</Text>
-              <Text style={[styles.roleText, inviteRole === "pet" && styles.selectedRoleText]}>pet</Text>
-            </Pressable>
+          <Text style={styles.tits}>new invite code</Text>
+        {(!inviteGenerated && !inviteCodeError) && <View style={styles.section}>
+            <Text style={styles.label}>choose ur role</Text>
+            
+      <View style={styles.roleContainer}>
+        <Pressable onPress={() => setInviteRole("pet")} style={({ pressed }) => [styles.roleOption, inviteRole === "pet" && styles.selectedRole, pressed && styles.buttonPressed,]} accessibilityRole="radio" accessibilityState={{ checked: inviteRole === "pet" }} >
+          <Text style={styles.roleEmoji}>🐶</Text>
+          <Text style={[styles.roleText, inviteRole === "pet" && styles.selectedRoleText]}>pet</Text>
+        </Pressable>
 
-            <Pressable onPress={() => setInviteRole("owner")} style={({ pressed }) => [styles.roleOption, inviteRole === "owner" && styles.selectedRole, pressed && styles.buttonPressed,]} accessibilityRole="radio" accessibilityState={{ checked: inviteRole === "owner" }} >
-              <Text style={styles.roleEmoji}>🐾</Text>
-              <Text style={[styles.roleText, inviteRole === "owner" && styles.selectedRoleText]}>owner</Text>
-            </Pressable>
-          </View>}
-          {(!inviteGenerated && !inviteCodeError) && <Pressable style={({ pressed }) => [styles.button, styles.login, pressed && styles.buttonPressed,]} onPress={getCode} accessibilityRole="button" >
-            <Text style={styles.buttonText}>get code</Text>
-          </Pressable>}
-          {inviteGenerated && <Text style={styles.label}>Invite code: {inviteCode}</Text>}
-          {inviteCodeError && <Text style={styles.error}>{inviteCodeError}</Text>}
-        </View>
-      </PuppyModal>
+        <Pressable onPress={() => setInviteRole("owner")} style={({ pressed }) => [styles.roleOption, inviteRole === "owner" && styles.selectedRole, pressed && styles.buttonPressed,]} accessibilityRole="radio" accessibilityState={{ checked: inviteRole === "owner" }} >
+          <Text style={styles.roleEmoji}>🐾</Text>
+          <Text style={[styles.roleText, inviteRole === "owner" && styles.selectedRoleText]}>owner</Text>
+        </Pressable>
+      </View>
+    </View>}
+
+    {(!inviteGenerated && !inviteCodeError) && <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed,]} onPress={getCode} accessibilityRole="button" >
+      <Text style={styles.buttonText}>get code</Text>
+    </Pressable>}
+
+    {inviteGenerated && <View style={styles.section}>
+      <Text style={styles.label}>your invite code</Text>
+      <Text style={styles.input}>{inviteCode}</Text>
+    </View>}
+
+    {inviteCodeError && <Text style={styles.error}>{inviteCodeError}</Text>}
+  </View>
+</PuppyModal>
 
       <PuppyModal open={open} closeModal={() => setOpen(false)}>
         {/* container for options */}

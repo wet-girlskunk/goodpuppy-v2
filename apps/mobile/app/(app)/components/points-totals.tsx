@@ -12,12 +12,12 @@ export default function PointsTotals() {
   const isPet = activeMembership?.role == "pet";
 
   if (!totals) {
-    return null; // or a loading placeholder — totals hasn't loaded yet
+    return null;
   }
   if (isPet) {
     const petId = totals[0].membershipId;
     const mine = totals[0];
-    return <PointsTotal petId={petId} title="Your points" points={mine ? Number.parseInt(mine.total) : 0} />;
+    return <PointsTotal petId={petId} title="your points" points={mine ? Number.parseInt(mine.total) : 0} />;
   }
   return (
     <View style={styles.totalsGrid}>

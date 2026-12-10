@@ -60,7 +60,7 @@ export default function createLoginStyles(theme: any) {
     },
 
     input: {
-      maxWidth: 400,
+      maxWidth: 450,
       width: "100%",
       height: 45,
       backgroundColor: theme.p5,
@@ -125,16 +125,14 @@ export default function createLoginStyles(theme: any) {
 
     contain4: {
       width: "100%",
-      minHeight: 100,
-      alignSelf: "center",
-      justifyContent: "center",
-      alignItems: "flex-start",
-      padding: 20,
+      flexDirection:"row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      paddingHorizontal: 10,
       marginBottom: 16,
-      borderWidth: 1.5,
+      borderWidth: 2,
       borderColor: theme.p,
       borderRadius: 6,
-      backgroundColor: theme.p,
     },
 
     pointsTotalContainer: {
@@ -579,6 +577,8 @@ export default function createLoginStyles(theme: any) {
     },
 
     nav: {
+      borderTopWidth: 2,
+      borderColor: theme.bg,
       position: "absolute",
       bottom: 0,
       left: 0,
@@ -695,6 +695,7 @@ export default function createLoginStyles(theme: any) {
 
     thebigwrap2: {
       flex: 1,
+      alignSelf: "center",
       width: "100%",
       maxWidth: 500,
       padding: 20,
@@ -743,6 +744,7 @@ export default function createLoginStyles(theme: any) {
     petIcon:{
       width: 56,
       height: 56,
-    }
+    },
+
   });
 }

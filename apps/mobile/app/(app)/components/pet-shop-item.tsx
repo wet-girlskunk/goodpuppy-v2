@@ -30,7 +30,7 @@ export default function PetShopItem({
       <>
       <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]} accessibilityRole="button" onPress={onRedeemPress}>
         <Text style={styles.buttonText}>
-          Redeem
+          redeem
         </Text>
       </Pressable>
       {error && <Text style={styles.subh}>{error}</Text>}
