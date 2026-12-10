@@ -40,7 +40,7 @@ export default function Welcome() {
                 <Link href="/signup" style={styles.link}>need an account?</Link>
               </View>
               <View style={{ alignItems:"center"}}>
-                <Link href="/login" style={styles.link}>terms of service</Link>
+                <Link href="/terms" style={styles.link}>terms of service</Link>
               <Link href="/privacy" style={styles.link}>privacy policy</Link>
               </View>
             </View>
