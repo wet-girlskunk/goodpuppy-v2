@@ -23,6 +23,7 @@ type GroupsCtx = {
     getInviteCode: (groupId: string, role: Role) => Promise<string>;
     getGroupMembers: (groupId: string) => Promise<GroupMembership[]>;
     leaveGroup: (groupId:string) => Promise<void>;
+    updateDisplayName: (groupId: string, newName:string) => Promise<GroupMembershipSummary>;
 }
 
 const Ctx = createContext<GroupsCtx | null>(null);
@@ -243,10 +244,30 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
         setMemberships((prev)=> prev ? prev.filter((m)=> m.groupId !== groupId):prev);
     },[])
 
+    const updateDisplayName = useCallback(async(groupId: string, newName: string)=>{
+        const token = await loadToken();
+        const res = await fetch(`${API_URL}/api/displayname/${groupId}`,{
+            method:"PATCH",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization:`Bearer ${token}`,
+               
+            },
+            body: JSON.stringify({displayName: newName})
+        });
+        if (!res.ok) {
+            const err = await res.json();
+            throw new Error(err.error ??"update_displayname_failed");
+        }
+        const data = await res.json();
+        setMemberships((prev) => prev ? prev.map((m) => m.membershipId === data.groupMembership.membershipId ? { ...m, displayName: data.groupMembership.name } : m) : prev);
+        return data.groupMembership;
+    },[])
+
     const activeGroup = memberships?.find((m) => m.groupId == activeGroupId) || null;
 
     return (
-        <Ctx.Provider value={{ memberships, loading, refetch, createGroup, activeGroupId, saveActiveGroupId, joinGroup, activeMembership, updateGroup, deleteGroup, getInviteCode, getGroupMembers, leaveGroup }}>{children}</Ctx.Provider>
+        <Ctx.Provider value={{ memberships, loading, refetch, createGroup, activeGroupId, saveActiveGroupId, joinGroup, activeMembership, updateGroup, deleteGroup, getInviteCode, getGroupMembers, leaveGroup, updateDisplayName }}>{children}</Ctx.Provider>
     )
 }
 
