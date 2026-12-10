@@ -3,7 +3,7 @@ import {eq, and, asc, desc, sql, isNull, gt} from "drizzle-orm";
 import {db} from "../db/client";
 import {groups, groupMemberships, ledger, rewards, groupInvites} from "@goodpuppy/shared/src/db/schema";
 import {requireAuth} from "../middleware/auth";
-import {CreateGroupSchema, GroupSchema, JoinGroupSchema, UpdateGroupSchema, CreateInviteSchema} from "@goodpuppy/shared";
+import {CreateGroupSchema, GroupSchema, JoinGroupSchema, UpdateGroupSchema, CreateInviteSchema, UpdateDisplayNameSchema} from "@goodpuppy/shared";
 import {randomUUID} from "node:crypto";
 import { generateInvite } from "../plugins/inviteCode";
 import {getMembership, hasNoOwner} from "../plugins/membershipUtils";
@@ -157,5 +157,20 @@ router.delete("/api/groups/:groupId", requireAuth, validateUuidParams("groupId")
     })
     return res.status(204).send();
 });
+
+router.patch("/api/displayName/:groupId", requireAuth, validateUuidParams("groupId"), sensitiveLimiter, async(req,res)=>{
+    const groupId = param(req, "groupId");
+    const parsed = UpdateDisplayNameSchema.safeParse(req.body);
+    if (!parsed.success){
+        const fields: Record<string, string> = {};
+        for (const issue of parsed.error.issues) fields[issue.path[0]?.toString() ?? "form"] = issue.message;
+        return res.status(400).json({error: "validation_error", fields});
+    }
+    const existingMembership = await getMembership(groupId, req.userId!);
+    if (!existingMembership) return res.status(304).json({error:"not_a_member"});
+
+    const updatedMembership = await db.update(groupMemberships).set({name: parsed.data.displayName}).where(eq(groupMemberships.membershipId, existingMembership.membershipId)).returning();
+    res.status(200).json({groupMembership: updatedMembership});
+})
 
 export default router
