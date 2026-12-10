@@ -23,15 +23,15 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useState } from "react";
 import { useSession } from "../../src/session";
-import { themes } from "../../styles/themes";
 import { useTheme } from "../../src/theme";
 import { useGroups } from "../../src/groups";
 
 import SettingsSection from "./components/settings-section";
 import PuppyModal from "./components/puppy-modal";
+import ThemeSelector from "./components/theme-selector";
 
 export default function NoGroup() {
-  const { theme, styles, themeName, setTheme } = useTheme();
+  const { theme, styles } = useTheme();
 
   const {
     signOut,
@@ -214,42 +214,7 @@ export default function NoGroup() {
 
 
             <SettingsSection title="change theme" >
-              <View style={styles.theme2}>
-                {Object.keys(themes).map((item) => {
-                  const currentTheme =
-                    themes[item as keyof typeof themes];
-
-                  const isSelected = themeName === item;
-
-                  return (
-                    <Pressable
-                      key={item}
-                      style={({ pressed }) => [
-                        styles.theme3,
-                        {
-                          backgroundColor: currentTheme.p,
-                          borderColor: isSelected
-                            ? theme.t
-                            : currentTheme.p,
-                        },
-                        pressed && styles.buttonPressed,
-                      ]}
-                      onPress={() =>
-                        setTheme(item as keyof typeof themes)
-                      }
-                    >
-                      <Text
-                        style={[
-                          styles.buttonText,
-                          { color: currentTheme.t },
-                        ]}
-                      >
-                        {item}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
-              </View>
+              <ThemeSelector />
             </SettingsSection>
 
 
