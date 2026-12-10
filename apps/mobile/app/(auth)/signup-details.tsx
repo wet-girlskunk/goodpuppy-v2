@@ -52,7 +52,8 @@ export default function SignUpDetails() {
 
   // ----- Email -----
   function isEmailValid(email: string) {
-    return email.match(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/);
+    const ZOD_EMAIL_REGEX = /^(?!\.)(?!.*\.\.)([a-z0-9_'+\-\.]*)[a-z0-9_+-]@([a-z0-9][a-z0-9\-]*\.)+[a-z]{2,}$/i // should be identical to backend email regex
+    return email.match(ZOD_EMAIL_REGEX); // https://zod.dev/api?id=emails#emails
   }
 
   function validateEmail(email: string) {
