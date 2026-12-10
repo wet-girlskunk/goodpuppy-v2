@@ -31,7 +31,7 @@ export default function createLoginStyles(theme: any) {
 
     // is fine and looks good, ur overthinking it
 
-    tinyButton: { 
+    tinyButton: {
       borderWidth: 1,
       borderColor: "#fcfcfc69",
       borderRadius: 5,
@@ -134,7 +134,7 @@ export default function createLoginStyles(theme: any) {
 
     contain4: {
       width: "100%",
-      flexDirection:"row",
+      flexDirection: "row",
       justifyContent: "space-between",
       alignItems: "center",
       paddingHorizontal: 10,
@@ -559,6 +559,13 @@ export default function createLoginStyles(theme: any) {
       fontFamily: "ComicRelief_400Regular",
     },
 
+    dashboard: {
+      width: "100%",
+      alignItems: "center",
+      paddingVertical: 20,
+      paddingBottom: 100,
+    },
+
     dashboardElement: {
       width: "100%",
       marginTop: 18,
@@ -758,14 +765,14 @@ export default function createLoginStyles(theme: any) {
       fontFamily: "ComicRelief_400Regular",
     },
 
-    edit1 : {
-      flex:1,
-      flexDirection:"row",
-      alignItems:"flex-end",
-      justifyContent:"space-between"
+    edit1: {
+      flex: 1,
+      flexDirection: "row",
+      alignItems: "flex-end",
+      justifyContent: "space-between"
     },
 
-    petIcon:{
+    petIcon: {
       width: 56,
       height: 56,
     },

@@ -1,22 +1,20 @@
 import { View } from "react-native";
 
-import { Role } from "@goodpuppy/shared";
-
 import { useTheme } from "../../../src/theme";
-import PointsTotals from "./points-totals";
+
 import DashboardSection from "./dashboard/dashboard-section";
+import PointsTotals from "./points-totals";
 import Ledger from "./ledger";
 import DashboardShop from "./dashboard/dashboard-shop";
 import DashboardPartners from "./dashboard/dashboard-partners";
 
 export const LEDGER_ITEMS_SHOWN_ON_DASHBOARD = 3;
 
-export default function Dashboard({ role }: { role: Role }) {
+export default function Dashboard() {
   const { styles } = useTheme();
 
   return (
-    <View style={{ width: "100%", alignItems: "center", paddingVertical: 20, paddingBottom: 100, }} >
-
+    <View style={styles.dashboard} >
       <DashboardSection>
         <PointsTotals />
       </DashboardSection>
