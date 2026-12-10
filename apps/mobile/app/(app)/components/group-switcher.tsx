@@ -95,11 +95,9 @@ export default function GroupSwitcher({ memberships, activeGroupId, onSelect }: 
             <Pressable onPress={() => { onSelect(m.groupId); setOpen(false); }} accessibilityRole="button" accessibilityState={{ selected: m.groupId === activeGroupId }} style={[styles.sheetRow, { flexDirection: "row", justifyContent: "space-between", alignItems: "center" }]} >
               <Text style={styles.sheetText}>{m.groupName}</Text>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                {m.role === "owner" && (
                   <Pressable onPress={() => { setOpen(false); setInviteCodeOpen(true) }}>
                     <Text style={styles.inviteCode}>get invite code</Text>
                   </Pressable>
-                )}
                 {m.groupId === activeGroupId && <Text style={styles.sheetText}>✓</Text>}
               </View>
               {/* actual selectable group */}

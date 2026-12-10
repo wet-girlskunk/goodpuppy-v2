@@ -53,7 +53,7 @@ router.post("/api/groups/:groupId/invite", requireAuth, validateUuidParams("grou
     if (!groupId) return res.status(400).json({error:"missing_group"});
     const membership = await getMembership(groupId, req.userId!);
     if (!membership) return res.status(403).json({error:"not_a_member"});
-    if (membership.role==="pet" &&!(await hasNoOwner(groupId))) return res.status(403).json({error:"insufficient_privileges"});
+    // if (membership.role==="pet" &&!(await hasNoOwner(groupId))) return res.status(403).json({error:"insufficient_privileges"}); // decision to allow pets to invite users
 
     const [newInvite] = await db.insert(groupInvites).values({groupId: groupId, code: await generateInvite(), createdBy: req.userId!, expiresAt: new Date(Date.now() + (3*24*60*60*1000)), role: req.body.role}).returning();
     return res.json(newInvite)
