@@ -41,7 +41,7 @@ export default function NoGroup() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const {activeMembership, updateDisplayName} = useGroups();
+  const { activeMembership, updateDisplayName } = useGroups();
 
   const [resetPasswordModalOpen, setResetPasswordModalOpen] =
     useState(false);
@@ -65,9 +65,9 @@ export default function NoGroup() {
   const [resetPasswordRequested, setResetPasswordRequested] =
     useState(false);
 
-  const [updateError, setUpdateError] = useState<string|null>(null);
+  const [updateError, setUpdateError] = useState<string | null>(null);
   const [updating, setUpdating] = useState(false);
-  const [updateSuccess, setUpdateSuccess] = useState<string|null>(null);
+  const [updateSuccess, setUpdateSuccess] = useState<string | null>(null);
 
   async function onConfirmPasswordReset() {
     if (!confirmEmail.trim()) {
@@ -117,14 +117,14 @@ export default function NoGroup() {
     }
   }
 
-  async function updateDetails(){
+  async function updateDetails() {
     setUpdating(false);
     setUpdateSuccess(null);
-    if (name=="") {
+    if (name == "") {
       setUpdateError("please provide a new display name!")
       return
     }
-    if(!activeMembership) {
+    if (!activeMembership) {
       setUpdateError("no active dynamic! please select one on the home page first!")
       return
     }
@@ -171,7 +171,7 @@ export default function NoGroup() {
 
               <TextInput
                 style={styles.input}
-                placeholder={activeMembership ? activeMembership?.displayName:"no active dynamic!"}
+                placeholder={activeMembership ? activeMembership?.displayName : "no active dynamic!"}
                 placeholderTextColor={theme.t}
                 value={name}
                 onChangeText={setName}
@@ -191,7 +191,7 @@ export default function NoGroup() {
                 autoCapitalize="none"
               />
 
-              
+
 
               <View style={styles.signupContainerFuck}>
                 <Pressable
@@ -210,8 +210,8 @@ export default function NoGroup() {
               </View>
 
               <View>
-                {updateSuccess&&<Text style={styles.goodPoints}>{updateSuccess}</Text>}
-                {updateError&&<Text style={styles.error}>{updateError}</Text>}
+                {updateSuccess && <Text style={styles.goodPoints}>{updateSuccess}</Text>}
+                {updateError && <Text style={styles.error}>{updateError}</Text>}
               </View>
             </View>
 
@@ -391,7 +391,7 @@ export default function NoGroup() {
           secureTextEntry
         />
 
-        <Pressable style={({ pressed }) => [ styles.button, styles.HORRIFICDANGER, pressed && styles.buttonPressed, ]} onPress={onConfirmDelete} disabled={deleting} >
+        <Pressable style={({ pressed }) => [styles.button, styles.HORRIFICDANGER, pressed && styles.buttonPressed,]} onPress={onConfirmDelete} disabled={deleting} >
           <Text style={styles.buttonText}>
             {deleting
               ? "deleting..."
