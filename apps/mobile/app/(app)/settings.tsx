@@ -373,7 +373,7 @@ export default function NoGroup() {
       <PuppyModal open={deleteModalOpen} closeModal={() => setDeleteModalOpen(false)} title={"delete account?"} >
         <Text style={styles.label}>
           this can't be undone, and you will be removed
-          from all dynamics and signed out
+          from all dynamics and signed out!!!!
         </Text>
 
         {deleteError && (
@@ -391,15 +391,7 @@ export default function NoGroup() {
           secureTextEntry
         />
 
-        <Pressable
-          style={({ pressed }) => [
-            styles.sheetRow,
-            styles.HORRIFICDANGER,
-            pressed && styles.buttonPressed,
-          ]}
-          onPress={onConfirmDelete}
-          disabled={deleting}
-        >
+        <Pressable style={({ pressed }) => [ styles.button, styles.HORRIFICDANGER, pressed && styles.buttonPressed, ]} onPress={onConfirmDelete} disabled={deleting} >
           <Text style={styles.buttonText}>
             {deleting
               ? "deleting..."

@@ -35,18 +35,16 @@ export default function EditRewardModal({ rewardId, title, description, price, o
 
   return (
     <PuppyModal open={open} closeModal={closeModal} title={"edit reward"}>
-      <TextInput style={styles.input2} value={editedTitle} onChangeText={setEditedTitle} placeholder="reward name" />
+      <TextInput style={styles.input} value={editedTitle} onChangeText={setEditedTitle} placeholder="reward name" />
+      <TextInput style={styles.input} value={editedDescription} onChangeText={setEditedDescription} placeholder="reward description"/>
+      <TextInput style={styles.input} value={editedPrice} onChangeText={setEditedPrice} placeholder="big bucks" keyboardType="numeric" />
 
-      <TextInput style={styles.input2} value={editedDescription} onChangeText={setEditedDescription} placeholder="reward description" multiline />
-
-      <TextInput style={styles.input2} value={editedPrice} onChangeText={setEditedPrice} placeholder="big bucks" keyboardType="numeric" />
-
-      <Pressable style={styles.sheetRow} onPress={saveReward} >
+      <Pressable style={styles.button} onPress={saveReward} >
         <Text style={styles.sheetText}>
           save
         </Text>
       </Pressable>
-      <Pressable style={styles.HORRIFICDANGER} onPress={doDeleteReward} >
+      <Pressable style={({ pressed }) => [ styles.button, styles.HORRIFICDANGER, pressed && styles.buttonPressed, ]} onPress={doDeleteReward} >
         <Text style={styles.sheetText}>
           delete reward
         </Text>
