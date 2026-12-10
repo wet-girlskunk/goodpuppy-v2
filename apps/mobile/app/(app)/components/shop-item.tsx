@@ -25,6 +25,8 @@ export type ShopItemProps = {
   actionButtonComponent?: JSX.Element;
 };
 
+const truncate = (st:string, max:number) => st.length>max ? st.slice(0,max) +'...':st;
+
 export default function ShopItem({
   rewardId, title, description, price, offeredByName, actionButtonComponent
 }: ShopItemProps) {
@@ -38,7 +40,7 @@ export default function ShopItem({
         </Text>
 
         <Text style={styles.shopItemDescription}>
-          {description}
+          {truncate(description,28)}
         </Text>
 
         <Text style={styles.shopItemPrice}>
