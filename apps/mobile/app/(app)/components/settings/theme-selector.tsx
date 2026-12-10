@@ -1,7 +1,7 @@
 import { Pressable, View, Text } from "react-native";
 
-import { themes } from "../../../styles/themes";
-import { useTheme } from "../../../src/theme";
+import { themes } from "../../../../styles/themes";
+import { useTheme } from "../../../../src/theme";
 
 export default function ThemeSelector() {
   const { styles, setTheme } = useTheme();

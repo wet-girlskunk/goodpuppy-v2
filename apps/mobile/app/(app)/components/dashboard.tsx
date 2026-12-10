@@ -4,10 +4,10 @@ import { Role } from "@goodpuppy/shared";
 
 import { useTheme } from "../../../src/theme";
 import PointsTotals from "./points-totals";
-import DashboardSection from "./dashboard-section";
+import DashboardSection from "./dashboard/dashboard-section";
 import Ledger from "./ledger";
-import DashboardShop from "./dashboard-shop";
-import DashboardPartners from "./dashboard-partners";
+import DashboardShop from "./dashboard/dashboard-shop";
+import DashboardPartners from "./dashboard/dashboard-partners";
 
 export const LEDGER_ITEMS_SHOWN_ON_DASHBOARD = 3;
 

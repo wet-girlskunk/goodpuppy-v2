@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 
-import { useTheme } from "../../../src/theme";
-import { useGroups } from "../../../src/groups";
+import { useTheme } from "../../../../src/theme";
+import { useGroups } from "../../../../src/groups";
 
 {/*<Text style={styles.label}>
                 password

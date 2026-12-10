@@ -1,7 +1,7 @@
 import { Text, View, Image, ImageSourcePropType } from "react-native";
 
-import { useGroups } from "../../../src/groups";
-import { useTheme } from "../../../src/theme";
+import { useGroups } from "../../../../src/groups";
+import { useTheme } from "../../../../src/theme";
 import { useCallback, useEffect, useState } from "react";
 import { GroupMembership } from "@goodpuppy/shared";
 import { Icon } from "expo-router";
@@ -14,9 +14,9 @@ export default function DashboardPartners() {
   const [groupMembers, setGroupMembers] = useState<any>(null); // eee im bad at typescript `any` ;_;
 
   const ROLE_ICONS: Record<string, ImageSourcePropType> = {
-    puppy: require('../../../assets/images/petIcons/puppy.png'),
-    kitty: require('../../../assets/images/petIcons/kitty.png'),
-    bunny: require('../../../assets/images/petIcons/bunny.png'),
+    puppy: require('../../../../assets/images/petIcons/puppy.png'),
+    kitty: require('../../../../assets/images/petIcons/kitty.png'),
+    bunny: require('../../../../assets/images/petIcons/bunny.png'),
   }
 
   const fetchGroupMembers = useCallback(async () => {

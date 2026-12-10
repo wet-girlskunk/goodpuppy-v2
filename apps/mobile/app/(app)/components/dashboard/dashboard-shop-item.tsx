@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 
-import { useTheme } from "../../../src/theme";
-import { useGroups } from "../../../src/groups";
-import { useRewards } from "../../../src/rewards";
+import { useTheme } from "../../../../src/theme";
+import { useGroups } from "../../../../src/groups";
+import { useRewards } from "../../../../src/rewards";
 
 export type DashboardShopItemProps = {
   rewardId: string;
@@ -31,7 +31,7 @@ export default function DashboardShopItem({ rewardId, title, description, price 
     }
   }
 
-return (
+  return (
     <View style={styles.dashboardShopItem}>
       <View style={{ width: "100%" }}>
         <Text style={styles.shopItemTitle}>

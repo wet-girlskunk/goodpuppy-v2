@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { View, Text, Pressable, TextInput } from "react-native";
 
-import { useSession } from "../../../src/session";
-import { useTheme } from "../../../src/theme";
+import { useSession } from "../../../../src/session";
+import { useTheme } from "../../../../src/theme";
 
-import PuppyModal from "./puppy-modal";
+import PuppyModal from "../puppy-modal";
 
 export default function AccountDeletor() {
   const { deleteAccount } = useSession();

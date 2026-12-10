@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Pressable, View, Text, TextInput } from "react-native";
 
-import { ZOD_EMAIL_REGEX } from "../../(auth)/signup-details";
-import { useSession } from "../../../src/session";
-import { useTheme } from "../../../src/theme";
+import { ZOD_EMAIL_REGEX } from "../../../(auth)/signup-details";
+import { useSession } from "../../../../src/session";
+import { useTheme } from "../../../../src/theme";
 
-import PuppyModal from "./puppy-modal";
+import PuppyModal from "../puppy-modal";
 
 export default function DangerZone() {
   const { signOut, requestPasswordReset } = useSession();

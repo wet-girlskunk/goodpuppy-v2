@@ -3,7 +3,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useState } from "react";
 import { useTheme } from "../../src/theme";
 import { Role } from "@goodpuppy/shared";
-import GroupSwitcher from "./components/group-switcher";
+import GroupSwitcher from "./components/dashboard/group-switcher";
 import { useGroups } from "../../src/groups";
 import Dashboard from "./components/dashboard";
 import PuppyModal from "./components/puppy-modal";
@@ -15,7 +15,7 @@ export default function Home() {
 
   const [leaveModalOpen, setLeaveModalOpen] = useState(false);
   const [leaving, setLeaving] = useState(false);
-  const [leaveError, setLeaveError] = useState<string|null>(null);
+  const [leaveError, setLeaveError] = useState<string | null>(null);
 
   // temp
   const role: Role | null = activeMembership && activeMembership.role;

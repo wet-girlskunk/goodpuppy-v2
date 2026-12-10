@@ -7,11 +7,11 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "../../src/theme";
 
-import SettingsSection from "./components/settings-section";
-import ChangeStuff from "./components/change-stuff";
-import ThemeSelector from "./components/theme-selector";
-import DangerZone from "./components/danger-zone";
-import AccountDeletor from "./components/account-deletor";
+import SettingsSection from "./components/settings/settings-section";
+import ChangeStuff from "./components/settings/change-stuff";
+import ThemeSelector from "./components/settings/theme-selector";
+import DangerZone from "./components/settings/danger-zone";
+import AccountDeletor from "./components/settings/account-deletor";
 
 export default function NoGroup() {
   const { styles } = useTheme();

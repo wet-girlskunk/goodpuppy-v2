@@ -1,7 +1,7 @@
 import { View, Text } from "react-native";
 import { ReactNode } from "react";
 
-import { useTheme } from "../../../src/theme";
+import { useTheme } from "../../../../src/theme";
 
 export default function DashboardSection({ title, children }: { title?: ReactNode | ReactNode[], children: ReactNode | ReactNode[] }) {
   const { styles } = useTheme();

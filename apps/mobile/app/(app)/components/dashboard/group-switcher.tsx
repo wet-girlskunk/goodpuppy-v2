@@ -2,13 +2,13 @@ import { useState } from "react";
 import { View, Text, Pressable } from "react-native";
 import { useRouter } from "expo-router";
 import type { GroupMembershipSummary, Role } from "@goodpuppy/shared";
-import { useGroups } from "../../../src/groups";
+import { useGroups } from "../../../../src/groups";
 
 import { PencilIcon } from "@primer/octicons-react";
-import { useTheme } from "../../../src/theme";
+import { useTheme } from "../../../../src/theme";
 
-import PuppyModal from "./puppy-modal";
-import EditGroupModal from "./edit-group-modal";
+import PuppyModal from "../puppy-modal";
+import EditGroupModal from "../edit-group-modal";
 
 type Props = {
   memberships: GroupMembershipSummary[];
@@ -52,51 +52,51 @@ export default function GroupSwitcher({ memberships, activeGroupId, onSelect }: 
 
   return (
     <>
-    <View>
-      <Pressable onPress={() => setOpen(true)} accessibilityRole="button" accessibilityLabel={`current group ${active?.groupName ?? ""}, tap to change`} style={[styles.button, styles.width, { backgroundColor: theme.p5 }]}>
-        <View style={styles.edit1}>
-          <Text style={styles.link}>{active?.groupName ?? "no group yet"}</Text>
-          {active?.role === "owner" &&
-            <Pressable style={styles.tinyButton} onPress={() => { setEditOpen(true); setEditName(active?.groupName); }}>
-              <Text style={styles.font}>
-                <PencilIcon verticalAlign="middle" size={styles.edit2} /> edit
-              </Text>
-            </Pressable>}
-        </View>
-      </Pressable>
-    </View>
+      <View>
+        <Pressable onPress={() => setOpen(true)} accessibilityRole="button" accessibilityLabel={`current group ${active?.groupName ?? ""}, tap to change`} style={[styles.button, styles.width, { backgroundColor: theme.p5 }]}>
+          <View style={styles.edit1}>
+            <Text style={styles.link}>{active?.groupName ?? "no group yet"}</Text>
+            {active?.role === "owner" &&
+              <Pressable style={styles.tinyButton} onPress={() => { setEditOpen(true); setEditName(active?.groupName); }}>
+                <Text style={styles.font}>
+                  <PencilIcon verticalAlign="middle" size={styles.edit2} /> edit
+                </Text>
+              </Pressable>}
+          </View>
+        </Pressable>
+      </View>
 
       <PuppyModal open={inviteCodeOpen} closeModal={closeInviteModal}>
         <View style={styles.section}>
           <Text style={styles.tits}>new invite code</Text>
-        {(!inviteGenerated && !inviteCodeError) && <View style={styles.section}>
+          {(!inviteGenerated && !inviteCodeError) && <View style={styles.section}>
             <Text style={styles.label}>choose ur role</Text>
-            
-      <View style={styles.roleContainer}>
-        <Pressable onPress={() => setInviteRole("pet")} style={({ pressed }) => [styles.roleOption, inviteRole === "pet" && styles.selectedRole, pressed && styles.buttonPressed,]} accessibilityRole="radio" accessibilityState={{ checked: inviteRole === "pet" }} >
-          <Text style={styles.roleEmoji}>🐶</Text>
-          <Text style={[styles.roleText, inviteRole === "pet" && styles.selectedRoleText]}>pet</Text>
-        </Pressable>
 
-        <Pressable onPress={() => setInviteRole("owner")} style={({ pressed }) => [styles.roleOption, inviteRole === "owner" && styles.selectedRole, pressed && styles.buttonPressed,]} accessibilityRole="radio" accessibilityState={{ checked: inviteRole === "owner" }} >
-          <Text style={styles.roleEmoji}>🐾</Text>
-          <Text style={[styles.roleText, inviteRole === "owner" && styles.selectedRoleText]}>owner</Text>
-        </Pressable>
-      </View>
-    </View>}
+            <View style={styles.roleContainer}>
+              <Pressable onPress={() => setInviteRole("pet")} style={({ pressed }) => [styles.roleOption, inviteRole === "pet" && styles.selectedRole, pressed && styles.buttonPressed,]} accessibilityRole="radio" accessibilityState={{ checked: inviteRole === "pet" }} >
+                <Text style={styles.roleEmoji}>🐶</Text>
+                <Text style={[styles.roleText, inviteRole === "pet" && styles.selectedRoleText]}>pet</Text>
+              </Pressable>
 
-    {(!inviteGenerated && !inviteCodeError) && <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed,]} onPress={getCode} accessibilityRole="button" >
-      <Text style={styles.buttonText}>get code</Text>
-    </Pressable>}
+              <Pressable onPress={() => setInviteRole("owner")} style={({ pressed }) => [styles.roleOption, inviteRole === "owner" && styles.selectedRole, pressed && styles.buttonPressed,]} accessibilityRole="radio" accessibilityState={{ checked: inviteRole === "owner" }} >
+                <Text style={styles.roleEmoji}>🐾</Text>
+                <Text style={[styles.roleText, inviteRole === "owner" && styles.selectedRoleText]}>owner</Text>
+              </Pressable>
+            </View>
+          </View>}
 
-    {inviteGenerated && <View style={styles.section}>
-      <Text style={styles.label}>your invite code</Text>
-      <Text style={styles.input}>{inviteCode}</Text>
-    </View>}
+          {(!inviteGenerated && !inviteCodeError) && <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed,]} onPress={getCode} accessibilityRole="button" >
+            <Text style={styles.buttonText}>get code</Text>
+          </Pressable>}
 
-    {inviteCodeError && <Text style={styles.error}>{inviteCodeError}</Text>}
-  </View>
-</PuppyModal>
+          {inviteGenerated && <View style={styles.section}>
+            <Text style={styles.label}>your invite code</Text>
+            <Text style={styles.input}>{inviteCode}</Text>
+          </View>}
+
+          {inviteCodeError && <Text style={styles.error}>{inviteCodeError}</Text>}
+        </View>
+      </PuppyModal>
 
       <PuppyModal open={open} closeModal={() => setOpen(false)}>
         {memberships.map((m) => (
@@ -104,9 +104,9 @@ export default function GroupSwitcher({ memberships, activeGroupId, onSelect }: 
             <Pressable onPress={() => { onSelect(m.groupId); setOpen(false); }} accessibilityRole="button" accessibilityState={{ selected: m.groupId === activeGroupId }} style={[styles.sheetRow, { flexDirection: "row", justifyContent: "space-between", alignItems: "center" }]} >
               <Text style={styles.sheetText}>{m.groupName}</Text>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                  <Pressable onPress={() => { setOpen(false); setInviteCodeOpen(true) }}>
-                    <Text style={styles.inviteCode}>get invite code</Text>
-                  </Pressable>
+                <Pressable onPress={() => { setOpen(false); setInviteCodeOpen(true) }}>
+                  <Text style={styles.inviteCode}>get invite code</Text>
+                </Pressable>
                 {m.groupId === activeGroupId && <Text style={styles.sheetText}>✓</Text>}
               </View>
             </Pressable>

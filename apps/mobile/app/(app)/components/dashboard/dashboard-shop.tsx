@@ -1,7 +1,7 @@
 import { Text, View } from "react-native";
-import { useRewards } from "../../../src/rewards";
-import { useTheme } from "../../../src/theme";
-import { ShopItemProps } from "./shop-item";
+import { useRewards } from "../../../../src/rewards";
+import { useTheme } from "../../../../src/theme";
+import { ShopItemProps } from "../shop-item";
 import DashboardShopItem from "./dashboard-shop-item";
 
 export default function DashboardShop() {
