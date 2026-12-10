@@ -45,7 +45,7 @@ return (
 
       <View style={{ width: "100%", alignItems: "center", marginTop: "auto" }}>
         <Pressable disabled={!isPet} style={({ pressed }) => [styles.pointsTotalModifyButton, { backgroundColor: theme.p5 }, pressed && styles.buttonPressed]} onPress={redeemShopItem}>
-          <Text style={styles.pointsTotalModifyButtonText}>{price}</Text>
+          <Text style={styles.what}>{price}</Text>
         </Pressable>
 
         {error && <Text style={styles.subh}>{error}</Text>}
