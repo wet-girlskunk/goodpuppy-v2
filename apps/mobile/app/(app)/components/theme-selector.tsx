@@ -4,27 +4,19 @@ import { themes } from "../../../styles/themes";
 import { useTheme } from "../../../src/theme";
 
 export default function ThemeSelector() {
-  const { styles, theme, themeName, setTheme } = useTheme();
+  const { styles, setTheme } = useTheme();
 
   return (
     <View style={styles.theme2}>
       {Object.keys(themes).map((item) => {
-        const currentTheme =
-          themes[item as keyof typeof themes];
-
-        const isSelected = themeName === item;
+        const currentTheme = themes[item as keyof typeof themes];
 
         return (
           <Pressable
             key={item}
             style={({ pressed }) => [
               styles.theme3,
-              {
-                backgroundColor: currentTheme.p,
-                borderColor: isSelected
-                  ? theme.t
-                  : currentTheme.p,
-              },
+              { backgroundColor: currentTheme.p },
               pressed && styles.buttonPressed,
             ]}
             onPress={() =>
