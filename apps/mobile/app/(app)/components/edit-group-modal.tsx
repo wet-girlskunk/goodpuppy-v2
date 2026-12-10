@@ -29,11 +29,10 @@ export default function EditGroupModal({ activeGroupId, editOpen, closeModal, ed
       open={editOpen}
       closeModal={closeModal}
       title={[<PencilIcon key="pencil-icon" size={20} verticalAlign="middle" />, " edit group"]} >
-      <View style={styles.section}>
+      <View style={styles.section2}>
         <Text style={styles.label}>group name</Text>
         <TextInput style={styles.input} placeholder="enter group name" value={editName} onChangeText={setEditName} />
       </View>
-
       <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed,]} accessibilityRole="button" onPress={async () => { await doUpdateGroup(); closeModal(); }}>
         <Text style={styles.buttonText}>
           ok!

@@ -50,7 +50,7 @@ export default function SignUp() {
     <SafeAreaView style={styles.safe}>
       <View style={styles.thebigwrap} >
         <Pressable onPress={onBackPress}>
-          <Text style={styles.link} >{"<- Back"}</Text>
+          <Text style={styles.link} >{"back"}</Text>
         </Pressable>
 
         <View style={styles.content2}>

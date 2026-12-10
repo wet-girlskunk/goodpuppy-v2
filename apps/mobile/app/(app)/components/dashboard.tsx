@@ -21,15 +21,15 @@ export default function Dashboard({ role }: { role: Role }) {
         <PointsTotals />
       </DashboardSection>
 
-      <DashboardSection title={"Latest Activity"} >
+      <DashboardSection title={"latest activity"} >
         <Ledger max={LEDGER_ITEMS_SHOWN_ON_DASHBOARD} />
       </DashboardSection>
 
-      <DashboardSection title={"Shop"} >
+      <DashboardSection title={"shop"} >
         <DashboardShop />
       </DashboardSection>
 
-      <DashboardSection title={"Your partners"} >
+      <DashboardSection title={"your partners"} >
         <DashboardPartners />
       </DashboardSection>
     </View>

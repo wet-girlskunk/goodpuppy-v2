@@ -31,9 +31,9 @@ export default function DashboardShopItem({ rewardId, title, description, price 
     }
   }
 
-  return (
+return (
     <View style={styles.dashboardShopItem}>
-      <View>
+      <View style={{ width: "100%" }}>
         <Text style={styles.shopItemTitle}>
           {title}
         </Text>
@@ -43,7 +43,7 @@ export default function DashboardShopItem({ rewardId, title, description, price 
         </Text>
       </View>
 
-      <View>
+      <View style={{ width: "100%", alignItems: "center", marginTop: "auto" }}>
         <Pressable disabled={!isPet} style={({ pressed }) => [styles.pointsTotalModifyButton, { backgroundColor: theme.p5 }, pressed && styles.buttonPressed]} onPress={redeemShopItem}>
           <Text style={styles.pointsTotalModifyButtonText}>{price}</Text>
         </Pressable>

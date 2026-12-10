@@ -32,7 +32,7 @@ export default function ShopPage() {
             isPet ? <PetShop /> : <OwnerShop />
           ) : (
             <Text style={styles.subh}>
-              Select a dynamic in the Home page to access its shop :3
+              select a dynamic in the Home page to access its shop!
             </Text>
           )}
         </View>

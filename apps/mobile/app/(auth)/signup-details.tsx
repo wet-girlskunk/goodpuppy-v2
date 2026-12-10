@@ -160,7 +160,7 @@ export default function SignUpDetails() {
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <ScrollView contentContainerStyle={styles.content}>
           <Pressable onPress={onBackPress}>
-            <Text style={styles.link} >{"<- Back"}</Text>
+            <Text style={styles.link} >{"back"}</Text>
           </Pressable>
 
           <View style={styles.thebigwrap}>

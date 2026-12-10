@@ -35,8 +35,7 @@ export default function NoGroup() {
           paddingBottom: 60,
         }}
         showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
-      >
+        keyboardShouldPersistTaps="handled" >
       <View style={styles.signupContainer}>
         <View style={styles.thebigwrap2}>
           <Text style={styles.tits}>join group</Text>

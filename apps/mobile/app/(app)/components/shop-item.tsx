@@ -49,7 +49,7 @@ export default function ShopItem({
       </View>
 
       <Text style={styles.shopItemOfferedByText}>
-        Added by {offeredByName}
+        added by {offeredByName}
       </Text>
 
       {actionButtonComponent}

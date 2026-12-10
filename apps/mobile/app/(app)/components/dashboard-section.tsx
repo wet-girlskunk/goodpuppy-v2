@@ -8,7 +8,7 @@ export default function DashboardSection({ title, children }: { title?: string, 
 
   return (
     <View style={styles.dashboardElement}>
-      {title && <Text style={styles.dashboardElementTitle}>{title}</Text>}
+      {title && <Text style={styles.tits3}>{title}</Text>}
       {children}
     </View>
   );

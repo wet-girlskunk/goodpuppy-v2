@@ -99,7 +99,6 @@ export default function GroupSwitcher({ memberships, activeGroupId, onSelect }: 
 </PuppyModal>
 
       <PuppyModal open={open} closeModal={() => setOpen(false)}>
-        {/* container for options */}
         {memberships.map((m) => (
           <View key={m.groupId}>
             <Pressable onPress={() => { onSelect(m.groupId); setOpen(false); }} accessibilityRole="button" accessibilityState={{ selected: m.groupId === activeGroupId }} style={[styles.sheetRow, { flexDirection: "row", justifyContent: "space-between", alignItems: "center" }]} >
@@ -110,18 +109,15 @@ export default function GroupSwitcher({ memberships, activeGroupId, onSelect }: 
                   </Pressable>
                 {m.groupId === activeGroupId && <Text style={styles.sheetText}>✓</Text>}
               </View>
-              {/* actual selectable group */}
             </Pressable>
           </View>
         ))}
         <Pressable style={styles.sheetRow} onPress={() => { setOpen(false); router.push("/create"); }}>
           <Text style={styles.sheetText}>+ create a group</Text>
         </Pressable>
-        {/* same style as actual selectable group */}
         <Pressable style={styles.sheetLastRow} onPress={() => { setOpen(false); router.push("/join"); }}>
           <Text style={styles.sheetText}>+ join a group</Text>
         </Pressable>
-        {/* same style as actual selectable group */}
       </PuppyModal>
 
       <EditGroupModal activeGroupId={activeGroupId} editOpen={editOpen} closeModal={closeModal} editName={editName} setEditName={setEditName} />

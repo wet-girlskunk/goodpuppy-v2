@@ -43,7 +43,7 @@ export default function LedgerItem({
   })
 
   const role: Role | null = activeMembership && activeMembership.role;
-  const pointsText = role && role == "pet" ? // Only show "given to X" if you are an owner and thus possibly have multiple pets
+  const pointsText = role && role == "pet" ? 
     quant :
     `${quant} to ${givenToName}`
 
@@ -67,7 +67,7 @@ export default function LedgerItem({
           </Text>
         </Pressable>
         <Text style={styles.ledgerItemGivenBy}>
-          {type == "given" ? "From" : "By"} {givenByName}
+          {type == "given" ? "from" : "by"} {givenByName}
         </Text>
       </View>
     </View>

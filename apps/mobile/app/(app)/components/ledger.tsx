@@ -24,7 +24,7 @@ export default function Ledger({ max = 0 }: { max?: number }) {
 
   const entriesToShow =
     max > 0 ?
-      entries?.slice(0, max) : // Show only a max number of entries if specified
+      entries?.slice(0, max) :
       entries;
 
   return entries !== null && entries?.length > 0 ? (
@@ -33,5 +33,5 @@ export default function Ledger({ max = 0 }: { max?: number }) {
       renderItem={renderLedgerItem}
       keyExtractor={item => item.id}
     />
-  ) : <Text style={styles.tits2}>No ledger items yet!</Text>
+  ) : <Text style={styles.tits2}>no ledger items yet!</Text>
 }

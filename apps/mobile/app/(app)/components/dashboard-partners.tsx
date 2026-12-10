@@ -43,7 +43,7 @@ export default function DashboardPartners() {
            )
          }
        }) :
-       <Text style={styles.tits2}>You don't have any partners at the moment!</Text>
+       <Text style={styles.tits2}>you don't have any partners at the moment!</Text>
      }
    </View>
  );

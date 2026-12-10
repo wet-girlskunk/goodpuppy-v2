@@ -11,11 +11,11 @@ export default function DashboardShop() {
 
   const { rewards, loading } = useRewards();
 
-  if (loading && rewards === null) return <Text>Loading shop...</Text>;
+  if (loading && rewards === null) return <Text style={styles.subh}>loading shop...</Text>;
   if (!rewards) {
     return (
       <View>
-        <Text style={styles.subh}>Something went wrong loading the shop</Text>
+        <Text style={styles.subh}>something went wrong loading the shop!</Text>
       </View>
     );
   }
@@ -23,7 +23,7 @@ export default function DashboardShop() {
   const rewardsToShow = rewards.slice(0, MAX_SHOP_ITEMS);
 
   return (
-    <View>
+    <View style={{ width: "100%" }}>
       <View style={styles.dashboardShopItemContainer}>
         {rewardsToShow.length > 0 ?
           rewardsToShow.map((reward: ShopItemProps) =>
@@ -35,7 +35,7 @@ export default function DashboardShop() {
               price={reward.price}
             />
           ) :
-          <Text style={styles.subh}>You don't have any rewards to buy yet.</Text>
+          <Text style={styles.subh}>you dont have any rewards to buy yet!</Text>
         }
       </View>
     </View>

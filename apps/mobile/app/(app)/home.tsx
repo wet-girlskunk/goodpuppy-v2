@@ -24,11 +24,11 @@ export default function Home() {
         <View style={styles.thebigwrap2} >
           <View style={styles.fuckk}>
             <Text style={styles.h2}>
-              Hi, {`${activeMembership?.displayName}`}!
+              hi, {`${activeMembership?.displayName}`}!
             </Text>
 
             <Text style={styles.h3}>
-              Welcome back to {`${activeMembership?.groupName}`}!
+              welcome back to {`${activeMembership?.groupName}`}!
             </Text>
 
             <GroupSwitcher
@@ -42,7 +42,7 @@ export default function Home() {
             <Dashboard role={role} />
           ) : (
             <Text style={styles.subh}>
-              Select a dynamic with the selector above! :3
+              select a dynamic with the selector above!
             </Text>
           )}
         </View>

@@ -27,31 +27,27 @@ export default function Welcome() {
     <SafeAreaView style={styles.safe}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <View style={styles.container}>
-          <View style={styles.contain}>
-            <Image style={styles.logo} accessibilityLabel="goodpuppy logo" source={require("../../assets/images/favi.webp")} />
-
+          <View>
+            <View style={styles.contain}>
+             <Image style={styles.logo} accessibilityLabel="goodpuppy logo" source={require("../../assets/images/favi.webp")} />
             <Text style={styles.title}>goodpuppy.app</Text>
+            </View>
 
             <Text style={styles.subh}>a place to take care of your pets! 18+</Text>
-
-            <Pressable onPress={onLoginPress} accessibilityRole="button">
-              <Text style={styles.link}>
-                already have an account?
-              </Text>
-            </Pressable>
-            <Pressable onPress={onSignupPress} accessibilityRole="button">
-              <Text style={styles.link}>
-                need an account?
-              </Text>
-            </Pressable>
-
-
-            <View style={{ flex: 1, flexDirection: "row", columnGap: 20, maxHeight: 10 }}>
-              <Link href="/terms" style={styles.link}>terms of service</Link>
+             <View style={{ flex: 1, flexDirection: "column", columnGap: 20, maxHeight: 10, alignItems:"center"}}>
+              <View style={{ alignItems:"center"}}>
+                <Link href="/terms" style={styles.link}>already have an account?</Link>
+                <Link href="/signup" style={styles.link}>need an account?</Link>
+              </View>
+              <View style={{ alignItems:"center"}}>
+                <Link href="/login" style={styles.link}>terms of service</Link>
               <Link href="/privacy" style={styles.link}>privacy policy</Link>
+              </View>
             </View>
           </View>
+          
         </View>
+        
       </KeyboardAvoidingView>
     </SafeAreaView>
   );

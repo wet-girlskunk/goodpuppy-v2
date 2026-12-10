@@ -6,9 +6,7 @@ import {
 } from "react-native";
 
 import { SafeAreaView } from "react-native-safe-area-context";
-
 import { useTheme } from "../../src/theme";
-
 import Ledger from "./components/ledger";
 
 export default function LedgerPage() {
@@ -30,7 +28,7 @@ export default function LedgerPage() {
       >
         <View style={styles.content2}>
           <Text style={styles.tits}>
-            Ledger
+            ledger
           </Text>
 
           <Ledger />

@@ -93,6 +93,15 @@ export default function createLoginStyles(theme: any) {
       paddingHorizontal: 20,
     },
 
+    contain5: {
+      width: "100%",
+      maxWidth: 600,
+      alignSelf: "center",
+      justifyContent: "center",
+      alignItems: "center",
+      paddingHorizontal: 20,
+    },
+
     contain2: {
       width: "100%",
       maxWidth: 450,
@@ -156,9 +165,11 @@ export default function createLoginStyles(theme: any) {
       justifyContent: "center",
     },
 
-    pointsTotalModifyButtonText: {
+    what: {
       fontSize: 20,
+      color: theme.t,
       textAlign: "center",
+      fontFamily: "ComicRelief_400Regular",
     },
 
     totalsGrid: {
@@ -190,6 +201,15 @@ export default function createLoginStyles(theme: any) {
       textAlign: 'center',
       paddingVertical: 40,
 
+    },
+
+    tits3: {
+      fontFamily: "ComicRelief_400Regular",
+      fontSize: 18,
+      fontWeight: "bold",
+      color: theme.t,
+      textAlign: 'left',
+      marginBottom: 20,
     },
 
     logo: {
@@ -541,33 +561,37 @@ export default function createLoginStyles(theme: any) {
 
     dashboardElement: {
       width: "100%",
-      marginBottom: 12,
-      marginTop: 16,
-    },
-
-    dashboardElementTitle: {
-      fontFamily: "ComicRelief_400Regular",
-      fontSize: 18,
-      fontWeight: "bold",
-      color: theme.t,
-      textAlign: 'left',
-      marginBottom: 10,
+      marginTop: 18,
+      marginBottom: 16,
     },
 
     dashboardShopItemContainer: {
-      // width: "100%",
-      // alignSelf: "flex-start",
       flexDirection: "row",
-      justifyContent: "flex-start",
       flexWrap: "wrap",
-      rowGap: "2px",
+      justifyContent: "flex-start",
+      gap: 8,
     },
 
     dashboardShopItem: {
-      width: "33%",
+      width: "31%",
+      minWidth: 0,
+      minHeight: 100,
       borderWidth: 2,
       borderColor: theme.p,
-      borderRadius: 6,
+      borderRadius: 8,
+      alignItems: "center",
+      justifyContent: "center",
+      padding: 8,
+    },
+
+    dashboardShopItemText: {
+      height: "100%",
+      fontFamily: "ComicRelief_400Regular",
+      fontSize: 14,
+      color: theme.t,
+      textAlign: "center",
+      width: "100%",
+      flexShrink: 1,
     },
 
     pointTotal: {

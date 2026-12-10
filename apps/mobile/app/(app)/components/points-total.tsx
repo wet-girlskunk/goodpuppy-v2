@@ -52,7 +52,7 @@ export default function PointsTotal({ petId, title, points }: { petId: string; t
         </View>
         {isOwner &&
           <Pressable style={styles.pointsTotalModifyButton} onPress={() => setOpen(true)}>
-            <Text style={styles.pointsTotalModifyButtonText}>±</Text>
+            <Text style={styles.what}>±</Text>
           </Pressable>
         }
       </View>
@@ -60,10 +60,10 @@ export default function PointsTotal({ petId, title, points }: { petId: string; t
       {
         isOwner &&
         <PuppyModal open={open} closeModal={() => setOpen(false)} title={"give yr pet points"}>
-          <TextInput style={styles.input2} placeholder="why" value={pointsReason} onChangeText={setPointsReason} />
-          <TextInput style={styles.input2} placeholder="amount" keyboardType="numeric" value={amount} onChangeText={setAmount} />
+          <TextInput style={styles.input} placeholder="why" value={pointsReason} onChangeText={setPointsReason} />
+          <TextInput style={styles.input} placeholder="amount" keyboardType="numeric" value={amount} onChangeText={setAmount} />
           {error && <Text style={styles.subh}>{error}</Text>}
-          <Pressable style={styles.sheetRow} onPress={onCreatePress}>
+          <Pressable style={styles.button} onPress={onCreatePress}>
             <Text style={styles.sheetText}>give points</Text>
           </Pressable>
         </PuppyModal>
