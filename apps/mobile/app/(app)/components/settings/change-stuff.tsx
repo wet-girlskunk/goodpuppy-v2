@@ -72,13 +72,17 @@ export default function ChangeStuff() {
       </Text>
 
       <TextInput
-        style={styles.input}
+        style={{ ...styles.input, ...styles.disabledInput }}
         placeholder="currently unavailable"
         placeholderTextColor={theme.t}
         value={email}
         onChangeText={setEmail}
         keyboardType="email-address"
         autoCapitalize="none"
+        // disable this input:
+        editable={false}
+        tabIndex={-1}
+        pointerEvents={"none"}
       />
 
       <View style={styles.signupContainerFuck}>

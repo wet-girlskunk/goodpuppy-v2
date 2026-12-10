@@ -83,6 +83,10 @@ export default function createLoginStyles(theme: any) {
       borderRadius: 6,
     },
 
+    disabledInput: {
+      opacity: 0.45,
+    },
+
     contain: {
       flex: 1,
       width: "100%",
