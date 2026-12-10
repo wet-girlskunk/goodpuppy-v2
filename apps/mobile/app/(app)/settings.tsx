@@ -27,6 +27,7 @@ import { themes } from "../../styles/themes";
 import { useTheme } from "../../src/theme";
 import { useGroups } from "../../src/groups";
 
+import SettingsSection from "./components/settings-section";
 import PuppyModal from "./components/puppy-modal";
 
 export default function NoGroup() {
@@ -160,11 +161,7 @@ export default function NoGroup() {
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
           >
-            <View style={styles.contain3}>
-              <Text style={styles.tits}>
-                change stuff
-              </Text>
-
+            <SettingsSection title="change stuff" >
               <Text style={styles.label}>
                 display name
               </Text>
@@ -213,14 +210,10 @@ export default function NoGroup() {
                 {updateSuccess && <Text style={styles.goodPoints}>{updateSuccess}</Text>}
                 {updateError && <Text style={styles.error}>{updateError}</Text>}
               </View>
-            </View>
+            </SettingsSection>
 
 
-            <View style={styles.contain3}>
-              <Text style={styles.tits}>
-                change theme
-              </Text>
-
+            <SettingsSection title="change theme" >
               <View style={styles.theme2}>
                 {Object.keys(themes).map((item) => {
                   const currentTheme =
@@ -257,14 +250,10 @@ export default function NoGroup() {
                   );
                 })}
               </View>
-            </View>
+            </SettingsSection>
 
 
-            <View style={styles.contain3}>
-              <Text style={styles.tits}>
-                danger zone
-              </Text>
-
+            <SettingsSection title="danger zone">
               <View style={styles.signupContainerFuck}>
                 <Pressable
                   style={({ pressed }) => [
@@ -304,14 +293,10 @@ export default function NoGroup() {
                   </Text>
                 </Pressable>
               </View>
-            </View>
+            </SettingsSection>
 
 
-            <View style={styles.contain3}>
-              <Text style={styles.tits}>
-                double danger zone!
-              </Text>
-
+            <SettingsSection title="double danger zone" >
               <View style={styles.signupContainerFuck}>
                 <Pressable
                   style={({ pressed }) => [
@@ -331,7 +316,7 @@ export default function NoGroup() {
                   </Text>
                 </Pressable>
               </View>
-            </View>
+            </SettingsSection>
           </ScrollView>
         </View>
       </ScrollView>
