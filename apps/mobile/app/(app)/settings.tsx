@@ -22,71 +22,25 @@ import {
 
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useState } from "react";
-import { useSession } from "../../src/session";
 import { useTheme } from "../../src/theme";
 import { useGroups } from "../../src/groups";
 
 import SettingsSection from "./components/settings-section";
-import PuppyModal from "./components/puppy-modal";
 import ThemeSelector from "./components/theme-selector";
+import DangerZone from "./components/danger-zone";
 import AccountDeletor from "./components/account-deletor";
 
 export default function NoGroup() {
   const { theme, styles } = useTheme();
-
-  const {
-    signOut,
-    requestPasswordReset,
-  } = useSession();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const { activeMembership, updateDisplayName } = useGroups();
 
-  const [resetPasswordModalOpen, setResetPasswordModalOpen] =
-    useState(false);
-
-  const [resetPasswordError, setResetPasswordError] =
-    useState<string | null>(null);
-
-  const [resetPasswordLoading, setResetPasswordLoading] =
-    useState(false);
-
-  const [confirmEmail, setConfirmEmail] = useState("");
-
-  const [resetPasswordRequested, setResetPasswordRequested] =
-    useState(false);
-
   const [updateError, setUpdateError] = useState<string | null>(null);
   const [updating, setUpdating] = useState(false);
   const [updateSuccess, setUpdateSuccess] = useState<string | null>(null);
-
-  async function onConfirmPasswordReset() {
-    if (!confirmEmail.trim()) {
-      setResetPasswordError("please enter your email");
-      return;
-    }
-
-    setResetPasswordLoading(true);
-    setResetPasswordError(null);
-
-    try {
-      await requestPasswordReset(confirmEmail.trim());
-
-      setResetPasswordModalOpen(false);
-      setResetPasswordRequested(true);
-      setConfirmEmail("");
-    } catch (e) {
-      setResetPasswordError(
-        e instanceof Error
-          ? e.message
-          : "password reset request failed"
-      );
-    } finally {
-      setResetPasswordLoading(false);
-    }
-  }
 
   async function updateDetails() {
     setUpdating(false);
@@ -189,45 +143,7 @@ export default function NoGroup() {
 
 
             <SettingsSection title="danger zone">
-              <View style={styles.signupContainerFuck}>
-                <Pressable
-                  style={({ pressed }) => [
-                    styles.button,
-                    pressed && styles.buttonPressed,
-                  ]}
-                  accessibilityRole="button"
-                  onPress={signOut}
-                >
-                  <Text style={styles.buttonText}>
-                    logout
-                  </Text>
-                </Pressable>
-              </View>
-
-              <View style={styles.signupContainerFuck}>
-                <Pressable
-                  style={
-                    resetPasswordRequested
-                      ? styles.disabledButton
-                      : ({ pressed }) => [
-                        styles.button,
-                        pressed && styles.buttonPressed,
-                      ]
-                  }
-                  accessibilityRole="button"
-                  disabled={resetPasswordRequested}
-                  onPress={() => {
-                    setResetPasswordError(null);
-                    setResetPasswordModalOpen(true);
-                  }}
-                >
-                  <Text style={styles.buttonText}>
-                    {resetPasswordRequested
-                      ? "password reset requested"
-                      : "reset password"}
-                  </Text>
-                </Pressable>
-              </View>
+              <DangerZone />
             </SettingsSection>
 
 
@@ -237,40 +153,6 @@ export default function NoGroup() {
           </ScrollView>
         </View>
       </ScrollView>
-
-
-      <PuppyModal open={resetPasswordModalOpen} closeModal={() => setResetPasswordModalOpen(false)} title={"reset password?"} >
-        <TextInput
-          style={styles.input}
-          placeholder="confirm your email"
-          placeholderTextColor={theme.t}
-          value={confirmEmail}
-          onChangeText={setConfirmEmail}
-          keyboardType="email-address"
-          autoCapitalize="none"
-        />
-
-        {resetPasswordError && (
-          <Text style={styles.error}>
-            {resetPasswordError}
-          </Text>
-        )}
-
-        <Pressable
-          style={({ pressed }) => [
-            styles.button,
-            pressed && styles.buttonPressed,
-          ]}
-          onPress={onConfirmPasswordReset}
-          disabled={resetPasswordLoading}
-        >
-          <Text style={styles.buttonText}>
-            {resetPasswordLoading
-              ? "requesting..."
-              : "yes please"}
-          </Text>
-        </Pressable>
-      </PuppyModal>
     </SafeAreaView>
   );
 }
