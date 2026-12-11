@@ -561,6 +561,10 @@ export default function createLoginStyles(theme: any) {
       justifyContent: "space-between",
       alignItems: "flex-start",
     },
+    shopItemLabels: {
+      flex:1,
+      minWidth:0,
+    },
     shopItemTitle: {
       fontSize: 16,
       fontWeight: "bold",

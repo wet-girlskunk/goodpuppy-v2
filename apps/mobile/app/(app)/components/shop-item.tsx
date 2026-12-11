@@ -3,7 +3,7 @@ import {
   Text,
   Pressable,
 } from "react-native";
-
+import { useState } from "react";
 import { useTheme } from "../../../src/theme";
 import { JSX } from "react/jsx-runtime";
 
@@ -31,17 +31,24 @@ export default function ShopItem({
   rewardId, title, description, price, offeredByName, actionButtonComponent
 }: ShopItemProps) {
   const { styles } = useTheme();
+  const [multiline, setMultiline] = useState<undefined|number>(undefined);
+
+  function toggleMultiline(){
+    setMultiline(multiline===undefined?5:undefined);
+  }
 
   return (
     <View style={styles.shopItemContainer}>
-      <View>
+      <View style={styles.shopItemLabels}>
         <Text style={styles.shopItemTitle}>
           {title}
         </Text>
-
-        <Text style={styles.shopItemDescription}>
-          {truncate(description,28)}
+        <Pressable onPress={toggleMultiline}>
+        <Text style={styles.shopItemDescription} numberOfLines={multiline}>
+          {!multiline&&truncate(description,28)}
+          {multiline&&description}
         </Text>
+        </Pressable>
 
         <Text style={styles.shopItemPrice}>
           {price}
