@@ -75,7 +75,7 @@ export default function GroupSwitcher({ memberships, activeGroupId, onSelect }: 
         <View style={styles.section}>
           <Text style={styles.tits}>new invite code</Text>
           {(!inviteGenerated && !inviteCodeError) && <View style={styles.section}>
-            <Text style={styles.label}>choose ur role</Text>
+            <Text style={styles.label}>choose their role</Text>
 
             <View style={styles.roleContainer}>
               <Pressable onPress={() => setInviteRole("pet")} style={({ pressed }) => [styles.roleOption, inviteRole === "pet" && styles.selectedRole, pressed && styles.buttonPressed,]} accessibilityRole="radio" accessibilityState={{ checked: inviteRole === "pet" }} >
