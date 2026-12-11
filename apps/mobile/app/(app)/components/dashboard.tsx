@@ -7,6 +7,7 @@ import PointsTotals from "./points-totals";
 import Ledger from "./ledger";
 import DashboardShop from "./dashboard/dashboard-shop";
 import DashboardPartners from "./dashboard/dashboard-partners";
+import LeaveDynamicButton from "./leave-dynamic-button";
 
 export const LEDGER_ITEMS_SHOWN_ON_DASHBOARD = 3;
 
@@ -29,6 +30,7 @@ export default function Dashboard() {
 
       <DashboardSection title={"your partners"} >
         <DashboardPartners />
+        <LeaveDynamicButton />
       </DashboardSection>
     </View>
   );
