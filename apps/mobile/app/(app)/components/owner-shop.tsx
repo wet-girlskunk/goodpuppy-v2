@@ -7,10 +7,8 @@ import { ShopItemPropsWithoutButton } from './shop-item';
 import OwnerShopItem from "./owner-shop-item";
 import PuppyModal from "./puppy-modal";
 
-const API_URL = "http://172.27.17.147:3000" // eventually pull from a file
-
 export default function OwnerShop() {
-  const { theme, styles } = useTheme();
+  const { styles } = useTheme();
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -36,7 +34,7 @@ export default function OwnerShop() {
     }
   }
 
-  if (loading) {
+  if (loading && rewards === null) {
     return <Text style={styles.title}>loading shop...</Text>;
   }
 
