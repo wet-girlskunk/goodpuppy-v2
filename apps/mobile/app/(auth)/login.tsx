@@ -24,10 +24,6 @@ export default function Login() {
     }
   }
 
-  function onDevLoginPress() {
-    login("test@example.com", "password");
-  }
-
   function onBackPress() {
     router.back();
   }
@@ -42,9 +38,24 @@ export default function Login() {
         <View style={styles.content2}>
           <Text style={styles.tits}>login</Text>
           <View style={styles.section}></View>
-          <TextInput style={styles.input} placeholder="email address" value={identity} onChangeText={setIdentity} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
+          <TextInput
+            style={styles.input}
+            placeholder="email address"
+            value={identity} onChangeText={setIdentity}
+            autoCapitalize="none"
+            keyboardType="email-address"
+            autoComplete="email"
+          />
           <View style={styles.loginc}>
-            <TextInput style={[styles.input, styles.two]} placeholder="password" value={password} onChangeText={setPassword} secureTextEntry autoComplete="current-password" />
+            <TextInput
+              style={[styles.input, styles.two]}
+              placeholder="password"
+              value={password}
+              onChangeText={setPassword}
+              secureTextEntry
+              autoComplete="current-password"
+              onSubmitEditing={onLoginPress}
+            />
             <Pressable style={({ pressed }) => [styles.button, styles.login, pressed && styles.buttonPressed,]} onPress={onLoginPress} accessibilityRole="button" >
               <Text style={styles.buttonText}>log in</Text>
             </Pressable>
