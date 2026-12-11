@@ -92,6 +92,8 @@ export function LedgersProvider({ children }: { children: React.ReactNode }) {
     useEffect(() => {
         let totalsInterval: ReturnType<typeof setInterval>;
         let ledgerInterval: ReturnType<typeof setInterval>;
+        setEntries(null);
+        setTotals(null);
         refetchLedger();
         refetchTotals();
         totalsInterval = setInterval(refetchTotals, POLL_INTERVAL);
