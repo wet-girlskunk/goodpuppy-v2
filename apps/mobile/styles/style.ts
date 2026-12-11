@@ -428,7 +428,18 @@ export default function createLoginStyles(theme: any) {
       alignSelf: "center",
       flexDirection: "row",
       justifyContent: "space-between",
-      alignItems: "flex-start",
+      alignItems: "center",
+    },
+
+    ledgerItemContainerLeft: {
+      flex: 1,
+      flexDirection: "row",
+      alignItems: "center",
+    },
+
+    ledgerItemIcon: {
+      color: theme.t,
+      paddingRight: 12,
     },
 
     ledgerItemTitle: {

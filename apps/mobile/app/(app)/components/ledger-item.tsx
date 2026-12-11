@@ -1,23 +1,23 @@
 
-import {
-  View,
-  Text,
-  Pressable
-} from "react-native";
 import { useState } from "react";
-import { useTheme } from "../../../src/theme";
-import { useGroups } from "../../../src/groups";
+import { View, Text, Pressable } from "react-native";
+import { HeartIcon, GiftIcon } from '@primer/octicons-react'
+
 import { Role } from "@goodpuppy/shared";
+import { useGroups } from "../../../src/groups";
+import { useTheme } from "../../../src/theme";
 
 export type LedgerItemProps = {
   id: string;
-  type: string;
+  type: "given" | "redemption";
   reason: string;
   quant: string;
   created: string;
   givenToName: string;
   givenByName: string;
 };
+
+const LEDGER_ICON_SIZE = 20;
 
 export default function LedgerItem({
   quant,
@@ -43,20 +43,30 @@ export default function LedgerItem({
   })
 
   const role: Role | null = activeMembership && activeMembership.role;
-  const pointsText = role && role == "pet" ? 
+  const pointsText = role && role == "pet" ?
     quant :
     `${quant} to ${givenToName}`
 
   return (
     <View style={styles.ledgerItemContainer}>
-      <View>
-        <Text style={styles.ledgerItemTitle}>
-          {reason}
-        </Text>
+      <View style={styles.ledgerItemContainerLeft}>
+        <View style={styles.ledgerItemIcon}>
+          {
+            type == "given" ?
+              <HeartIcon verticalAlign="middle" size={LEDGER_ICON_SIZE} /> :
+              <GiftIcon verticalAlign="middle" size={LEDGER_ICON_SIZE} />
+          }
+        </View>
 
-        <Text style={Number.parseInt(quant, 10) >= 0 ? styles.goodPoints : styles.badPoints} >
-          {pointsText}
-        </Text>
+        <View>
+          <Text style={styles.ledgerItemTitle}>
+            {reason}
+          </Text>
+
+          <Text style={Number.parseInt(quant, 10) >= 0 ? styles.goodPoints : styles.badPoints} >
+            {pointsText}
+          </Text>
+        </View>
       </View>
 
       <View>
