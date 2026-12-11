@@ -31,23 +31,21 @@ export default function ShopItem({
   rewardId, title, description, price, offeredByName, actionButtonComponent
 }: ShopItemProps) {
   const { styles } = useTheme();
-  const [multiline, setMultiline] = useState<undefined|number>(undefined);
-
-  function toggleMultiline(){
-    setMultiline(multiline===undefined?5:undefined);
-  }
+  const [descriptionMultiline, setDescriptionMultiline] = useState<undefined|number>(undefined);
+  const [titleMultiline, setTitleMultiline] = useState<undefined|number>(undefined);
 
   return (
     <View style={styles.shopItemContainer}>
       <View style={styles.shopItemLabels}>
-        <Text style={styles.shopItemTitle}>
-          {title}
-        </Text>
-        <Pressable onPress={toggleMultiline}>
-        <Text style={styles.shopItemDescription} numberOfLines={multiline}>
-          {!multiline&&truncate(description,28)}
-          {multiline&&description}
-        </Text>
+        <Pressable onPress={()=> setTitleMultiline(titleMultiline===undefined?15:undefined)}>
+          <Text style={styles.shopItemTitle} numberOfLines={titleMultiline}>
+            {title}
+          </Text>
+        </Pressable>
+        <Pressable onPress={()=>setDescriptionMultiline(descriptionMultiline===undefined?15:undefined)}>
+          <Text style={styles.shopItemDescription} numberOfLines={descriptionMultiline}>
+            {descriptionMultiline===undefined?truncate(description,28):description}
+          </Text>
         </Pressable>
 
         <Text style={styles.shopItemPrice}>
