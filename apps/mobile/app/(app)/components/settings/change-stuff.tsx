@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
 import { useTheme } from "../../../../src/theme";
 import { useGroups } from "../../../../src/groups";
@@ -58,15 +58,16 @@ export default function ChangeStuff() {
   return (
     <>
       <Text style={styles.label}>
-        display name
+        your name{activeMembership && ` in ${activeMembership?.groupName}`}
       </Text>
 
-      <TextInput
+      <DisableableTextInput
         style={styles.input}
         placeholder={activeMembership ? activeMembership?.displayName : "no active dynamic!"}
         placeholderTextColor={theme.t}
         value={name}
         onChangeText={setName}
+        disabled={!activeMembership}
       />
 
       <Text style={styles.label}>
@@ -89,10 +90,11 @@ export default function ChangeStuff() {
           style={({ pressed }) => [
             styles.button,
             pressed && styles.buttonPressed,
+            !activeMembership && styles.disabledButton,
           ]}
           accessibilityRole="button"
           onPress={updateDetails}
-          disabled={updating}
+          disabled={activeMembership ? updating : true}
         >
           <Text style={styles.buttonText}>
             ok!
