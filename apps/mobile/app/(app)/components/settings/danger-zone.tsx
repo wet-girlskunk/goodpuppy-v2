@@ -3,13 +3,16 @@ import { Pressable, View, Text, TextInput } from "react-native";
 
 import { ZOD_EMAIL_REGEX } from "../../../(auth)/signup-details";
 import { useSession } from "../../../../src/session";
+import { useGroups } from "../../../../src/groups";
 import { useTheme } from "../../../../src/theme";
 
 import PuppyModal from "../puppy-modal";
+import LeaveDynamicButton from "../leave-dynamic-button";
 
 export default function DangerZone() {
-  const { signOut, requestPasswordReset } = useSession();
   const { styles, theme } = useTheme();
+  const { signOut, requestPasswordReset } = useSession();
+  const { activeMembership } = useGroups();
 
   const [confirmEmail, setConfirmEmail] = useState("");
   const [resetPasswordLoading, setResetPasswordLoading] = useState(false);
@@ -84,6 +87,12 @@ export default function DangerZone() {
           </Text>
         </Pressable>
       </View>
+
+      {activeMembership &&
+        <View style={styles.signupContainerFuck}>
+          <LeaveDynamicButton />
+        </View>
+      }
 
       <PuppyModal open={resetPasswordModalOpen} closeModal={() => setResetPasswordModalOpen(false)} title={"reset password?"} >
         <TextInput

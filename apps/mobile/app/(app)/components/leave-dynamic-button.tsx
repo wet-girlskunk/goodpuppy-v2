@@ -33,23 +33,23 @@ export default function LeaveDynamicButton() {
 
   return (
     <>
-      {!!activeMembership && (
-        <Pressable
-          style={({ pressed }) => [
-            styles.button,
-            styles.HORRIFICDANGER,
-            pressed && styles.buttonPressed,
-          ]}
-          onPress={() => {
-            setLeaveError(null);
-            setLeaveModalOpen(true);
-          }}
-        >
-          <Text style={styles.buttonText}>
-            leave dynamic
-          </Text>
-        </Pressable>
-      )}
+      <Pressable
+        style={({ pressed }) => [
+          styles.button,
+          styles.HORRIFICDANGER,
+          pressed && styles.buttonPressed,
+          !activeMembership && styles.disabledButton,
+        ]}
+        onPress={() => {
+          setLeaveError(null);
+          setLeaveModalOpen(true);
+        }}
+        disabled={!activeMembership}
+      >
+        <Text style={styles.buttonText}>
+          leave {activeMembership ? activeMembership.groupName : "dynamic"}
+        </Text>
+      </Pressable>
 
       <PuppyModal open={leaveModalOpen} closeModal={() => setLeaveModalOpen(false)} title={"leave dynamic?"} >
         <Text style={styles.label}>
