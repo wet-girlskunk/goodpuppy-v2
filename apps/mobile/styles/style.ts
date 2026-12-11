@@ -59,6 +59,13 @@ export default function createLoginStyles(theme: any) {
       maxHeight: 16,
     },
 
+    linkText: {
+      color: theme.p,
+      fontSize: 16,
+      fontFamily: "ComicRelief_400Regular",
+      fontWeight: "600",
+    },
+
     input: {
       maxWidth: 450,
       width: "100%",

@@ -4,7 +4,7 @@ import { useRouter } from "expo-router";
 import type { GroupMembershipSummary, Role } from "@goodpuppy/shared";
 import { useGroups } from "../../../../src/groups";
 
-import { PencilIcon } from "@primer/octicons-react";
+import { PencilIcon, TriangleDownIcon } from "@primer/octicons-react";
 import { useTheme } from "../../../../src/theme";
 
 import PuppyModal from "../puppy-modal";
@@ -56,12 +56,17 @@ export default function GroupSwitcher({ memberships, activeGroupId, onSelect }: 
         <Pressable onPress={() => setOpen(true)} accessibilityRole="button" accessibilityLabel={`current group ${active?.groupName ?? ""}, tap to change`} style={[styles.button, styles.width, { backgroundColor: theme.p5 }]}>
           <View style={styles.edit1}>
             <Text style={styles.link}>{active?.groupName ?? "no group yet"}</Text>
-            {active?.role === "owner" &&
-              <Pressable style={styles.tinyButton} onPress={() => { setEditOpen(true); setEditName(active?.groupName); }}>
-                <Text style={styles.font}>
-                  <PencilIcon verticalAlign="middle" size={styles.edit2} /> edit
-                </Text>
-              </Pressable>}
+            <View style={{ flex: 1, flexDirection: "row", justifyContent: "flex-end" }}>
+              {active?.role === "owner" &&
+                <Pressable style={styles.tinyButton} onPress={() => { setEditOpen(true); setEditName(active?.groupName); }}>
+                  <Text style={styles.font}>
+                    <PencilIcon verticalAlign="middle" /> edit
+                  </Text>
+                </Pressable>}
+              <View style={styles.linkText}>
+                <TriangleDownIcon verticalAlign="middle" size={styles.link.fontSize + 8} />
+              </View>
+            </View>
           </View>
         </Pressable>
       </View>
