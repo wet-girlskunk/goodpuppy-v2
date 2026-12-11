@@ -34,7 +34,8 @@ export function LedgersProvider({ children }: { children: React.ReactNode }) {
         setLoading(true);
         try {
             const token = await loadToken();
-            const url = new URL(`${API_URL}/api/ledger`);
+            const base = typeof window !== "undefined" && window.location ? window.location.origin : undefined;
+            const url = new URL(`${API_URL}/api/ledger`, base);
             url.searchParams.set("group", activeGroupId);
             if (latest !== undefined) url.searchParams.set("latest", latest.toString()); // easier this way as latest can be null
 
