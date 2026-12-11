@@ -4,6 +4,8 @@ import { Pressable, Text, TextInput, View } from "react-native";
 import { useTheme } from "../../../../src/theme";
 import { useGroups } from "../../../../src/groups";
 
+import DisableableTextInput from "../disableable-text-input";
+
 {/*<Text style={styles.label}>
                 password
               </Text>
@@ -71,18 +73,15 @@ export default function ChangeStuff() {
         email
       </Text>
 
-      <TextInput
-        style={{ ...styles.input, ...styles.disabledInput }}
+      <DisableableTextInput
+        style={styles.input}
         placeholder="currently unavailable"
         placeholderTextColor={theme.t}
         value={email}
         onChangeText={setEmail}
         keyboardType="email-address"
         autoCapitalize="none"
-        // disable this input:
-        editable={false}
-        tabIndex={-1}
-        pointerEvents={"none"}
+        disabled={true}
       />
 
       <View style={styles.signupContainerFuck}>
