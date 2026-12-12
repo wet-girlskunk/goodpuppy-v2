@@ -14,16 +14,22 @@ export default function NoGroup() {
   const [displayName, setDisplayName] = useState("");
   const router = useRouter();
   const [inviteCode, setInviteCode] = useState("");
-  const [joinError, setJoinError] = useState("");
+  const [error, setError] = useState("");
+  const [joining, setJoining] = useState(false);
   const { joinGroup } = useGroups();
 
   async function onJoinPress() {
-    if (role === "" || displayName === "" || petLabel === "" || inviteCode === "") {
-      //error here
-      return;
+    if (role === "" || displayName === "" || petLabel === "" || inviteCode === "") return;
+    setJoining(true);
+    try {
+      await joinGroup(inviteCode, displayName, role, petLabel);
+      setJoining(false);
+      router.push("/");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "unknown_join_failure")
+    } finally {
+      setJoining(false);
     }
-    await joinGroup(inviteCode, displayName, role, petLabel);
-    router.push("/");
   }
 
   return (
@@ -80,10 +86,15 @@ export default function NoGroup() {
           }
 
           <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed,]} onPress={onJoinPress} accessibilityRole="button" >
-            <Text style={styles.buttonText}>
+            <Text style={styles.buttonText} disabled={joining}>
               ok!
             </Text>
           </Pressable>
+          {error === "rate_limited" && <Text style={styles.error}>too many attempts, try again later!</Text>}
+          {error === "already_a_member" && <Text style={styles.error}>you're already in this group!</Text>}
+          {error === "invalid_invite_code" && <Text style={styles.error}>couldn't find that invite code, please check and try again!</Text>}
+          {error === "validation_error" && <Text style={styles.error}>please check your entries and try again!</Text>}
+          {error === "unknown_join_failure" && <Text style={styles.error}>failed to join group, please try again later!</Text>}
         </View>
       </View>
       </ScrollView>
