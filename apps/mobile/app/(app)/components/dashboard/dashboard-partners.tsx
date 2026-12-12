@@ -17,6 +17,7 @@ export default function DashboardPartners() {
     puppy: require('../../../../assets/images/petIcons/puppy.png'),
     kitty: require('../../../../assets/images/petIcons/kitty.png'),
     bunny: require('../../../../assets/images/petIcons/bunny.png'),
+    owner: require('../../../../assets/images/petIcons/owner.png')
   }
 
   const fetchGroupMembers = useCallback(async () => {
