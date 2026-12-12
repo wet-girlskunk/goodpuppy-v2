@@ -5,7 +5,7 @@ import { rewards, redemptions, groupMemberships, ledger } from "@goodpuppy/share
 import { requireAuth } from "../middleware/auth";
 import { getMembership } from "../plugins/membershipUtils";
 import { CreateRewardSchema, GivePointsSchema, LedgerEntrySchema, UpdateRewardSchema } from "@goodpuppy/shared";
-import { authLimiter, userLimiter, sensitiveLimiter, getLimiter } from "../middleware/rateLimit";
+import { authLimiter, userLimiter, sensitiveLimiter, getLimiter, updateCreateLimiter } from "../middleware/rateLimit";
 import { queryUuid, param } from "../middleware/params";
 
 const router = Router();
@@ -25,7 +25,7 @@ router.get("/api/rewards", requireAuth, getLimiter, async (req, res) => {
     res.status(200).json({ rewards: records });
 })
 
-router.post("/api/rewards", requireAuth, sensitiveLimiter, async (req, res) => {
+router.post("/api/rewards", requireAuth, updateCreateLimiter, async (req, res) => {
     const parsed = CreateRewardSchema.safeParse(req.body);
     if (!parsed.success) {
         const fields: Record<string, string> = {};
@@ -65,7 +65,7 @@ router.post("/api/rewards/:rewardId/redeem", requireAuth, userLimiter, async (re
     res.status(201).json(trans);
 })
 
-router.patch("/api/rewards/:rewardId", requireAuth, sensitiveLimiter, async (req, res) => {
+router.patch("/api/rewards/:rewardId", requireAuth, updateCreateLimiter, async (req, res) => {
     const rewardId = param(req, "rewardId");
     const parsed = UpdateRewardSchema.safeParse(req.body);
     if (!parsed.success) {

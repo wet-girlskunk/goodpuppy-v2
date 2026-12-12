@@ -7,7 +7,7 @@ import {CreateGroupSchema, GroupSchema, JoinGroupSchema, UpdateGroupSchema, Crea
 import {randomUUID} from "node:crypto";
 import { generateInvite } from "../plugins/inviteCode";
 import {getMembership, hasNoOwner} from "../plugins/membershipUtils";
-import { authLimiter, userLimiter, sensitiveLimiter, getLimiter } from "../middleware/rateLimit";
+import { authLimiter, userLimiter, sensitiveLimiter, getLimiter, updateCreateLimiter } from "../middleware/rateLimit";
 import { validateUuidParams } from "../middleware/validateUuidParams";
 import { param, queryUuid } from "../middleware/params";
 
@@ -41,7 +41,7 @@ router.get("/api/groups/:groupId/invites", requireAuth, validateUuidParams("grou
     return res.json({invites})
 })
 
-router.post("/api/groups/:groupId/invite", requireAuth, validateUuidParams("groupId"), sensitiveLimiter, async(req,res)=>{
+router.post("/api/groups/:groupId/invite", requireAuth, validateUuidParams("groupId"), updateCreateLimiter, async(req,res)=>{
     const groupId = param(req, "groupId");
     const parsed = CreateInviteSchema.safeParse(req.body);
     if (!parsed.success) {
@@ -59,7 +59,7 @@ router.post("/api/groups/:groupId/invite", requireAuth, validateUuidParams("grou
     return res.json(newInvite)
 })
 
-router.post("/api/groups", requireAuth, sensitiveLimiter, async (req,res) => {
+router.post("/api/groups", requireAuth, updateCreateLimiter, async (req,res) => {
     const parsed = CreateGroupSchema.safeParse(req.body);
     if (!parsed.success) {
         const fields: Record<string, string> = {};
@@ -88,7 +88,7 @@ router.get("/api/groups/members", requireAuth, getLimiter, async(req,res)=> {
     res.json({members});
 })
 
-router.post("/api/groups/join", requireAuth, sensitiveLimiter, async (req,res)=>{
+router.post("/api/groups/join", requireAuth, updateCreateLimiter, async (req,res)=>{
     const parsed = JoinGroupSchema.safeParse(req.body);
     if(!parsed.success) {
         const fields: Record<string, string> = {};
@@ -113,7 +113,7 @@ router.post("/api/groups/join", requireAuth, sensitiveLimiter, async (req,res)=>
     return res.json({groupToJoin:{groupId: invite.groupId, name: invite.groupName}, newMembership});
 })
 
-router.patch("/api/groups/:groupId", requireAuth, validateUuidParams("groupId"), sensitiveLimiter, async (req, res) => {
+router.patch("/api/groups/:groupId", requireAuth, validateUuidParams("groupId"), updateCreateLimiter, async (req, res) => {
     const groupId = param(req, "groupId");
     const parsed = UpdateGroupSchema.safeParse(req.body);
     if(!parsed.success) {
@@ -158,7 +158,7 @@ router.delete("/api/groups/:groupId", requireAuth, validateUuidParams("groupId")
     return res.status(204).send();
 });
 
-router.patch("/api/displayName/:groupId", requireAuth, validateUuidParams("groupId"), sensitiveLimiter, async(req,res)=>{
+router.patch("/api/displayName/:groupId", requireAuth, validateUuidParams("groupId"), updateCreateLimiter, async(req,res)=>{
     const groupId = param(req, "groupId");
     const parsed = UpdateDisplayNameSchema.safeParse(req.body);
     if (!parsed.success){
