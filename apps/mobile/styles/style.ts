@@ -483,6 +483,14 @@ export default function createLoginStyles(theme: any) {
       cursor: "auto",
     },
 
+    modalDescription: {
+      fontFamily: "ComicRelief_400Regular",
+      fontSize: 12,
+      fontWeight: "bold",
+      color: theme.t,
+      marginBottom: 10,
+    },
+
     sheet: {
       flexDirection: "column",
       gap: 10,
@@ -562,8 +570,8 @@ export default function createLoginStyles(theme: any) {
       alignItems: "flex-start",
     },
     shopItemLabels: {
-      flex:1,
-      minWidth:0,
+      flex: 1,
+      minWidth: 0,
     },
     shopItemTitle: {
       fontSize: 16,
