@@ -17,18 +17,18 @@ import { useSession } from "../src/session";
 
 export default function ResetPassword() {
   const { styles, theme } = useTheme();
-  const {confirmPasswordReset} = useSession();
+  const { confirmPasswordReset } = useSession();
 
   const [password, setPassword] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const [passwordConfirm, setPasswordConfirm] = useState("");
   const [passwordConfirmError, setPasswordConfirmError] = useState("");
 
-  const [submitError, setSubmitError] = useState<string|null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [reset, setReset] = useState(false);
-  
-  const {token: rawToken} = useLocalSearchParams<{token?: string|string[]}>();
+
+  const { token: rawToken } = useLocalSearchParams<{ token?: string | string[] }>();
   const token = Array.isArray(rawToken) ? rawToken[0] : rawToken;
 
   async function resetPassword(newPassword: string) { return {} } // TODO: replace with actual networking
@@ -120,7 +120,7 @@ export default function ResetPassword() {
   }
 
   async function onSubmitPress() {
-    if(!token) return;
+    if (!token) return;
     setSubmitError(null);
     setSubmitting(true);
     if (!validateForm) {
@@ -130,14 +130,14 @@ export default function ResetPassword() {
     try {
       await confirmPasswordReset(token, password);
       setReset(true);
-      setTimeout(()=>router.replace("/login"), 2000);
+      setTimeout(() => router.replace("/login"), 2000);
     } catch (error) {
-      const msg= error instanceof Error ? error.message : "change_password_failed";
-      setSubmitError(msg === "rate_limited"?"too many attempts":"something went wrong, please try agaign");
+      const msg = error instanceof Error ? error.message : "change_password_failed";
+      setSubmitError(msg === "rate_limited" ? "too many attempts" : "something went wrong, please try agaign");
     } finally {
       setSubmitting(false);
     }
-  } 
+  }
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg }} >
@@ -162,7 +162,7 @@ export default function ResetPassword() {
           {(passwordConfirmError != "") && <Text style={styles.error}>{passwordConfirmError}</Text>}
           {(submitError != null) && <Text style={styles.formInputErrorMessage}>{submitError}</Text>}
           {reset && <Text style={styles.goodPoints}>Password reset, redirecting to home...</Text>}
-        
+
         </View>
 
         <Pressable onPress={onSubmitPress} disabled={!canTryContinue}

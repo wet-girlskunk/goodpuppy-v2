@@ -19,10 +19,10 @@ export default function NoGroup() {
   const [codeError, setCodeError] = useState("");
   const [codeValid, setCodeValid] = useState(false);
   const { joinGroup, getInviteRole } = useGroups();
-  const invalidEntries = inviteCode.length!==8||!displayName||role===""||petLabel===""||joining||!codeValid;
+  const invalidEntries = inviteCode.length !== 8 || !displayName || role === "" || petLabel === "" || joining || !codeValid;
 
   async function onJoinPress() {
-    if (petLabel===""){
+    if (petLabel === "") {
       setError("please select a label!");
       return
     }
@@ -38,7 +38,7 @@ export default function NoGroup() {
       setJoining(false);
     }
   }
-  async function getInviteCodeRole(code:string) {
+  async function getInviteCodeRole(code: string) {
     try {
       const role = await getInviteRole(code);
       setCodeValid(true)
@@ -70,8 +70,8 @@ export default function NoGroup() {
   }
 
   return (
-    <SafeAreaView  style={styles.safe}>
-            <ScrollView
+    <SafeAreaView style={styles.safe}>
+      <ScrollView
         style={{ flex: 1 }}
         contentContainerStyle={{
           flexGrow: 1,
@@ -80,47 +80,47 @@ export default function NoGroup() {
         }}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled" >
-      <View style={styles.signupContainer}>
-        <View style={styles.thebigwrap2}>
-          <Text style={styles.tits}>join group</Text>
+        <View style={styles.signupContainer}>
+          <View style={styles.thebigwrap2}>
+            <Text style={styles.tits}>join group</Text>
 
-          <View style={styles.section}>
-            <Text style={styles.label}>enter code</Text>
-            <TextInput style={styles.input} placeholder="enter code" value={inviteCode} onChangeText={handleInviteUpdate} />
-            {codeError !== "" && <Text style={styles.error}>{codeError}</Text>}
-            {codeValid && <Text style={styles.goodPoints}>code is valid! you'll join as a{role ==="pet" ? " pet": "n owner"}</Text>}
-          </View>
-          <View style={styles.section}>
-            <Text style={styles.label}>display name</Text>
-            <TextInput style={styles.input} placeholder="your name" value={displayName} onChangeText={setDisplayName} />
-          </View>
-          
-          {role === "pet" &&
             <View style={styles.section}>
-              <Text style={styles.label}>pet label</Text>
-              <View style={styles.roleContainer}>
-                {(["kitty", "puppy", "bunny"] as const).map((item) => (
-                  <Pressable key={item} onPress={() => setPetLabel(item)} style={({ pressed }) => [styles.roleOption, petLabel === item && styles.selectedRole, pressed && styles.buttonPressed,]} >
-                    <Text style={[styles.roleText, petLabel === item && styles.selectedRoleText,]}>
-                      {item}
-                    </Text>
-                  </Pressable>))}
-              </View>
+              <Text style={styles.label}>enter code</Text>
+              <TextInput style={styles.input} placeholder="enter code" value={inviteCode} onChangeText={handleInviteUpdate} />
+              {codeError !== "" && <Text style={styles.error}>{codeError}</Text>}
+              {codeValid && <Text style={styles.goodPoints}>code is valid! you'll join as a{role === "pet" ? " pet" : "n owner"}</Text>}
             </View>
-          }
+            <View style={styles.section}>
+              <Text style={styles.label}>display name</Text>
+              <TextInput style={styles.input} placeholder="your name" value={displayName} onChangeText={setDisplayName} />
+            </View>
 
-          <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed, invalidEntries && styles.disabledButton]} onPress={onJoinPress} accessibilityRole="button" disabled={invalidEntries} >
-            <Text style={styles.buttonText}>
-              ok!
-            </Text>
-          </Pressable>
-          {error === "rate_limited" && <Text style={styles.error}>too many attempts, try again later!</Text>}
-          {error === "already_a_member" && <Text style={styles.error}>you're already in this group!</Text>}
-          {error === "invalid_invite_code" && <Text style={styles.error}>couldn't find that invite code, please check and try again!</Text>}
-          {error === "validation_error" && <Text style={styles.error}>please check your entries and try again!</Text>}
-          {error === "unknown_join_failure" && <Text style={styles.error}>failed to join group, please try again later!</Text>}
+            {role === "pet" &&
+              <View style={styles.section}>
+                <Text style={styles.label}>pet label</Text>
+                <View style={styles.roleContainer}>
+                  {(["kitty", "puppy", "bunny"] as const).map((item) => (
+                    <Pressable key={item} onPress={() => setPetLabel(item)} style={({ pressed }) => [styles.roleOption, petLabel === item && styles.selectedRole, pressed && styles.buttonPressed,]} >
+                      <Text style={[styles.roleText, petLabel === item && styles.selectedRoleText,]}>
+                        {item}
+                      </Text>
+                    </Pressable>))}
+                </View>
+              </View>
+            }
+
+            <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed, invalidEntries && styles.disabledButton]} onPress={onJoinPress} accessibilityRole="button" disabled={invalidEntries} >
+              <Text style={styles.buttonText}>
+                ok!
+              </Text>
+            </Pressable>
+            {error === "rate_limited" && <Text style={styles.error}>too many attempts, try again later!</Text>}
+            {error === "already_a_member" && <Text style={styles.error}>you're already in this group!</Text>}
+            {error === "invalid_invite_code" && <Text style={styles.error}>couldn't find that invite code, please check and try again!</Text>}
+            {error === "validation_error" && <Text style={styles.error}>please check your entries and try again!</Text>}
+            {error === "unknown_join_failure" && <Text style={styles.error}>failed to join group, please try again later!</Text>}
+          </View>
         </View>
-      </View>
       </ScrollView>
     </SafeAreaView>
   );

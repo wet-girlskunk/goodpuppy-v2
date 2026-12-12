@@ -15,7 +15,7 @@ export default function PetShopItem({
 }: ShopItemPropsWithoutButton) {
   const { styles } = useTheme();
   const { redeemReward } = useRewards();
-  const [error, setError] = useState<string|null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   async function onRedeemPress() {
     try {
@@ -28,12 +28,12 @@ export default function PetShopItem({
   function ShopItemButton() {
     return (
       <>
-      <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]} accessibilityRole="button" onPress={onRedeemPress}>
-        <Text style={styles.buttonText}>
-          redeem
-        </Text>
-      </Pressable>
-      {error && <Text style={styles.subh}>{error}</Text>}
+        <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]} accessibilityRole="button" onPress={onRedeemPress}>
+          <Text style={styles.buttonText}>
+            redeem
+          </Text>
+        </Pressable>
+        {error && <Text style={styles.subh}>{error}</Text>}
       </>
     );
   }
