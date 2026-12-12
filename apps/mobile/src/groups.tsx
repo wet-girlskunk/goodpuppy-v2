@@ -276,7 +276,7 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
             throw new Error(err.error ??"validate_invite_failed");
         }
         const data = await res.json();
-        return data.inviteRow;
+        return data.role;
     },[])
 
     const activeGroup = memberships?.find((m) => m.groupId == activeGroupId) || null;
