@@ -3,7 +3,7 @@ import {eq, and, asc, desc, sql, isNull, gt} from "drizzle-orm";
 import {db} from "../db/client";
 import {groups, groupMemberships, ledger, rewards, groupInvites} from "@goodpuppy/shared/src/db/schema";
 import {requireAuth} from "../middleware/auth";
-import {CreateGroupSchema, GroupSchema, JoinGroupSchema, UpdateGroupSchema, CreateInviteSchema, UpdateDisplayNameSchema} from "@goodpuppy/shared";
+import {CreateGroupSchema, GroupSchema, JoinGroupSchema, UpdateGroupSchema, CreateInviteSchema, UpdateDisplayNameSchema, ValidateInviteCodeSchema} from "@goodpuppy/shared";
 import {randomUUID} from "node:crypto";
 import { generateInvite } from "../plugins/inviteCode";
 import {getMembership, hasNoOwner} from "../plugins/membershipUtils";
@@ -171,6 +171,16 @@ router.patch("/api/displayName/:groupId", requireAuth, validateUuidParams("group
 
     const [updatedMembership] = await db.update(groupMemberships).set({name: parsed.data.displayName}).where(eq(groupMemberships.membershipId, existingMembership.membershipId)).returning();
     res.status(200).json({groupMembership: updatedMembership});
+})
+
+router.get("/api/groups/getInviteRole/:code", requireAuth, getLimiter, async (req,res)=>{
+    const code = param(req, "code");
+    if (!code){
+        return res.status(400).json({error: "missing_code"});
+    }
+    const [inviteRow] = await db.select({code: groupInvites.code, role: groupInvites.role}).from(groupInvites).where(and(eq(groupInvites.code, code.toLowerCase()), gt(groupInvites.expiresAt, new Date()))).limit(1);
+    if (!inviteRow) return res.status(404).json({error:"invite_not_found"});
+    return res.status(200).json({role: inviteRow.role});
 })
 
 export default router

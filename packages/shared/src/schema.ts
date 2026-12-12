@@ -139,7 +139,6 @@ export type GroupMembershipSummary = z.infer<typeof GroupMembershipSummarySchema
 export const JoinGroupSchema = z.object({
   // memberId: z.string().uuid(), // actually infered in backend from requireAuth
   inviteCode: z.string().min(8).max(8),
-  role: RoleSchema,
   displayName: z.string().min(1).max(28),
   petLabel: PetLabelSchema,
 });
@@ -193,4 +192,8 @@ export const CreateInviteSchema = z.object({
 
 export const UpdateDisplayNameSchema = z.object({
   displayName: z.string().min(1).max(28),
+})
+
+export const ValidateInviteCodeSchema = z.object({
+  inviteCode: z.string().min(8).max(8)
 })
