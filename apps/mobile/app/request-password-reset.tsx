@@ -54,8 +54,12 @@ export default function ResetPassword() {
       await requestPasswordReset(email.trim().toLowerCase());
       setSent(true);
     } catch (error) {
-      const msg = error instanceof Error ? error.message : "request_password_reset_failed";
-      setSubmitError(msg === "rate_limited" ? "too many attempts" : "something went wrong, please try again")
+      if (error instanceof Error) {
+        setSubmitError(error.message === "rate_limited" ? "too many attempts" : "something went wrong, please try again");
+      } else {
+        setSubmitError("request_password_reset_failed");
+        throw error;
+      }
     } finally {
       setSubmitting(false);
     }

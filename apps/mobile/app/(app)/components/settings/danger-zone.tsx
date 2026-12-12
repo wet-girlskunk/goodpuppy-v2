@@ -35,14 +35,16 @@ export default function DangerZone() {
       setResetPasswordModalOpen(false);
       setResetPasswordRequested(true);
       setConfirmEmail("");
-    } catch (e) {
-      setResetPasswordError(
-        e instanceof Error
-          ? e.message
-          : "password reset request failed"
-      );
-    } finally {
       setResetPasswordLoading(false);
+    } catch (e) {
+      setResetPasswordLoading(false);
+
+      if (e instanceof Error) {
+        setResetPasswordError(e.message);
+      } else {
+        setResetPasswordError("password reset request failed");
+        throw e;
+      }
     }
   }
 

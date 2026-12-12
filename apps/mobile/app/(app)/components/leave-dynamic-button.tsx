@@ -25,7 +25,12 @@ export default function LeaveDynamicButton() {
       await leaveGroup(activeGroupId);
       setLeaveModalOpen(false);
     } catch (e) {
-      setLeaveError(e instanceof Error ? e.message : "leave_group_failed");
+      if (e instanceof Error) {
+        setLeaveError(e.message);
+      } else {
+        setLeaveError("leave_group_failed");
+        throw e;
+      }
     } finally {
       setLeaving(false);
     }

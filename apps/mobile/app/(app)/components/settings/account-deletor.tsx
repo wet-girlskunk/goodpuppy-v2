@@ -27,13 +27,14 @@ export default function AccountDeletor() {
     try {
       await deleteAccount(confirmPassword);
     } catch (e) {
-      setDeleteError(
-        e instanceof Error
-          ? e.message
-          : "delete_account_failed"
-      );
-
       setDeleting(false);
+
+      if (e instanceof Error) {
+        setDeleteError(e.message);
+      } else {
+        setDeleteError("delete_account_failed");
+        throw e;
+      }
     }
   }
 

@@ -13,14 +13,19 @@ export default function Login() {
 
   const [identity, setIdentity] = useState("");
   const [password, setPassword] = useState("");
-  const [loginError, setLoginErorr] = useState<string | null>(null);
+  const [loginError, setLoginError] = useState<string | null>(null);
   const router = useRouter();
 
   async function onLoginPress() {
     try {
       await login(identity.trim(), password);
     } catch (e) {
-      setLoginErorr(e instanceof Error ? e.message : "unknown_login_failure")
+      if (e instanceof Error) {
+        setLoginError(e.message);
+      } else {
+        setLoginError("unknown_login_failure");
+        throw e;
+      }
     }
   }
 

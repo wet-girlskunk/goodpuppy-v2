@@ -30,7 +30,12 @@ export default function OwnerShop() {
       setError(null);
       setOpen(false);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "create_reward_failed");
+      if (e instanceof Error) {
+        setError(e.message);
+      } else {
+        setError("create_reward_failed");
+        throw e;
+      }
     }
   }
 

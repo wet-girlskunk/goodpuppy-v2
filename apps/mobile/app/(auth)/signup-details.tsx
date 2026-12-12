@@ -150,7 +150,12 @@ export default function SignUpDetails() {
     try {
       await signup(email, password, name);
     } catch (e) {
-      setSubmitError(e instanceof Error ? e.message : "unknown_signup_failure")
+      if (e instanceof Error) {
+        setSubmitError(e.message);
+      } else {
+        setSubmitError("unknown_signup_failure");
+        throw e;
+      }
     }
   }
 

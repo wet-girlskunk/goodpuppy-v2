@@ -46,8 +46,13 @@ export default function ChangeStuff() {
     try {
       await updateDisplayName(activeMembership.groupId, name);
     } catch (e) {
-      setUpdateError(e instanceof Error ? e.message : "update_details_failed")
       setUpdating(false);
+      if (e instanceof Error) {
+        setUpdateError(e.message);
+      } else {
+        setUpdateError("update_details_failed");
+        throw e;
+      }
       return
     } finally {
       setUpdating(false);

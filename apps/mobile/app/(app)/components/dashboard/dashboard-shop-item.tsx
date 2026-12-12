@@ -26,7 +26,12 @@ export default function DashboardShopItem({ rewardId, title, description, price 
       try {
         await redeemReward(rewardId);
       } catch (e) {
-        setError(e instanceof Error ? e.message : "redeem_failed");
+        if (e instanceof Error) {
+          setError(e.message);
+        } else {
+          setError("redeem_failed");
+          throw e;
+        }
       }
     }
   }

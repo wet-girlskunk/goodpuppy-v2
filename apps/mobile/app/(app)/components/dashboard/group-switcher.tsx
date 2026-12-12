@@ -40,7 +40,12 @@ export default function GroupSwitcher({ memberships, activeGroupId, onSelect }: 
       setInviteCode(code);
       setInviteGenerated(true);
     } catch (e) {
-      setInviteCodeError(e instanceof Error ? e.message : "unknown_generation_failure");
+      if (e instanceof Error) {
+        setInviteCodeError(e.message);
+      } else {
+        setInviteCodeError("unknown_generation_failure");
+        throw e;
+      }
     }
   }
 

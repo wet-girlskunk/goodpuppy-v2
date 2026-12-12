@@ -21,7 +21,12 @@ export default function PetShopItem({
     try {
       await redeemReward(rewardId);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "redeem_failed");
+      if (e instanceof Error) {
+        setError(e.message);
+      } else {
+        setError("redeem_failed");
+        throw e;
+      }
     }
   }
 

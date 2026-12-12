@@ -33,7 +33,12 @@ export default function NoGroup() {
       setJoining(false);
       router.push("/");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "unknown_join_failure")
+      if (e instanceof Error) {
+        setError(e.message);
+      } else {
+        setError("unknown_join_failure");
+        throw e;
+      }
     } finally {
       setJoining(false);
     }
@@ -45,11 +50,15 @@ export default function NoGroup() {
       if (role) setRole(role);
       if (role === "owner") setPetLabel("owner");
     } catch (e) {
-      const err = e instanceof Error ? e.message : "unknown_validation_error"
-      setCodeError(err === "invite_not_found" ? "invite not found!" : "invite validation error, please ask for a new code!")
       setRole("");
       setPetLabel("")
       setCodeValid(false)
+      if (e instanceof Error) {
+        setCodeError(e.message === "invite_not_found" ? "invite not found!" : "invite validation error, please ask for a new code!");
+      } else {
+        setCodeError("unknown_validation_error");
+        throw e;
+      }
     }
   }
 

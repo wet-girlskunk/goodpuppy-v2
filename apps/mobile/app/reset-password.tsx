@@ -132,8 +132,12 @@ export default function ResetPassword() {
       setReset(true);
       setTimeout(() => router.replace("/login"), 2000);
     } catch (error) {
-      const msg = error instanceof Error ? error.message : "change_password_failed";
-      setSubmitError(msg === "rate_limited" ? "too many attempts" : "something went wrong, please try agaign");
+      if (error instanceof Error) {
+        setSubmitError(error.message === "rate_limited" ? "too many attempts" : "something went wrong, please try again");
+      } else {
+        setSubmitError("change_password_failed");
+        throw error;
+      }
     } finally {
       setSubmitting(false);
     }
