@@ -16,13 +16,20 @@ export default function NoGroup() {
   const [inviteCode, setInviteCode] = useState("");
   const [error, setError] = useState("");
   const [joining, setJoining] = useState(false);
-  const { joinGroup } = useGroups();
+  const [codeError, setCodeError] = useState("");
+  const [codeValid, setCodeValid] = useState(false);
+  const { joinGroup, getInviteRole } = useGroups();
+  const invalidEntries = inviteCode.length!==8||!displayName||role===""||petLabel===""||joining||!codeValid;
 
   async function onJoinPress() {
-    if (role === "" || displayName === "" || petLabel === "" || inviteCode === "") return;
+    if (petLabel===""){
+      setError("please select a label!");
+      return
+    }
+    const normalisedLabel = role === "pet" ? petLabel : "owner";
     setJoining(true);
     try {
-      await joinGroup(inviteCode, displayName, role, petLabel);
+      await joinGroup(inviteCode, displayName, normalisedLabel);
       setJoining(false);
       router.push("/");
     } catch (e) {
@@ -30,6 +37,36 @@ export default function NoGroup() {
     } finally {
       setJoining(false);
     }
+  }
+  async function getInviteCodeRole(code:string) {
+    try {
+      const role = await getInviteRole(code);
+      setCodeValid(true)
+      if (role) setRole(role);
+      if (role === "owner") setPetLabel("owner");
+    } catch (e) {
+      const err = e instanceof Error ? e.message : "unknown_validation_error"
+      setCodeError(err === "invite_not_found" ? "invite not found!" : "invite validation error, please ask for a new code!")
+      setRole("");
+      setPetLabel("")
+      setCodeValid(false)
+    }
+  }
+
+  async function handleInviteUpdate(newText: string) {
+    setInviteCode(newText);
+    setError("")
+    if (newText.length === 8) {
+      setCodeError("");
+      await getInviteCodeRole(newText);
+    } else {
+      setRole("");
+      setCodeValid(false);
+      setCodeError("invite code must be 8 characters!")
+      setPetLabel("")
+    }
+
+
   }
 
   return (
@@ -49,28 +86,15 @@ export default function NoGroup() {
 
           <View style={styles.section}>
             <Text style={styles.label}>enter code</Text>
-            <TextInput style={styles.input} placeholder="enter code" value={inviteCode} onChangeText={setInviteCode} />
+            <TextInput style={styles.input} placeholder="enter code" value={inviteCode} onChangeText={handleInviteUpdate} />
+            {codeError !== "" && <Text style={styles.error}>{codeError}</Text>}
+            {codeValid && <Text style={styles.goodPoints}>code is valid! you'll join as a{role ==="pet" ? " pet": "n owner"}</Text>}
           </View>
           <View style={styles.section}>
             <Text style={styles.label}>display name</Text>
             <TextInput style={styles.input} placeholder="your name" value={displayName} onChangeText={setDisplayName} />
           </View>
-          <View style={styles.section}>
-            <Text style={styles.label}>choose ur role</Text>
-            
-            <View style={styles.roleContainer}>
-
-              <Pressable onPress={() => {setRole("pet"); setPetLabel("")}} style={({ pressed }) => [styles.roleOption, role === "pet" && styles.selectedRole, pressed && styles.buttonPressed,]} accessibilityRole="radio" accessibilityState={{ checked: role === "pet" }} >
-                <Text style={styles.roleEmoji}>🐶</Text>
-                <Text style={[styles.roleText, role === "pet" && styles.selectedRoleText]}>pet</Text>
-              </Pressable>
-
-              <Pressable onPress={() => {setRole("owner");setPetLabel("owner")}} style={({ pressed }) => [styles.roleOption, role === "owner" && styles.selectedRole, pressed && styles.buttonPressed,]} accessibilityRole="radio" accessibilityState={{ checked: role === "owner" }} >
-                <Text style={styles.roleEmoji}>🐾</Text>
-                <Text style={[styles.roleText, role === "owner" && styles.selectedRoleText]}>owner</Text>
-              </Pressable>
-            </View>
-          </View>
+          
           {role === "pet" &&
             <View style={styles.section}>
               <Text style={styles.label}>pet label</Text>
@@ -85,8 +109,8 @@ export default function NoGroup() {
             </View>
           }
 
-          <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed,]} onPress={onJoinPress} accessibilityRole="button" >
-            <Text style={styles.buttonText} disabled={joining}>
+          <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed, invalidEntries && styles.disabledButton]} onPress={onJoinPress} accessibilityRole="button" disabled={invalidEntries} >
+            <Text style={styles.buttonText}>
               ok!
             </Text>
           </Pressable>
