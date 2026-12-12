@@ -16,7 +16,7 @@ type GroupsCtx = {
     createGroup: (name: string, displayName: string, role: Role, petLabel: PetLabel) => Promise<Group>;
     activeGroupId: string;
     saveActiveGroupId: (groupId: string) => void;
-    joinGroup: (inviteCode: string, displayName: string, role: Role, petLabel: PetLabel) => Promise<Group>;
+    joinGroup: (inviteCode: string, displayName: string, petLabel: PetLabel) => Promise<Group>;
     activeMembership: GroupMembershipSummary | null;
     updateGroup: (groupId: string, name: string) => Promise<Group>;
     deleteGroup: (groupId: string) => Promise<void>;
@@ -24,6 +24,7 @@ type GroupsCtx = {
     getGroupMembers: (groupId: string) => Promise<GroupMembership[]>;
     leaveGroup: (groupId:string) => Promise<void>;
     updateDisplayName: (groupId: string, newName:string) => Promise<GroupMembershipSummary>;
+    getInviteRole: (code:string) => Promise<Role>;
 }
 
 const Ctx = createContext<GroupsCtx | null>(null);
@@ -155,7 +156,7 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
         return data.groupRecord;
     }, []);
 
-    const joinGroup = useCallback(async (inviteCode: string, displayName: string, role: Role, petLabel: PetLabel) => {
+    const joinGroup = useCallback(async (inviteCode: string, displayName: string, petLabel: PetLabel) => {
         const token = await loadToken();
         const res = await fetch(`${API_URL}/api/groups/join`, {
             method: "POST",
@@ -163,7 +164,7 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
                 "Content-Type": "application/json",
                 Authorization: `Bearer ${token}`,
             },
-            body: JSON.stringify({ inviteCode, displayName, role, petLabel })
+            body: JSON.stringify({ inviteCode, displayName, petLabel })
         });
         if (!res.ok) {
             const err = await res.json();
@@ -264,10 +265,24 @@ export function GroupsProvider({ children }: { children: React.ReactNode }) {
         return data.groupMembership;
     },[])
 
+    const getInviteRole = useCallback(async(code:string)=>{
+        const token = await loadToken();
+        const res = await fetch(`${API_URL}/api/groups/getInviteRole/${code}`, {
+            method: "GET",
+            headers: {Authorization: `Bearer ${token}`}
+        });
+        if (!res.ok) {
+            const err = await res.json();
+            throw new Error(err.error ??"validate_invite_failed");
+        }
+        const data = await res.json();
+        return data.inviteRow;
+    },[])
+
     const activeGroup = memberships?.find((m) => m.groupId == activeGroupId) || null;
 
     return (
-        <Ctx.Provider value={{ memberships, loading, refetch, createGroup, activeGroupId, saveActiveGroupId, joinGroup, activeMembership, updateGroup, deleteGroup, getInviteCode, getGroupMembers, leaveGroup, updateDisplayName }}>{children}</Ctx.Provider>
+        <Ctx.Provider value={{ memberships, loading, refetch, createGroup, activeGroupId, saveActiveGroupId, joinGroup, activeMembership, updateGroup, deleteGroup, getInviteCode, getGroupMembers, leaveGroup, updateDisplayName, getInviteRole }}>{children}</Ctx.Provider>
     )
 }
 
