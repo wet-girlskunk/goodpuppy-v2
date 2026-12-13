@@ -558,10 +558,12 @@ export default function createLoginStyles(theme: any) {
       opacity: 1,
     },
 
-    shopItemContainer: {
+    shopItemContainerContainer: {
       borderBottomWidth: 2,
       borderBottomColor: theme.p,
       borderStyle: "dashed",
+    },
+    shopItemContainer: {
       paddingVertical: 10,
       width: "100%",
       alignSelf: "center",

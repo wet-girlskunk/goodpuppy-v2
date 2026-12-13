@@ -1,19 +1,22 @@
-import {
-  View,
-  Text,
-  Pressable,
-} from "react-native";
+import { useState, useRef } from "react";
+import { Text, Pressable, Animated, View } from "react-native";
 
 import { useTheme } from "../../../src/theme";
+import { useToasts } from "../../../src/toasts";
+import { useRewards } from "../../../src/rewards";
+
 import ShopItem from "./shop-item";
 import { ShopItemPropsWithoutButton } from "./shop-item";
-import { useRewards } from "../../../src/rewards";
-import { useState } from "react";
+import { shakeAnimation } from "./toast";
 
 export default function PetShopItem({
   rewardId, title, description, price, offeredByName
 }: ShopItemPropsWithoutButton) {
   const { styles } = useTheme();
+  const { toast } = useToasts();
+
+  const animatedValue = useRef(new Animated.Value(0)).current;
+
   const { redeemReward } = useRewards();
   const [error, setError] = useState<string | null>(null);
 
@@ -22,7 +25,12 @@ export default function PetShopItem({
       await redeemReward(rewardId);
     } catch (e) {
       if (e instanceof Error) {
-        setError(e.message);
+        if (e.message === "insufficient_points") {
+          toast("You don't have enough points to buy that!", "error");
+          shakeAnimation(animatedValue);
+        } else {
+          setError(e.message);
+        }
       } else {
         setError("redeem_failed");
         throw e;
@@ -44,6 +52,10 @@ export default function PetShopItem({
   }
 
   return (
-    <ShopItem rewardId={rewardId} title={title} description={description} price={price} offeredByName={offeredByName} actionButtonComponent={<ShopItemButton />} />
+    <View style={styles.shopItemContainerContainer}>
+      <Animated.View style={[{ transform: [{ translateX: animatedValue }] }]}>
+        <ShopItem rewardId={rewardId} title={title} description={description} price={price} offeredByName={offeredByName} actionButtonComponent={<ShopItemButton />} />
+      </Animated.View>
+    </View>
   );
 }
