@@ -1,47 +1,18 @@
-import { View, Text, Pressable, TextInput } from "react-native";
+import { View, Text, Pressable } from "react-native";
 
 import { useTheme } from "../../../src/theme";
 import { useGroups } from "../../../src/groups";
 import { useState } from "react";
-import { useLedgers } from "../../../src/ledgers";
 
-import PuppyModal from "./puppy-modal";
+import PointsModal from "./points-modal";
 
 export default function PointsTotal({ petId, title, points }: { petId: string; title: string; points: number; }) {
   const { styles } = useTheme();
   const { activeMembership } = useGroups();
-  const { givePoints } = useLedgers();
 
   const [open, setOpen] = useState(false);
-  const [pointsReason, setPointsReason] = useState("");
-  const [amount, setAmount] = useState("");
-  const [error, setError] = useState<string | null>(null);
 
   const isOwner = activeMembership?.role == "owner";
-
-  // TODO: move all the modal code to a separate file and just do <GivePointsModal> here so its not so messy.
-
-  async function onCreatePress() {
-    const parsedPoints = Number(amount);
-    if (!pointsReason.trim() || !parsedPoints) {
-      setError("fill in a reason and numerical amount");
-      return;
-    }
-    try {
-      await givePoints(petId, parsedPoints, pointsReason.trim());
-      setAmount("");
-      setPointsReason("");
-      setError(null);
-      setOpen(false);
-    } catch (e) {
-      if (e instanceof Error) {
-        setError(e.message);
-      } else {
-        setError("giving points failed");
-        throw e;
-      }
-    }
-  }
 
   return (
     <>
@@ -57,17 +28,7 @@ export default function PointsTotal({ petId, title, points }: { petId: string; t
         }
       </View>
 
-      {
-        isOwner &&
-        <PuppyModal open={open} closeModal={() => setOpen(false)} title={"give yr pet points"}>
-          <TextInput style={styles.input} placeholder="why" value={pointsReason} onChangeText={setPointsReason} />
-          <TextInput style={styles.input} placeholder="amount" keyboardType="numeric" value={amount} onChangeText={setAmount} />
-          {error && <Text style={styles.subh}>{error}</Text>}
-          <Pressable style={styles.button} onPress={onCreatePress}>
-            <Text style={styles.sheetText}>give points</Text>
-          </Pressable>
-        </PuppyModal>
-      }
+      {isOwner && <PointsModal petId={petId} open={open} closeModal={() => setOpen(false)} />}
     </>
   );
 }
