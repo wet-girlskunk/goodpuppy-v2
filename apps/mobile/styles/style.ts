@@ -812,10 +812,13 @@ export default function createLoginStyles(theme: any) {
     },
 
     toast: {
-      backgroundColor: theme.bg,
-      padding: 4,
+      backgroundColor: theme.p3,
+      paddingHorizontal: 8,
+      paddingVertical: 6,
       margin: 4,
       borderRadius: 6,
+      borderWidth: 2,
+      borderColor: theme.p,
       shadowColor: '#000',
       shadowOffset: { width: 0, height: 1 },
       shadowOpacity: 0.8,
