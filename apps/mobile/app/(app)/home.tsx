@@ -21,11 +21,11 @@ export default function Home() {
         <View style={styles.thebigwrap2} >
           <View style={styles.fuckk}>
             <Text style={styles.h2}>
-              hi, {`${activeMembership?.displayName}`}!
+              hi{activeMembership && `, ${activeMembership?.displayName}`}!
             </Text>
 
             <Text style={styles.h3}>
-              welcome back to {`${activeMembership?.groupName}`}!
+              welcome back{activeMembership && ` to ${activeMembership?.groupName}`}!
             </Text>
 
             <GroupSwitcher />
