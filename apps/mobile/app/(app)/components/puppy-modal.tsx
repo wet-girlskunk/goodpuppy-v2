@@ -30,7 +30,7 @@ export default function PuppyModal({ open, closeModal, title, children }: Props)
 
   return (
     <Modal visible={open} transparent animationType="fade" onRequestClose={closeModal}>
-      <Pressable style={styles.modalBackdrop} onPress={closeModal}>
+      <Pressable style={styles.modalBackdrop} onPressIn={closeModal} >
         <Pressable style={{ ...styles.sheet, ...styles.modal }}>
           {title && TitleComponent(title)}
           {children}
