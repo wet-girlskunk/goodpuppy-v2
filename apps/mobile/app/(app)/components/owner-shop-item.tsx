@@ -1,9 +1,6 @@
 
 import { useState } from "react";
-import {
-  Text,
-  Pressable,
-} from "react-native";
+import { Text, Pressable, View } from "react-native";
 
 import { PencilIcon } from "@primer/octicons-react";
 import { useTheme } from "../../../src/theme";
@@ -38,10 +35,10 @@ export default function OwnerShopItem({
   }
 
   return (
-    <>
+    <View style={styles.shopItemContainerContainer}>
       <ShopItem rewardId={rewardId} title={title} description={description} price={price} offeredByName={offeredByName} actionButtonComponent={<ShopItemButton />} />
 
       <EditRewardModal rewardId={rewardId} title={title} description={description} price={price} open={open} closeModal={closeModal} />
-    </>
+    </View>
   );
 }
