@@ -1,21 +1,22 @@
-
-import {
-  View,
-  ScrollView,
-} from "react-native";
-
+import { View, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+
 import { useTheme } from "../../src/theme";
+import { useGroups } from "../../src/groups";
 
 import GroupSwitcher from "./components/dashboard/group-switcher";
 import SettingsSection from "./components/settings/settings-section";
 import ChangeStuff from "./components/settings/change-stuff";
+import ChangeDynamic from "./components/settings/change-dynamic";
 import ThemeSelector from "./components/settings/theme-selector";
 import DangerZone from "./components/settings/danger-zone";
 import AccountDeletor from "./components/settings/account-deletor";
 
 export default function NoGroup() {
   const { styles } = useTheme();
+
+  const { activeMembership } = useGroups();
+  const canEditDynamic = activeMembership?.role === "owner";
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -42,6 +43,10 @@ export default function NoGroup() {
             <SettingsSection title="change your stuff" >
               <ChangeStuff />
             </SettingsSection>
+
+            {canEditDynamic && <SettingsSection title="change dynamic stuff" >
+              <ChangeDynamic />
+            </SettingsSection>}
 
             <SettingsSection title="change theme" >
               <ThemeSelector />
