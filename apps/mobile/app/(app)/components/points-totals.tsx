@@ -9,17 +9,17 @@ export default function PointsTotals() {
   const { totals } = useLedgers()
   const { styles } = useTheme();
 
-  if (!totals||!activeMembership) {
+  if (!totals || !activeMembership) {
     return null;
   }
   if (activeMembership.role === "pet") {
-    const mine = totals.find((t)=> t.membershipId===activeMembership.membershipId);
+    const mine = totals.find((t) => t.membershipId === activeMembership.membershipId);
     return <PointsTotal petId={activeMembership.membershipId} title="your points" points={mine ? Number.parseInt(mine.total) : 0} />;
   }
   return (
     <View style={styles.totalsGrid}>
       {totals.map((pet) => (
-        <View key={pet.membershipId} style={styles.totalsCardWrapper}>
+        <View key={pet.membershipId} style={[styles.totalsCardWrapper, totals.length > 1 && { maxWidth: "49%" }]}>
           <PointsTotal petId={pet.membershipId} title={pet.name} points={Number.parseInt(pet.total)} />
         </View>
       ))}

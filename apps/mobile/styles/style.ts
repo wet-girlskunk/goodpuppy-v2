@@ -165,7 +165,7 @@ export default function createLoginStyles(theme: any) {
       borderWidth: 1.5,
       borderColor: theme.p,
       borderRadius: 6,
-      backgroundColor: theme.p
+      backgroundColor: theme.p,
     },
 
     pointsTotalModifyButton: {
@@ -206,11 +206,12 @@ export default function createLoginStyles(theme: any) {
       flexDirection: "row",
       alignItems: "stretch",
       gap: 12,
+      flexWrap: "wrap",
     },
 
     totalsCardWrapper: {
       flex: 1,
-      minWidth: 0,
+      minWidth: "33%",
     },
 
     tits: { // TODO: more descriptive name.

@@ -17,8 +17,8 @@ export default function PointsTotal({ petId, title, points }: { petId: string; t
   return (
     <>
       <View style={styles.pointsTotalContainer}>
-        <View>
-          <Text style={styles.tits}>{title}</Text>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.tits} numberOfLines={1}>{title}</Text>
           <Text style={styles.pointTotal}>{points} points</Text>
         </View>
         {isOwner &&
