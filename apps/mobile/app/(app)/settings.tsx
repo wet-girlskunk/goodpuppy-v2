@@ -1,4 +1,4 @@
-import { View, ScrollView } from "react-native";
+import { View, ScrollView, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useTheme } from "../../src/theme";
@@ -36,6 +36,10 @@ export default function NoGroup() {
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
           >
+            <Text style={[styles.h2, { marginBottom: 30 }]}>
+              settings
+            </Text>
+
             <View style={styles.settingsGroupSwitcher}>
               <GroupSwitcher />
             </View>
