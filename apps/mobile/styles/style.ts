@@ -286,6 +286,12 @@ export default function createLoginStyles(theme: any) {
       fontFamily: "ComicRelief_400Regular",
       color: theme.t,
     },
+    inviteCodeWide: { // TODO: change this to more descriptive name. (its used in other places than invite code location)
+      fontFamily: "ComicRelief_400Regular",
+      color: theme.t,
+      letterSpacing: 3,
+      fontSize: 15
+    },
 
     h2: {
       fontFamily: "ComicRelief_400Regular",

@@ -9,6 +9,7 @@ import { useTheme } from "../../../../src/theme";
 
 import PuppyModal from "../puppy-modal";
 import EditGroupModal from "../edit-group-modal";
+import * as Clipboard from "expo-clipboard";
 
 type Props = {
   memberships: GroupMembershipSummary[];
@@ -29,6 +30,7 @@ export default function GroupSwitcher({ memberships, activeGroupId, onSelect }: 
   const [inviteGenerated, setInviteGenerated] = useState(false);
   const [inviteCode, setInviteCode] = useState<string | null>(null);
   const [inviteCodeError, setInviteCodeError] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
 
   function closeModal() {
     setEditOpen(false);
@@ -100,8 +102,11 @@ export default function GroupSwitcher({ memberships, activeGroupId, onSelect }: 
           </Pressable>}
 
           {inviteGenerated && <View style={styles.section}>
-            <Text style={styles.label}>your invite code</Text>
-            <Text style={styles.input}>{inviteCode}</Text>
+            <Text style={styles.label}>your invite code, click to copy to clipboard</Text>
+            <Pressable onPress={() => {Clipboard.setStringAsync(inviteCode!.toUpperCase()); setCopied(true);}}>
+            <Text style={styles.inviteCodeWide}>{inviteCode?.toUpperCase()}</Text>
+            {copied && <Text style={styles.goodPoints}>code copied to clipboard!</Text>}
+            </Pressable>
           </View>}
 
           {inviteCodeError && <Text style={styles.error}>{inviteCodeError}</Text>}
