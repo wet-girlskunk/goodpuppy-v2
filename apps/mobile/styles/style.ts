@@ -575,7 +575,7 @@ export default function createLoginStyles(theme: any) {
       alignSelf: "center",
       flexDirection: "row",
       justifyContent: "space-between",
-      alignItems: "flex-start",
+      alignItems: "center",
     },
     shopItemLabels: {
       flex: 1,
@@ -848,7 +848,7 @@ export default function createLoginStyles(theme: any) {
     },
     ledgerTextContainer: {
       flex: 1,
-      minWidth:0 
+      minWidth: 0
     }
   });
 }
