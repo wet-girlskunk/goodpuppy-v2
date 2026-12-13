@@ -846,5 +846,9 @@ export default function createLoginStyles(theme: any) {
       fontSize: 16,
       color: theme.t,
     },
+    ledgerTextContainer: {
+      flex: 1,
+      minWidth:0 
+    }
   });
 }

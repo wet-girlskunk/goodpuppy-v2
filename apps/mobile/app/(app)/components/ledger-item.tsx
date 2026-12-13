@@ -58,8 +58,8 @@ export default function LedgerItem({
           }
         </View>
 
-        <View>
-          <Text style={styles.ledgerItemTitle}>
+        <View style={styles.ledgerTextContainer}>
+          <Text style={styles.ledgerItemTitle} numberOfLines={5}>
             {reason}
           </Text>
 
