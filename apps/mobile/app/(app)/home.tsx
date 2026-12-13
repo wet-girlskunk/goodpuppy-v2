@@ -10,7 +10,7 @@ import Dashboard from "./components/dashboard";
 export default function Home() {
   const { styles } = useTheme();
 
-  const { memberships, activeGroupId, saveActiveGroupId, activeMembership } = useGroups(); // use this to query api for /ledger?groupid=${activeGroupId}
+  const { activeMembership } = useGroups(); // use this to query api for /ledger?groupid=${activeGroupId}
 
   return (
     <SafeAreaView style={[styles.safe, { flex: 1 }]}>
@@ -28,11 +28,7 @@ export default function Home() {
               welcome back to {`${activeMembership?.groupName}`}!
             </Text>
 
-            <GroupSwitcher
-              memberships={memberships ?? []}
-              activeGroupId={activeGroupId}
-              onSelect={saveActiveGroupId}
-            />
+            <GroupSwitcher />
           </View>
 
           {!!activeMembership ? (

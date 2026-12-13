@@ -11,26 +11,22 @@ import PuppyModal from "../puppy-modal";
 import EditGroupModal from "../edit-group-modal";
 import * as Clipboard from "expo-clipboard";
 
-type Props = {
-  memberships: GroupMembershipSummary[];
-  activeGroupId: string | null;
-  onSelect: (groupId: string) => void;
-};
-
-export default function GroupSwitcher({ memberships, activeGroupId, onSelect }: Props) {
+export default function GroupSwitcher() {
   const { theme, styles } = useTheme();
   const router = useRouter();
+  const { getInviteCode, memberships, activeGroupId, saveActiveGroupId: onSelect } = useGroups();
+
   const [open, setOpen] = useState(false);
-  const active = memberships.find((m) => m.groupId === activeGroupId);
   const [editOpen, setEditOpen] = useState(false);
   const [editName, setEditName] = useState("");
-  const { updateGroup, getInviteCode } = useGroups();
   const [inviteCodeOpen, setInviteCodeOpen] = useState(false);
   const [inviteRole, setInviteRole] = useState<Role>("pet");
   const [inviteGenerated, setInviteGenerated] = useState(false);
   const [inviteCode, setInviteCode] = useState<string | null>(null);
   const [inviteCodeError, setInviteCodeError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+
+  const active = memberships?.find((m) => m.groupId === activeGroupId);
 
   function closeEditModal() {
     setEditOpen(false);
@@ -115,7 +111,7 @@ export default function GroupSwitcher({ memberships, activeGroupId, onSelect }: 
       </PuppyModal>
 
       <PuppyModal open={open} closeModal={() => setOpen(false)}>
-        {memberships.map((m) => (
+        {memberships?.map((m) => (
           <View key={m.groupId}>
             <Pressable onPress={() => { onSelect(m.groupId); setOpen(false); }} accessibilityRole="button" accessibilityState={{ selected: m.groupId === activeGroupId }} style={[styles.sheetRow, { flexDirection: "row", justifyContent: "space-between", alignItems: "center" }]} >
               <Text style={styles.sheetText}>{m.groupName}</Text>
