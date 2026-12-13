@@ -19,7 +19,7 @@ export default function NoGroup() {
   const [codeError, setCodeError] = useState("");
   const [codeValid, setCodeValid] = useState(false);
   const { joinGroup, getInviteRole } = useGroups();
-  const invalidEntries = inviteCode.length !== 8 || !displayName || role === "" || petLabel === "" || joining || !codeValid;
+  const invalidEntries = (inviteCode.length !== 9 && inviteCode.length !== 8) || !displayName || role === "" || petLabel === "" || joining || !codeValid;
 
   async function onJoinPress() {
     if (petLabel === "") {
@@ -65,17 +65,16 @@ export default function NoGroup() {
   async function handleInviteUpdate(newText: string) {
     setInviteCode(newText);
     setError("")
-    if (newText.length === 8) {
+    const secretlyActualCode = newText.replace('-', '');
+    if (secretlyActualCode.length === 8) {
       setCodeError("");
-      await getInviteCodeRole(newText);
+      await getInviteCodeRole(secretlyActualCode);
     } else {
       setRole("");
       setCodeValid(false);
       setCodeError("invite code must be 8 characters!")
       setPetLabel("")
     }
-
-
   }
 
   return (
