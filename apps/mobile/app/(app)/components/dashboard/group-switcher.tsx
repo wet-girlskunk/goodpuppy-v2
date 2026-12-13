@@ -1,14 +1,13 @@
 import { useState } from "react";
 import { View, Text, Pressable } from "react-native";
 import { useRouter } from "expo-router";
-import type { GroupMembershipSummary, Role } from "@goodpuppy/shared";
+import type { Role } from "@goodpuppy/shared";
 import { useGroups } from "../../../../src/groups";
 
-import { PencilIcon, TriangleDownIcon, CopyIcon } from "@primer/octicons-react";
+import { TriangleDownIcon, CopyIcon } from "@primer/octicons-react";
 import { useTheme } from "../../../../src/theme";
 
 import PuppyModal from "../puppy-modal";
-import EditGroupModal from "../edit-group-modal";
 import * as Clipboard from "expo-clipboard";
 
 export default function GroupSwitcher() {
@@ -17,8 +16,6 @@ export default function GroupSwitcher() {
   const { getInviteCode, memberships, activeGroupId, saveActiveGroupId: onSelect } = useGroups();
 
   const [open, setOpen] = useState(false);
-  const [editOpen, setEditOpen] = useState(false);
-  const [editName, setEditName] = useState("");
   const [inviteCodeOpen, setInviteCodeOpen] = useState(false);
   const [inviteRole, setInviteRole] = useState<Role>("pet");
   const [inviteGenerated, setInviteGenerated] = useState(false);
@@ -27,10 +24,6 @@ export default function GroupSwitcher() {
   const [copied, setCopied] = useState(false);
 
   const active = memberships?.find((m) => m.groupId === activeGroupId);
-
-  function closeEditModal() {
-    setEditOpen(false);
-  }
 
   async function getCode() {
     try {
@@ -60,14 +53,6 @@ export default function GroupSwitcher() {
         <Pressable onPress={() => setOpen(true)} accessibilityRole="button" accessibilityLabel={`current group ${active?.groupName ?? ""}, tap to change`} style={[styles.button, styles.width, { backgroundColor: theme.p5 }]}>
           <View style={styles.edit1}>
             <Text style={styles.linkText}>{active?.groupName ?? "no group yet"}</Text>
-            <View style={{ flex: 1, flexDirection: "row", justifyContent: "flex-end", paddingRight: 8 }}>
-              {active?.role === "owner" &&
-                <Pressable style={styles.tinyButton} onPress={() => { setEditOpen(true); setEditName(active?.groupName); }}>
-                  <Text style={styles.font}>
-                    <PencilIcon verticalAlign="middle" /> edit
-                  </Text>
-                </Pressable>}
-            </View>
             <View style={styles.linkText}>
               <TriangleDownIcon verticalAlign="middle" size={styles.link.fontSize + 8} />
             </View>
@@ -131,8 +116,6 @@ export default function GroupSwitcher() {
           <Text style={styles.sheetText}>+ join a group</Text>
         </Pressable>
       </PuppyModal>
-
-      <EditGroupModal activeGroupId={activeGroupId} editOpen={editOpen} closeModal={closeEditModal} editName={editName} setEditName={setEditName} />
     </>
   );
 }
