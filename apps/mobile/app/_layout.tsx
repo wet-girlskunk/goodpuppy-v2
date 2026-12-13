@@ -1,14 +1,16 @@
 import { Stack } from "expo-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { SessionProvider, useSession } from "../src/session";
 import { useFonts } from "expo-font";
 import { ComicRelief_400Regular } from "@expo-google-fonts/comic-relief";
 import { ComicRelief_700Bold } from "@expo-google-fonts/comic-relief";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+
+import { SessionProvider, useSession } from "../src/session";
 import { GroupsProvider } from "../src/groups";
 import { LedgersProvider } from "../src/ledgers";
 import { ThemeProvider } from "../src/theme";
 import { RewardsProvider } from "../src/rewards";
+import { ToastsProvider } from "../src/toasts";
 
 const queryClient = new QueryClient();
 
@@ -48,7 +50,9 @@ export default function RootLayout() {
             <LedgersProvider>
               <RewardsProvider>
                 <SafeAreaProvider>
-                  <RootNavigator />
+                  <ToastsProvider>
+                    <RootNavigator />
+                  </ToastsProvider>
                 </SafeAreaProvider>
               </RewardsProvider>
             </LedgersProvider>

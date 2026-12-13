@@ -811,5 +811,23 @@ export default function createLoginStyles(theme: any) {
       height: 56,
     },
 
+    toast: {
+      backgroundColor: theme.bg,
+      padding: 4,
+      margin: 4,
+      borderRadius: 6,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 1 },
+      shadowOpacity: 0.8,
+      shadowRadius: 2,
+      elevation: 5
+    },
+
+    toastContainer: {
+      position: "absolute",
+      bottom: 100,
+      left: "50%",
+      transform: [{ translateX: "-50%" }]
+    },
   });
 }

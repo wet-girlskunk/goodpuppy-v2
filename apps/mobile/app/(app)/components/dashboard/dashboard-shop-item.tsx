@@ -4,8 +4,7 @@ import { Pressable, Text, View } from "react-native";
 import { useTheme } from "../../../../src/theme";
 import { useGroups } from "../../../../src/groups";
 import { useRewards } from "../../../../src/rewards";
-
-import PuppyModal from "../puppy-modal";
+import { useToasts } from "../../../../src/toasts";
 
 export type DashboardShopItemProps = {
   rewardId: string;
@@ -16,15 +15,13 @@ export type DashboardShopItemProps = {
 
 export default function DashboardShopItem({ rewardId, title, description, price }: DashboardShopItemProps) {
   const { styles, theme } = useTheme();
+  const { toast } = useToasts();
 
   const { activeMembership } = useGroups();
   const { redeemReward } = useRewards();
 
   const [error, setError] = useState<string | null>(null);
   const isPet = activeMembership?.role == "pet";
-
-  const [errorModalOpen, setErrorModalOpen] = useState(false);
-  function closeErrorModal() { setErrorModalOpen(false) }
 
   async function redeemShopItem() {
     if (isPet) {
@@ -33,7 +30,7 @@ export default function DashboardShopItem({ rewardId, title, description, price 
       } catch (e) {
         if (e instanceof Error) {
           if (e.message === "insufficient_points") {
-            setErrorModalOpen(true);
+            toast("You don't have enough points to buy that!", "error");
           } else {
             setError(e.message);
           }
@@ -66,26 +63,6 @@ export default function DashboardShopItem({ rewardId, title, description, price 
           {error && <Text style={styles.subh}>{error}</Text>}
         </View>
       </View>
-
-      <PuppyModal
-        open={errorModalOpen}
-        closeModal={closeErrorModal}
-        title={"Not enough points."}
-      >
-        <Text style={styles.modalDescription}>Silly pet, you don't have enough points.</Text>
-        <Text style={styles.modalDescription}>Go behave and treat your owner nicely and maybe you can get some more?</Text>
-        <Pressable
-          style={({ pressed }) => [
-            styles.button,
-            pressed && styles.buttonPressed,
-          ]}
-          onPress={closeErrorModal}
-        >
-          <Text style={styles.buttonText}>
-            okay!
-          </Text>
-        </Pressable>
-      </PuppyModal>
     </>
   );
 };
