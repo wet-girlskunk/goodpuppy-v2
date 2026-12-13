@@ -7,6 +7,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "../../src/theme";
 
+import GroupSwitcher from "./components/dashboard/group-switcher";
 import SettingsSection from "./components/settings/settings-section";
 import ChangeStuff from "./components/settings/change-stuff";
 import ThemeSelector from "./components/settings/theme-selector";
@@ -34,7 +35,11 @@ export default function NoGroup() {
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
           >
-            <SettingsSection title="change stuff" >
+            <View style={styles.settingsGroupSwitcher}>
+              <GroupSwitcher />
+            </View>
+
+            <SettingsSection title="change your stuff" >
               <ChangeStuff />
             </SettingsSection>
 

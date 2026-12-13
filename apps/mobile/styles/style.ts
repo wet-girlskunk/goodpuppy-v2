@@ -849,6 +849,13 @@ export default function createLoginStyles(theme: any) {
     ledgerTextContainer: {
       flex: 1,
       minWidth: 0
-    }
+    },
+
+    settingsGroupSwitcher: {
+      marginBottom: 16,
+      maxWidth: 450,
+      alignSelf: "center",
+      width: "100%",
+    },
   });
 }
