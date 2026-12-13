@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { TextInput, Text, Pressable } from "react-native";
+import { TextInput, Text, Pressable, View } from "react-native";
 
 import { useTheme } from "../../../src/theme";
 import { useLedgers } from "../../../src/ledgers";
@@ -45,9 +45,29 @@ export default function PointsModal({ petId, open, closeModal }: Props) {
   return (
     <PuppyModal open={open} closeModal={closeModal} title={"give yr pet points"}>
       <TextInput style={styles.input} placeholder="why" value={pointsReason} onChangeText={setPointsReason} />
-      <TextInput style={styles.input} placeholder="amount" keyboardType="numeric" value={amount} onChangeText={setAmount} />
+      <View style={styles.pointsModalEasyButtonsContainer}>
+        <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed, styles.pointsModalEasyButton]} onPress={() => setAmount("1")}>
+          <Text style={styles.pointsModalEasyButtonText}>+1</Text>
+        </Pressable>
+        <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed, styles.pointsModalEasyButton]} onPress={() => setAmount("5")}>
+          <Text style={styles.pointsModalEasyButtonText}>+5</Text>
+        </Pressable>
+        <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed, styles.pointsModalEasyButton]} onPress={() => setAmount("10")}>
+          <Text style={styles.pointsModalEasyButtonText}>+10</Text>
+        </Pressable>
+        <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed, styles.pointsModalEasyButton]} onPress={() => setAmount("-1")}>
+          <Text style={styles.pointsModalEasyButtonText}>-1</Text>
+        </Pressable>
+        <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed, styles.pointsModalEasyButton]} onPress={() => setAmount("-5")}>
+          <Text style={styles.pointsModalEasyButtonText}>-5</Text>
+        </Pressable>
+        <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed, styles.pointsModalEasyButton]} onPress={() => setAmount("-10")}>
+          <Text style={styles.pointsModalEasyButtonText}>-10</Text>
+        </Pressable>
+      </View>
+      <TextInput style={styles.input} placeholder="custom" keyboardType="numeric" value={amount} onChangeText={setAmount} />
       {error && <Text style={styles.subh}>{error}</Text>}
-      <Pressable style={styles.button} onPress={onCreatePress}>
+      <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed,]} onPress={onCreatePress}>
         <Text style={styles.sheetText}>give points</Text>
       </Pressable>
     </PuppyModal>

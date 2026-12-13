@@ -176,6 +176,24 @@ export default function createLoginStyles(theme: any) {
       justifyContent: "center",
     },
 
+    pointsModalEasyButtonsContainer: {
+      flex: 1,
+      flexDirection: "row",
+      justifyContent: "space-between",
+    },
+
+    pointsModalEasyButton: {
+      flex: 1,
+      backgroundColor: theme.p3,
+    },
+
+    pointsModalEasyButtonText: {
+      textAlign: "center",
+      fontFamily: "ComicRelief_400Regular",
+      fontSize: 16,
+      color: theme.t,
+    },
+
     what: {
       fontSize: 20,
       color: theme.t,
