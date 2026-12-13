@@ -4,7 +4,7 @@ import { useRouter } from "expo-router";
 import type { GroupMembershipSummary, Role } from "@goodpuppy/shared";
 import { useGroups } from "../../../../src/groups";
 
-import { PencilIcon, TriangleDownIcon } from "@primer/octicons-react";
+import { PencilIcon, TriangleDownIcon, CopyIcon } from "@primer/octicons-react";
 import { useTheme } from "../../../../src/theme";
 
 import PuppyModal from "../puppy-modal";
@@ -103,8 +103,8 @@ export default function GroupSwitcher({ memberships, activeGroupId, onSelect }: 
 
           {inviteGenerated && <View style={styles.section}>
             <Text style={styles.label}>your invite code, click to copy to clipboard</Text>
-            <Pressable onPress={() => {Clipboard.setStringAsync(inviteCode!.toUpperCase()); setCopied(true);}}>
-            <Text style={styles.inviteCodeWide}>{inviteCode?.toUpperCase()}</Text>
+            <Pressable onPress={() => { Clipboard.setStringAsync(inviteCode!.toUpperCase()); setCopied(true); }}>
+              <Text style={styles.inviteCodeWide}>{inviteCode?.toUpperCase()} <CopyIcon verticalAlign="middle" size={18} /></Text>
             {copied && <Text style={styles.goodPoints}>code copied to clipboard!</Text>}
             </Pressable>
           </View>}
