@@ -29,7 +29,8 @@ export default function NoGroup() {
     const normalisedLabel = role === "pet" ? petLabel : "owner";
     setJoining(true);
     try {
-      await joinGroup(inviteCode, displayName, normalisedLabel);
+      const secretlyActualCode = inviteCode.replace('-', '');
+      await joinGroup(secretlyActualCode, displayName, normalisedLabel);
       setJoining(false);
       router.push("/");
     } catch (e) {
@@ -45,7 +46,8 @@ export default function NoGroup() {
   }
   async function getInviteCodeRole(code: string) {
     try {
-      const role = await getInviteRole(code);
+      const secretlyActualCode = code.replace('-', '');
+      const role = await getInviteRole(secretlyActualCode);
       setCodeValid(true)
       if (role) setRole(role);
       if (role === "owner") setPetLabel("owner");
