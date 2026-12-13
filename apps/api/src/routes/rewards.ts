@@ -40,7 +40,7 @@ router.post("/api/rewards", requireAuth, updateCreateLimiter, async (req, res) =
     if (membership.role === "pet") return res.status(403).json({ error: "insufficient_privileges" });
 
     const [reward] = await db.insert(rewards).values({ groupId, title, description, price: price.toString(), offeredBy: membership.membershipId, }).returning();
-    res.status(200).json({ reward });
+    res.status(200).json({ reward:{...reward, offeredByName: membership.name} });
 })
 
 router.post("/api/rewards/:rewardId/redeem", requireAuth, userLimiter, async (req, res) => {
