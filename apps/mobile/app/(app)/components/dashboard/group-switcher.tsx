@@ -32,14 +32,14 @@ export default function GroupSwitcher({ memberships, activeGroupId, onSelect }: 
   const [inviteCodeError, setInviteCodeError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  function closeModal() {
+  function closeEditModal() {
     setEditOpen(false);
   }
 
   async function getCode() {
     try {
       const code = await getInviteCode(activeGroupId!, inviteRole);
-      setInviteCode(code);
+      setInviteCode(`${code.slice(0, 4)}-${code.slice(4, 8)}`);
       setInviteGenerated(true);
     } catch (e) {
       if (e instanceof Error) {
@@ -52,6 +52,7 @@ export default function GroupSwitcher({ memberships, activeGroupId, onSelect }: 
   }
 
   function closeInviteModal() {
+    setCopied(false);
     setInviteCodeOpen(false);
     setInviteCode(null);
     setInviteGenerated(false);
@@ -105,7 +106,7 @@ export default function GroupSwitcher({ memberships, activeGroupId, onSelect }: 
             <Text style={styles.label}>your invite code, click to copy to clipboard</Text>
             <Pressable onPress={() => { Clipboard.setStringAsync(inviteCode!.toUpperCase()); setCopied(true); }}>
               <Text style={styles.inviteCodeWide}>{inviteCode?.toUpperCase()} <CopyIcon verticalAlign="middle" size={18} /></Text>
-            {copied && <Text style={styles.goodPoints}>code copied to clipboard!</Text>}
+              {copied && <Text style={styles.goodPoints}>code copied to clipboard!</Text>}
             </Pressable>
           </View>}
 
@@ -135,7 +136,7 @@ export default function GroupSwitcher({ memberships, activeGroupId, onSelect }: 
         </Pressable>
       </PuppyModal>
 
-      <EditGroupModal activeGroupId={activeGroupId} editOpen={editOpen} closeModal={closeModal} editName={editName} setEditName={setEditName} />
+      <EditGroupModal activeGroupId={activeGroupId} editOpen={editOpen} closeModal={closeEditModal} editName={editName} setEditName={setEditName} />
     </>
   );
 }
