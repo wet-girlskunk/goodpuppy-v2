@@ -53,7 +53,7 @@ export default function Toast({ message, index, onClose, type = "info" }: ToastP
       }]
     }}>
       <Pressable style={styles.toast} onPress={onClose}>
-        <Text>{message}</Text>
+        <Text style={styles.toastText}>{message}</Text>
       </Pressable>
     </Animated.View>
   )

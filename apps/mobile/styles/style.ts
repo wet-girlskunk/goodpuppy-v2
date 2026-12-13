@@ -815,7 +815,7 @@ export default function createLoginStyles(theme: any) {
 
     toast: {
       backgroundColor: theme.p3,
-      paddingHorizontal: 8,
+      paddingHorizontal: 12,
       paddingVertical: 6,
       margin: 4,
       borderRadius: 6,
@@ -833,6 +833,12 @@ export default function createLoginStyles(theme: any) {
       bottom: 100,
       left: "50%",
       transform: [{ translateX: "-50%" }]
+    },
+
+    toastText: {
+      fontFamily: "ComicRelief_400Regular",
+      fontSize: 16,
+      color: theme.t,
     },
   });
 }
