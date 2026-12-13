@@ -30,10 +30,11 @@ export default function DashboardShopItem({ rewardId, title, description, price 
     if (isPet) {
       try {
         await redeemReward(rewardId);
+        toast("you redeemed the thing :3", "success");
       } catch (e) {
         if (e instanceof Error) {
           if (e.message === "insufficient_points") {
-            toast("You don't have enough points to buy that!", "error");
+            toast("you don't have enough points to buy that!", "error");
             shakeAnimation(animatedValue);
           } else {
             setError(e.message);

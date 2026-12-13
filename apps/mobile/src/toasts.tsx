@@ -14,7 +14,7 @@ interface ToastMessage {
 }
 
 const ToastsContext = createContext<{
-  toast: (message: string, type?: ToastType) => void;
+  toast: (message: string, type?: "success" | "warning" | "error" | "info") => void;
 }>({
   toast: () => { },
 })
