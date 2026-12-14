@@ -23,6 +23,7 @@ export default function createLoginStyles(theme: any) {
       borderColor: "#fcfcfc69",
       borderRadius: 6,
       backgroundColor: theme.p,
+      color: theme.bg,
       padding: 12,
       shadowOpacity: 1,
       shadowRadius: 0,
@@ -125,6 +126,7 @@ export default function createLoginStyles(theme: any) {
       borderWidth: 1.5,
       borderColor: theme.p,
       borderRadius: 6,
+      color: theme.bg,
       backgroundColor: theme.p,
     },
 
@@ -356,6 +358,7 @@ export default function createLoginStyles(theme: any) {
       padding: 16,
       borderRadius: 6,
       borderColor: theme.p,
+      color: theme.bg,
       backgroundColor: theme.p,
       alignItems: "center",
       borderWidth: 2,
@@ -394,6 +397,7 @@ export default function createLoginStyles(theme: any) {
     continueButton: {
       height: 54,
       backgroundColor: theme.p,
+      color: theme.bg,
       borderRadius: 6,
       justifyContent: "center",
       alignItems: "center",

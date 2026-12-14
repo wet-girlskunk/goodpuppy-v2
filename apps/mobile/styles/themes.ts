@@ -39,11 +39,11 @@ export const themes = {
   },
 
   purple: {
-    bg: "rgb(245, 230, 253)",
+    bg: "rgb(243, 220, 255)",
     t: "#250438",
-    p: "#aa83b9",
     p3: "#DBC5E6",
-    p5: "#aa83b957",
+    p: "#ae6cc9",
+    p5: "#9d62b457",
     pos: "#178f61",
     neg: "#eb37b5",
   },
