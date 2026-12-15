@@ -1,6 +1,3 @@
-// password
-// confirm password
-// submit button
 
 import { useState } from "react";
 import {
@@ -8,17 +5,14 @@ import {
   TextInput,
   Pressable,
   View,
-  Alert,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { useSession } from "../src/session";
-
 import { useTheme } from "../src/theme";
 
 export default function ResetPassword() {
-  const { styles, theme } = useTheme();
-
+  const { styles } = useTheme();
   const { requestPasswordReset } = useSession();
   const router = useRouter();
 
@@ -28,14 +22,15 @@ export default function ResetPassword() {
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
 
-  const canTryContinue = isEmailValid(email) && !sent;
+  const canTryContinue =
+    isEmailValid(email) && !sent && !submitting;
 
   function isEmailValid(email: string) {
-    return email.match(/^((?!\.)[\w\-_.]*[^.])(@\w+)(\.\w+(\.\w+)?[^.\W])$/gm); // regex yoinked from the first google result I found
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }
 
   function validateEmail(email: string) {
-    if (email != "" && !isEmailValid(email)) {
+    if (email !== "" && !isEmailValid(email)) {
       setEmailError("Email invalid");
     } else {
       setEmailError("");
@@ -45,17 +40,23 @@ export default function ResetPassword() {
   function handleEmailChange(newText: string) {
     validateEmail(newText);
     setEmail(newText);
+    setSubmitError(null);
   }
 
   async function onSubmitPress() {
     setSubmitError(null);
     setSubmitting(true);
+
     try {
       await requestPasswordReset(email.trim().toLowerCase());
       setSent(true);
     } catch (error) {
       if (error instanceof Error) {
-        setSubmitError(error.message === "rate_limited" ? "too many attempts" : "something went wrong, please try again");
+        setSubmitError(
+          error.message === "rate_limited"
+            ? "too many attempts, please try again later!"
+            : "something went wrong, please try again"
+        );
       } else {
         setSubmitError("request_password_reset_failed");
         throw error;
@@ -70,37 +71,62 @@ export default function ResetPassword() {
   }
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg }} >
-      <Pressable onPress={onBackPress}>
-        <Text style={styles.link} >{"<- Back"}</Text>
-      </Pressable>
-
-      <View style={styles.signupContainer}>
-        <View>
-          <Text style={styles.h2}>
-            Request a password reset
-          </Text>
-        </View>
-
-        <View style={styles.section}>
-          <Text style={styles.label}>email</Text>
-
-          <TextInput style={styles.input} placeholder="example@goodpuppy.app" value={email} onChangeText={handleEmailChange} />
-          {(emailError != "") && <Text style={styles.formInputErrorMessage}>{emailError}</Text>}
-          {(submitError != null) && <Text style={styles.formInputErrorMessage}>{submitError}</Text>}
-          {sent && <Text style={styles.goodPoints}>we've got your request, please check your email!</Text>}
-        </View>
-
-        <Pressable onPress={onSubmitPress} disabled={!canTryContinue}
-          style={[
-            styles.continueButton,
-            !canTryContinue && styles.disabledButton,
-          ]}>
-          <Text style={styles.CT}>
-            submit
-          </Text>
+    <SafeAreaView style={styles.safe}>
+      <View style={styles.thebigwrap}>
+        <Pressable onPress={() => router.replace("/")}>
+          <Text style={styles.link}>{"back"}</Text>
         </Pressable>
+
+        <View style={styles.content2}>
+          <Text style={styles.tits}>reset password</Text>
+
+          <View style={styles.section} />
+
+          <TextInput
+            style={styles.input}
+            placeholder="email address"
+            value={email}
+            onChangeText={handleEmailChange}
+            autoCapitalize="none"
+            keyboardType="email-address"
+            autoComplete="email"
+          />
+
+          <View style={{ marginTop: 8 }}>
+            <Text style={styles.error}>
+              {emailError !== "" ? emailError : ""}
+              {submitError !== null ? submitError : ""}
+              {sent
+                ? "we've got your request, please check your email!"
+                : ""}
+            </Text>
+          </View>
+
+          <View style={[styles.loginc, { marginTop: 24 }]}>
+            <Pressable
+              style={({ pressed }) => [
+                styles.button,
+                styles.login,
+                pressed && styles.buttonPressed,
+                !canTryContinue && styles.disabledButton,
+              ]}
+              onPress={onSubmitPress}
+              disabled={!canTryContinue}
+              accessibilityRole="button"
+            >
+              <Text style={styles.buttonText}>
+                {submitting ? "sending..." : "submit"}
+              </Text>
+            </Pressable>
+          </View>
+
+          <View style={{ marginTop: 16 }}>
+            <Pressable onPress={onBackPress}>
+              <Text style={styles.link}>back to login</Text>
+            </Pressable>
+          </View>
+        </View>
       </View>
     </SafeAreaView>
-  )
+  );
 }
