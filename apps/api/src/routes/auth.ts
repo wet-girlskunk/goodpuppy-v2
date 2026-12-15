@@ -23,7 +23,7 @@ router.post("/api/account/login", authLimiter, async (req, res) => {
     if (!parsed.success) return res.status(400).json({error: "invalid_request"});
 
     const {identity, password} = parsed.data;
-    const [user] = await db.select().from(users).where(eq(users.email, identity)).limit(1);
+    const [user] = await db.select().from(users).where(eq(users.email, identity.toLowerCase())).limit(1);
 
     const targetHash = user ? user.password : DUMMY_HASH; 
     const isPasswordValid = await bcrypt.compare(password, targetHash); // prevent timing attacks
@@ -48,7 +48,7 @@ router.post("/api/account/signup", authLimiter, async (req, res) => {
     if (existingRecord) return res.status(400).json({error: "email_in_use", fields: { email: "Email already in use"}});
     
     const hash = await bcrypt.hash(password, 12); // 12 throughout, in-line w/ legay pocketbase system
-    const [user] = await db.insert(users).values({id: randomUUID(), email, password: hash, name, avatarKey: avatar_key, lang: "en", verified: false, tokenVersion: 0}).returning(); // currently only english available, so no point sending anything else. can be changed later if we get translators
+    const [user] = await db.insert(users).values({id: randomUUID(), email: email.toLowerCase(), password: hash, name, avatarKey: avatar_key, lang: "en", verified: false, tokenVersion: 0}).returning(); // currently only english available, so no point sending anything else. can be changed later if we get translators
     // user.created now defaults to PG's now()
     const token = sign({id: user.id, tokenVersion:user.tokenVersion});
 
