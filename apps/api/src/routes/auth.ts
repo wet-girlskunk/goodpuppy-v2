@@ -9,9 +9,11 @@ import {sign, requireAuth} from "../middleware/auth";
 import { groupMemberships } from "@goodpuppy/shared/src/db/schema";
 import { authLimiter, userLimiter, sensitiveLimiter } from "../middleware/rateLimit";
 import { sendPasswordResetEmail } from "../plugins/mailer";
+const dummyHash = process.env.DUMMY_HASH;
+if (!dummyHash) throw new Error("DUMMY_HASH STRING NOT SET!");
 
 const router = Router();
-const DUMMY_HASH = bcrypt.hashSync("a-really-long-super-duper-secure-post-quantum-string", 12); // generate once at startup time. running at checktime will result in running bcrypt x2, creating space for timing attack in the other way 
+const DUMMY_HASH = bcrypt.hashSync(dummyHash, 12); // generate once at startup time. running at checktime will result in running bcrypt x2, creating space for timing attack in the other way 
 
 function userRecord(u: typeof users.$inferSelect) {
     const { id, email, name, avatar, avatarKey, lang, verified, created, updated } = u;
@@ -44,7 +46,7 @@ router.post("/api/account/signup", authLimiter, async (req, res) => {
     }
 
     const {email, password, name, avatar_key, lang} = parsed.data; // avatar key likely to become 'theme' or similar in 2.1 or 3.0
-    const [existingRecord] = await db.select().from(users).where(eq(users.email, email)).limit(1);
+    const [existingRecord] = await db.select().from(users).where(eq(users.email, email.toLowerCase())).limit(1);
     if (existingRecord) return res.status(400).json({error: "email_in_use", fields: { email: "Email already in use"}});
     
     const hash = await bcrypt.hash(password, 12); // 12 throughout, in-line w/ legay pocketbase system

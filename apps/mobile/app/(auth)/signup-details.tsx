@@ -43,6 +43,7 @@ export default function SignUpDetails() {
   const [isAdult, setIsAdult] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const { signup } = useSession();
+  const [signingUp, setSigningUp] = useState(false);
 
   const canTryContinue =
     isAdult &&
@@ -147,8 +148,9 @@ export default function SignUpDetails() {
       setEmailError("name_not_provided");
       return;
     }
+    setSigningUp(true);
     try {
-      await signup(email, password, name);
+      await signup(email.toLowerCase(), password, name);
     } catch (e) {
       if (e instanceof Error) {
         setSubmitError(e.message);
@@ -156,6 +158,8 @@ export default function SignUpDetails() {
         setSubmitError("unknown_signup_failure");
         throw e;
       }
+    } finally {
+      setSigningUp(false);
     }
   }
 
@@ -212,7 +216,7 @@ export default function SignUpDetails() {
                 <Text style={styles.label}>By clicking submit, I accept the <Link href="/terms" style={styles.link}>terms</Link> and <Link href="/privacy" style={styles.link}>privacy policy</Link>.</Text>
               </View>
 
-              <Pressable onPress={onSubmitPress} disabled={!canTryContinue}
+              <Pressable onPress={onSubmitPress} disabled={!canTryContinue||signingUp}
                 style={[
                   styles.continueButton,
                   !canTryContinue && styles.disabledButton,
